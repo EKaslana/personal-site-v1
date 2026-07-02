@@ -45,16 +45,17 @@
 
 ## 每日整理流程
 
-### OVO 职责（每会话结束时）
+### OVO 职责（每会话结束时，依次执行）
 
-1. 更新 `OVO工作概要/YYYY/M月/DD-今日工作概要.md`
-2. 内容包含：今日目标、完成事项、关键决策、未完成
+1. **更新 OVO 内部日志** — `workspace/memory/YYYY-MM-DD.md`
+2. **更新 OVO 工作概要** — `OVO工作概要/YYYY/M月/DD-今日工作概要.md`
+3. **整理 EK 随笔** — 读 `EK随笔/YYYY/M月/YYYY-MM-DD.md` → 写入 `M月-随笔/YYYY-MM-DD.md`
+4. **git 备份** — `cd ~/.openclaw/workspace && git add -A && git commit -m "..." && git push`
 
-### 每日整理流程
-
-1. 读 EK 当日原始日记 `daily/EK随笔/YYYY/M月/YYYY-MM-DD.md`
-2. 提取要点、归类、结构化
-3. 写入 `daily/EK随笔/YYYY/M月-随笔/YYYY-MM-DD.md`
+内容要求：
+- 今日工作概要：今日目标、完成事项、关键决策、未完成
+- 整理随笔：提取要点、归类、结构化
+- commit 信息：中文概要，清晰表达做了什么
 
 ### 专项库提取（运行一段时间后）
 
