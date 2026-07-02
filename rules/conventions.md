@@ -70,6 +70,7 @@ Python 模块/脚本  → data_processor.py               # snake_case（PEP 8�
 - 创建新项目 → 用 `templates/project.md`
 - 沟通/计划 → 用 `templates/communication.md`
 - 提取零散想法 → 用 `templates/idea.md`
+- 任务上下文记录 → 用 `templates/task-context.md`
 - OVO 每日日志 → 用 `memory/templates/daily.md`
 
 ---

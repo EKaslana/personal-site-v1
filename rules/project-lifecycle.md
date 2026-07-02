@@ -32,6 +32,16 @@ projects/<project>/
 5. 记录到 memory/
 6. 写入 MEMORY.md
 
+### 新增规则确认机制
+
+新增规则时（无论 OVO 还是 Codex），需向 EK 明确确认：
+
+> 这条规则是 **全局**（放入 `rules/`）还是 **本项目**（放入 `projects/<project>/rules/`）？
+
+- 全局规则：放入 `workspace/rules/`，通过软链同步给 Codex
+- 项目规则：放入 `projects/<project>/rules/`，仅该项目生效
+- 默认倾向：先问，不替 EK 决定
+
 ### 🟡 活跃期
 - 项目笔记 → `notes/` 目录
 - 重要变更 → CHANGELOG.md

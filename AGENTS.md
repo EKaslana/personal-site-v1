@@ -37,6 +37,7 @@
 
 详细规范见 `rules/` 目录：
 - `conventions.md` — 文件命名、格式、commit 规范
+- `execution.md` — 执行规范
 - `file-generation.md` — 新文件生成规则
 - `security.md` — 安全操作红线
 - `risk-control.md` — 风控系统细则

@@ -50,9 +50,10 @@
 1. **更新 OVO 内部日志** — `workspace/memory/YYYY-MM-DD.md`
 2. **更新 OVO 工作概要** — `OVO工作概要/YYYY/M月/DD-今日工作概要.md`
 3. **整理 EK 随笔** — 读 `EK随笔/YYYY/M月/YYYY-MM-DD.md` → 写入 `M月-随笔/YYYY-MM-DD.md`
-4. **提取零散想法到 Idea/** — 扫描当日内容，发现独立概念且未落地的想法 → 用 `workspace/templates/idea.md` 模板在 `Idea/` 对应分类下新建文件
-5. **更新双链** — 扫描当日内容，关联到 `special-topics/`、`Idea/`、`projects/` 等目录
-6. **git 备份** — `cd ~/.openclaw/workspace && git add -A && git commit -m "..." && git push`
+4. **汇总线程任务上下文** — 整理当日所有 `task-context` 记录，归档到 memory/
+5. **提取零散想法到 Idea/** — 扫描当日内容，发现独立概念且未落地的想法 → 用 `workspace/templates/idea.md` 模板在 `Idea/` 对应分类下新建文件
+6. **更新双链** — 扫描当日内容，关联到 `special-topics/`、`Idea/`、`projects/` 等目录
+7. **git 备份** — `cd ~/.openclaw/workspace && git add -A && git commit -m "..." && git push`
 
 内容要求：
 - 今日工作概要：今日目标、完成事项、关键决策、未完成
