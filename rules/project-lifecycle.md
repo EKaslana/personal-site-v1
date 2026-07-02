@@ -49,6 +49,16 @@ projects/<project>/
 
 ---
 
+## Idea → special-topics 迁移流程
+
+当 Idea/ 下的某个想法开始落实（有代码、有设计、有实践）时：
+
+1. 在 `special-topics/` 下创建对应目录
+2. 将 Idea/ 下的文件移入
+3. 补充或新建完善文档
+4. 更新 Idea/ 索引，移除已转移条目
+5. 创建反向链接指向 `special-topics/`
+
 ## 状态标记
 
 | 标记 | 含义 |

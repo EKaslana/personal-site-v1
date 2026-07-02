@@ -52,6 +52,10 @@
 - 用 `memory/templates/daily.md` 模板
 - 会话结束时更新
 
+### 提取零散想法到 Idea/
+- 当日 EK 随笔中发现独立、未落地的想法 → 用 `templates/idea.md` 模板提取到 `Idea/` 对应目录
+- 想法落实后 → 按 `rules/project-lifecycle.md` 迁移到 `special-topics/`
+
 ### 长期记忆 `MEMORY.md`
 - 主会话（私聊）才加载，群聊不加载
 - 定期从 daily notes 提炼精华写入
