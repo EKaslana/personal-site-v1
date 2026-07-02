@@ -1,0 +1,8 @@
+.DS_Store
+.env
+**/*.key
+**/*.pem
+**/secrets*
+openclaw-workspace-state.json
+*.log
+node_modules/
