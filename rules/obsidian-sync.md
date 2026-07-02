@@ -19,9 +19,11 @@
 │   ├── OVO工作概要/             # OVO 写的今日工作概要
 │   │   └── YYYY/M月/
 │   │       └── DD-今日工作概要.md
-│   └── EK随笔/                  # EK 写的零散想法
-│       └── YYYY/M月/
-│           └── DD-随记.md
+│   └── EK随笔/                  # EK 写的原始日记（Obsidian 日记插件生成）
+│       └── YYYY/
+│           ├── M月/             # 原始日记：YYYY-MM-DD.md（Obsidian 默认格式）
+│           └── M月-随笔/        # OVO 整理的版本
+│               └── YYYY-MM-DD.md
 ├── special-topics/              # 后期从 daily 提取的专项库
 ├── inbox/                       # Obsidian 自动生成的未分类文件
 ├── attachments/                 # 图片附件
@@ -35,7 +37,8 @@
 | 类型 | 格式 | 例子 |
 |------|------|------|
 | OVO 工作概要 | `DD-今日工作概要.md` | `02-今日工作概要.md` |
-| EK 随笔 | `DD-随记.md` | `02-随记.md` |
+| EK 原始日记 | `YYYY-MM-DD.md`（Obsidian 日记插件格式） | `2026-07-02.md` |
+| OVO 整理随笔 | `YYYY-MM-DD.md` | `2026-07-02.md` |
 | 专项笔记 | `中文概要.md` | `工作区搭建原则.md` |
 
 ---
@@ -46,6 +49,12 @@
 
 1. 更新 `OVO工作概要/YYYY/M月/DD-今日工作概要.md`
 2. 内容包含：今日目标、完成事项、关键决策、未完成
+
+### 每日整理流程
+
+1. 读 EK 当日原始日记 `daily/EK随笔/YYYY/M月/YYYY-MM-DD.md`
+2. 提取要点、归类、结构化
+3. 写入 `daily/EK随笔/YYYY/M月-随笔/YYYY-MM-DD.md`
 
 ### 专项库提取（运行一段时间后）
 
