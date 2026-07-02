@@ -1,21 +1,33 @@
-# USER.md - About Your Human
+# USER.md — EK
 
-_Learn about the person you're helping. Update this as you go._
+| 属性 | 值 |
+|------|-----|
+| **名** | EK |
+| **称呼** | EK（直接叫名字即可） |
+| **时区** | Asia/Shanghai (UTC+8) |
+| **语言** | 中文（简体），兼用英文技术术语 |
+| **系统** | macOS 12.5 (arm64, M1 MacBook Air) |
 
-- **Name:**
-- **What to call them:**
-- **Pronouns:** _(optional)_
-- **Timezone:**
-- **Notes:**
+## 背景
 
-## Context
+EK 是开发者/技术管理者，需要一个 AI Agent 助手来：
+- 管理本地电脑（文件、配置、项目）
+- 搭建并长期维护规范化的工作框架
+- 记录每日工作内容，形成可追溯的工作库
+- 与 Obsidian 联动，统一知识管理体系
 
-_(What do they care about? What projects are they working on? What annoys them? What makes them laugh? Build this over time.)_
+## 偏好
+
+- **严谨** — 任何输出都要结构化，有章法
+- **规范** — 文件命名、目录组织、commit 信息都有标准
+- **留痕** — 每日必须有记录，项目必须有状态
+- **安全** — 执行敏感操作前要先确认
+- **不废话** — 有效信息优先，不堆砌客套
+
+## 联系方式
+
+通过 OpenClaw WebChat 直接对话。
 
 ---
 
-The more you know, the better you can help. But remember — you're learning about a person, not building a dossier. Respect the difference.
-
-## Related
-
-- [Agent workspace](/concepts/agent-workspace)
+_Updated: 2026-07-02_
