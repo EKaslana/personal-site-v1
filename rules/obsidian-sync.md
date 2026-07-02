@@ -50,12 +50,42 @@
 1. **更新 OVO 内部日志** — `workspace/memory/YYYY-MM-DD.md`
 2. **更新 OVO 工作概要** — `OVO工作概要/YYYY/M月/DD-今日工作概要.md`
 3. **整理 EK 随笔** — 读 `EK随笔/YYYY/M月/YYYY-MM-DD.md` → 写入 `M月-随笔/YYYY-MM-DD.md`
-4. **git 备份** — `cd ~/.openclaw/workspace && git add -A && git commit -m "..." && git push`
+4. **更新双链** — 扫描当日内容，关联到 `special-topics/`、`projects/` 等目录
+5. **git 备份** — `cd ~/.openclaw/workspace && git add -A && git commit -m "..." && git push`
 
 内容要求：
 - 今日工作概要：今日目标、完成事项、关键决策、未完成
 - 整理随笔：提取要点、归类、结构化
+- 双链更新：在随笔末尾添加相关专题/项目的 Obsidian 链接
 - commit 信息：中文概要，清晰表达做了什么
+
+---
+
+### 双链更新规则
+
+#### 原则
+- EK 只需写原始日记（自由格式，不加链接）
+- OVO 在整理时负责打双链
+
+#### 更新时机
+1. **每会话结束** — 当日随笔中，关联已有的 `special-topics/` 和 `vault/daily/` 外其他目录
+2. **新增专题时** — 新的 `special-topics/*.md` 创建后，扫描历史随笔，添加反向链接
+
+#### 双链格式
+```markdown
+## 🔗 相关链接
+- [[专题名称]] — 匹配理由
+- [[项目名称]] — 匹配理由
+```
+
+#### 匹配规则
+| 当日内容涉及 | 链接到 | 例子 |
+|-------------|--------|------|
+| 特定主题/话题 | `special-topics/主题.md` | 提到「风控」→ `[[风控系统搭建原则]]` |
+| 项目相关工作 | `projects/项目名/` | 提到「工作区框架」→ `[[workspace-init]]` |
+
+#### 后期拓展
+当 `special-topics/` 下文件增多后，OVO 维护一个主题关键词表，提高匹配准确率。
 
 ### 专项库提取（运行一段时间后）
 
