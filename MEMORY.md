@@ -23,11 +23,17 @@
 ```
 
 **关键目录**：
-- `memory/` — 每日日志（Obsidian 格式）
+- `memory/` — OVO 内部日志（简洁接续用）
 - `projects/` — 项目独立目录
-- `vault/` — Obsidian 桥接
+- `rules/` — 规则库（6 个文件）
+- `vault/` — Obsidian 桥接（待用）
 - `templates/` — 模板
 - `scripts/` — 自动化脚本
+
+**桌面 Obsidian vault**：
+- `~/Desktop/work-obsidian/`
+- daily/OVO工作概要/ → OVO 写的每日工作概要
+- daily/EK随笔/ → EK 的零散想法
 
 ## 📋 行为准则摘要
 详见 AGENTS.md，核心原则：

@@ -1,35 +1,73 @@
 # Obsidian 桥接细则
 
-> 规则文件。描述 OVO 工作区与 EK 的 Obsidian vault 之间的联动方式。
+> OVO 工作区 ↔ EK Obsidian vault 之间的联动规则。
 
 ---
 
-## 当前状态
+## Vault 路径
 
-Obsidian vault 框架待规划（EK 将在 workspace 框架完成后另行讨论）。
-
-此文件将在 vault 落地后更新为完整细则。
+- **本地**：`~/Desktop/work-obsidian/`
+- 不链入 workspace，独立存放
 
 ---
 
-## 格式约定（所有 `.md` 文件）
+## 目录结构
 
-所有 OVO 创建的 `.md` 文件包含 Obsidian 兼容 frontmatter：
-
-```yaml
----
-created: 2026-07-02
-tags: [daily, project]
----
+```
+~/Desktop/work-obsidian/
+├── daily/                       # 📓 日常
+│   ├── OVO工作概要/             # OVO 写的今日工作概要
+│   │   └── YYYY/M月/
+│   │       └── DD-今日工作概要.md
+│   └── EK随笔/                  # EK 写的零散想法
+│       └── YYYY/M月/
+│           └── DD-随记.md
+├── special-topics/              # 后期从 daily 提取的专项库
+├── inbox/                       # Obsidian 自动生成的未分类文件
+├── attachments/                 # 图片附件
+└── templates/                   # Obsidian 模板（Templater 插件用）
 ```
 
-## 占位 - 待补充
+---
 
-- [ ] Obsidian vault 目录框架（待 EK 确认）
-- [ ] 同步方式（软链 / rsync / git）
-- [ ] tags 命名约定
-- [ ] 模板插件（Templater）配置
+## 文件命名
+
+| 类型 | 格式 | 例子 |
+|------|------|------|
+| OVO 工作概要 | `DD-今日工作概要.md` | `02-今日工作概要.md` |
+| EK 随笔 | `DD-随记.md` | `02-随记.md` |
+| 专项笔记 | `中文概要.md` | `工作区搭建原则.md` |
 
 ---
 
-_Updated: 2026-07-02 | 待 Obsidian vault 框架确认后补充_
+## 每日整理流程
+
+### OVO 职责（每会话结束时）
+
+1. 更新 `OVO工作概要/YYYY/M月/DD-今日工作概要.md`
+2. 内容包含：今日目标、完成事项、关键决策、未完成
+
+### 专项库提取（运行一段时间后）
+
+OVO 定期扫描 `daily/OVO工作概要/`，将同类内容整理到 `special-topics/`：
+- 工作区搭建相关 → `special-topics/工作区搭建.md`
+- 规则相关 → `special-topics/规则规划.md`
+
+### 随笔归纳（每天结束前）
+
+OVO 读 `daily/EK随笔/` 中当天的随记 → 提取要点、归类、关联到相关项目。
+
+---
+
+## Obsidian 配置建议
+
+| 设置 | 建议值 |
+|------|--------|
+| 附件文件夹 | `attachments/` |
+| 新笔记位置 | `inbox/` |
+| 模板文件夹 | `templates/` |
+| 插件推荐 | Templater + Git + Calendar |
+
+---
+
+_Updated: 2026-07-02 | 首次建立_
