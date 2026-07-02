@@ -39,6 +39,7 @@
 - `conventions.md` — 文件命名、格式、commit 规范
 - `file-generation.md` — 新文件生成规则
 - `security.md` — 安全操作红线
+- `risk-control.md` — 风控系统细则
 - `project-lifecycle.md` — 项目生命周期管理
 - `obsidian-sync.md` — Obsidian 桥接细则
 
