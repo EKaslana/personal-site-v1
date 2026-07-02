@@ -27,9 +27,11 @@
 
 ## 📝 凭证管理
 
-- DeepSeek API key → 在 `openclaw.json` 的 auth 配置中，不在工作区
-- Github token → 环境变量或 keychain，不在工作区
-- `.env` 文件 → `.gitignore` 已排除，但仍避免手写敏感值到其他文件
+- **所有凭证仅存放于 `~/.openclaw/.env`**，不存放于工作区、openclaw.json 或其他可读配置文件中
+- 禁止读取任何 `.env` 或凭证文件的内容
+- DeepSeek API key → 通过 SecretRef 引用 `~/.openclaw/.env`
+- Github token → 同上
+- 工作区 `.gitignore` 已排除 `.env` 文件
 
 ## 📎 外部操作边界
 
