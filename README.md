@@ -20,12 +20,12 @@ workspace/
 ├── MEMORY.md      # 长期记忆
 ├── README.md      # ← 本文件：工作区框架总览
 │
-├── rules/         # 规则库 — 长篇幅规范文件
+├── rules/         # 规则库（8 个中文命名规范文件）
 ├── memory/        # OVO 内部日志（简洁接续用）
 ├── projects/      # 项目目录（可部署）
-├── vault/         # Obsidian 桥接
 ├── skills/        # 工作区技能
-├── canvas/        # Canvas UI
+├── canvas/        # 保留目录（未使用）
+├── vault/         # 保留目录（未使用）
 ├── templates/     # 通用模板
 └── scripts/       # 自动化脚本
 ```
@@ -34,23 +34,19 @@ workspace/
 
 | 目录 | 写给谁 | 用途 |
 |------|--------|------|
-| `rules/` | OVO | 分主题的详细规范，AGENTS.md 引用到此 |
+| `rules/` | OVO | 分主题的详细规范（8 个文件），AGENTS.md 引用到此 |
 | `memory/` | OVO | 每日简洁日志，方便下次接续 |
 | `projects/` | OVO + EK | 独立项目目录，支持直接部署 |
-| `vault/` | EK | Obsidian 桥接层 |
 | `skills/` | OVO | 工作区独有技能 |
-| `canvas/` | OVO | Canvas UI 文件 |
+| `canvas/` | OVO | 保留目录（未使用） |
+| `vault/` | EK | 保留目录（未使用） |
 | `templates/` | OVO | 各类模板 |
 | `scripts/` | OVO | 自动化脚本 |
 
 ## 核心原则
 
-1. **先计划后执行** — 任何操作前出计划，等 EK 确认
-2. **严谨规范** — 结构化输出，标准命名
-3. **凡事留痕** — 每日记录，项目有状态
-4. **安全优先** — 敏感操先确认，secrets 不入工作区
-5. **Obsidian 联动** — OVO 日志 → EK 日报，统一知识管理
+详见 `AGENTS.md`。
 
 ---
 
-_Updated: 2026-07-02 | OVO 🦉_
+_Updated: 2026-07-03 | OVO 🦉_
