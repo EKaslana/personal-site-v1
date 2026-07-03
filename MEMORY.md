@@ -48,6 +48,8 @@
 - 模型：DeepSeek V4 Flash（带 reasoning）
 - 认证：token 模式
 - 心跳间隔：30min
+- Embedding: SiliconFlow + Qwen3-Embedding-4B
+- SILICONFLOW_API_KEY 在 `~/.openclaw/.env`，Gateway 重启后如丢失需修补
 
 ## 📌 活跃项目
 | 项目 | 状态 | 说明 |
