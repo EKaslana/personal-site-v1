@@ -36,7 +36,7 @@ description: "每日结束时的系统化总结流程：更新日志、工作概
 
 **操作：** 整理当日所有临时记录，合并为完整日志。
 
-**格式参考 `rules/memory-management.md`：**
+**格式参考 `rules/内部日志规范.md`：**
 
 ```yaml
 ---
@@ -159,13 +159,14 @@ git push
 
 ## 参考规则
 
-- `rules/memory-management.md` — OVO 内部日志规范
-- `rules/obsidian-sync.md` — Obsidian 桥接细则
-- `rules/threads.md` — 会话记录格式
-- `rules/project-lifecycle.md` — 专项迁移流程
+- `rules/内部日志规范.md` — OVO 内部日志规范
+- `rules/Obsidian同步规范.md` — Obsidian 桥接细则
+- `rules/会话线程规范.md` — 会话记录格式
+- `rules/项目生命周期规范.md` — 专项迁移流程
 - `templates/daily.md` — daily 模板
 - `templates/idea.md` — Idea 模板
 - `skills/README.md` — 技能归属判断
+- `rules/文件命名规范.md` — 文件命名规则
 
 ---
 

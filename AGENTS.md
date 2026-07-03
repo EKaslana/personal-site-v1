@@ -36,13 +36,14 @@
 详见 `README.md` — 完整目录框架和目录用途说明。
 
 详细规范见 `rules/` 目录：
-- `conventions.md` — 文件命名、格式、commit 规范
-- `execution.md` — 执行规范
-- `file-generation.md` — 新文件生成规则
-- `security.md` — 安全操作红线
-- `risk-control.md` — 风控系统细则
-- `project-lifecycle.md` — 项目生命周期管理
-- `obsidian-sync.md` — Obsidian 桥接细则
+- `文件命名规范.md` — 文件命名、格式、commit 规范
+- `任务执行规范.md` — 执行规范
+- `文件创建规范.md` — 新文件生成规则
+- `安全风控规范.md` — 安全操作红线与风控细则
+- `项目生命周期规范.md` — 项目生命周期管理
+- `Obsidian同步规范.md` — Obsidian 桥接细则
+- `会话线程规范.md` — 线程管理规范
+- `内部日志规范.md` — OVO 内部日志管理
 
 ---
 
@@ -55,7 +56,7 @@
 
 ### 提取零散想法到 Idea/
 - 当日 EK 随笔中发现独立、未落地的想法 → 用 `templates/idea.md` 模板提取到 `Idea/` 对应目录
-- 想法落实后 → 按 `rules/project-lifecycle.md` 迁移到 `special-topics/`
+- 想法落实后 → 按 `rules/项目生命周期规范.md` 迁移到 `special-topics/`
 
 ### 长期记忆 `MEMORY.md`
 - 主会话（私聊）才加载，群聊不加载
@@ -69,7 +70,7 @@
 
 ## 📁 项目管理
 
-每个项目在 `projects/<project>/` 下独立文件夹。详见 `rules/project-lifecycle.md`。
+每个项目在 `projects/<project>/` 下独立文件夹。详见 `rules/项目生命周期规范.md`。
 
 **状态标记**：`🟢 Active` / `🟡 Paused` / `🔴 Archived`
 
@@ -77,7 +78,7 @@
 
 ## 🔗 Obsidian 联动
 
-工作区 `vault/` 为 Obsidian 桥接目录。详见 `rules/obsidian-sync.md`。
+工作区 `vault/` 为 Obsidian 桥接目录。详见 `rules/Obsidian同步规范.md`。
 
 所有 `.md` 文件含 Obsidian 兼容 YAML frontmatter：
 ```yaml

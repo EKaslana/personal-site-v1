@@ -1,7 +1,7 @@
 # Obsidian 桥接细则
 
 > OVO 工作区 ↔ EK Obsidian vault 之间的联动规则。
-> 仅涉及 Obsidian vault 产出。OVO 内部日志见 `rules/memory-management.md`。
+> 仅涉及 Obsidian vault 产出。OVO 内部日志见 `rules/内部日志规范.md`。
 
 ---
 
