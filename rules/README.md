@@ -15,8 +15,9 @@
 | `security.md` | 安全操作红线、敏感操作确认流程 | 执行系统命令、处理凭据 |
 | `risk-control.md` | 风控系统细则：操作分级、版本管理、下载规则、权限申请 | 任何涉及文件操作、下载、部署的场景 |
 | `project-lifecycle.md` | 项目生命周期管理、部署平台差异 | 新建/归档/暂停项目 |
-| `obsidian-sync.md` | Obsidian 桥接细则、同步方案 | 配置 vault、写日报 |
+| `obsidian-sync.md` | Obsidian 桥接细则、执行权限划分 | 总结今日、专项库、双链、整理随笔 |
 | `threads.md` | 线程管理规范：命名、生命周期、删除机制 | 会话管理、线程异常处理 |
+| `memory-management.md` | OVO 内部日志：切换时临时记录、日终汇总 | 任务切换、总结今日（memory 部分） |
 
 ---
 
