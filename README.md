@@ -47,6 +47,11 @@ workspace/
 
 详见 `AGENTS.md`。
 
+## 框架详解
+
+工作区完整的架构蓝图（数据流、规则体系、决策记录、扩展指南）见：
+[`projects/workspace-init/README.md`](projects/workspace-init/README.md)
+
 ---
 
 _Updated: 2026-07-03 | OVO 🦉_
