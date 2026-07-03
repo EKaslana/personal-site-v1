@@ -78,7 +78,9 @@
 
 ## 🔗 Obsidian 联动
 
-工作区 `vault/` 为 Obsidian 桥接目录。详见 `rules/Obsidian同步规范.md`。
+Obsidian vault 位于 `~/Desktop/work-obsidian/`，通过 `rules/Obsidian同步规范.md` 管理同步。
+
+工作区 `vault/` 为保留目录（未使用）。
 
 所有 `.md` 文件含 Obsidian 兼容 YAML frontmatter：
 ```yaml
