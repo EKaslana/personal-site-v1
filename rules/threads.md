@@ -13,27 +13,38 @@ tags: [rules, session, thread]
 
 ### 命名时机
 
-每次会话开始时（或切换任务时），使用 `/name <title>` 命名当前线程。
+- 每次会话开始时，OVO 根据上下文自动提议 `/name`（详见 BOOT.md）
+- 等待 EK 确认或修改后执行
+- 任务切换时重新命名
+
+### 命名格式
 
 ```
-/name <项目/任务>-<动作/目标>
+/name <主/子>-<项目/任务>-<动作/目标>
 ```
 
-### 命名模式
+**前缀标记：**
 
-| 场景 | 格式 | 示例 |
-|------|------|------|
-| 项目工作 | `项目名-动作` | `workspace-init-框架搭建` |
-| Bug 修复 | `bug-问题简述` | `bug-渲染锁死` |
-| 日常维护 | `维护-事项` | `维护-规则整理` |
-| 调研 | `调研-主题` | `调研-embedding方案` |
-| 收尾 | `收尾-日期` | `收尾-0702` |
+| 前缀 | 含义 | 使用场景 |
+|------|------|----------|
+| `主-` | 主线程 | 讨论方案、决策、回顾、分配任务 |
+| `子-` | 子线程 | 执行具体工作、编写代码、配置 |
+
+**动作使用中文：**
+
+| 场景 | 示例 |
+|------|------|
+| 方案讨论 | `/name 主-线程规范-方案讨论` |
+| 编写规则 | `/name 子-线程规范-编写规则` |
+| 配置确认 | `/name 主-embedding-配置确认` |
+| 执行配置 | `/name 子-embedding-执行配置` |
+| 收尾提交 | `/name 主-线程规范-收尾确认` |
 
 ### 原则
 
 - **简短明确** — 一看就知道在干什么（≤ 30 字）
 - **动作导向** — 包含动词或目标
-- **前后一致** — 同一项目保持前缀一致
+- **前后一致** — 同一项目保持前缀统一
 
 ---
 
@@ -48,17 +59,51 @@ tags: [rules, session, thread]
 - 子会话通过 dashboard `/new` 创建
 
 ### 2. 命名
-- 创建后立即执行 `/name <title>`
-- 任务切换时重新命名或 `/new`
+- OVO 启动时自动提议，EK 确认或修改
+- 动作使用中文
 
 ### 3. 工作
 - 正常对话即可
 - 注意观察会话上下文占用（tok 数）
 
 ### 4. 保存
-- 工作结束后，确保 `memory/YYYY-MM-DD.md` 已更新
-- OVO 工作概要同步
-- git commit & push
+
+**分两级：**
+
+| 频率 | 内容 | 操作 |
+|------|------|------|
+| `/name` 切换时 | 仅记有「结论」或「待定」的切换 | 在 `memory/YYYY-MM-DD.md` 的 `## 会话记录` 块追加一条列表 |
+| 日终 | 整理当日记录 | git commit & push |
+
+**会话记录规范：**
+
+格式（列表，只记结论和待定项）：
+
+```
+## 会话记录
+### 主-项目-动作
+- 结论：XXX
+- 待定：XXX
+```
+
+示例：
+
+```
+## 会话记录
+### 主-线程规范-方案讨论
+- 命名格式确认：`主-项目-动作` / `子-项目-动作`，中文动作
+- BOOT.md 新增自动提议命名步骤
+- 待定：保存频率
+
+### 主-threads-编写规则
+- threads.md 更新完毕，涵盖命名/生命周期/删除/异常
+
+### 主-embedding-配置执行
+- provider: openai-compatible → SiliconFlow Qwen3-Embedding-4B
+- memory search 恢复正常
+```
+
+> 每个 `### 会话名` 分段，按时间线从上到下排列（最新的在最后）
 
 ### 5. 关闭/归档
 - 自然结束即可，不需要手动删除
@@ -68,49 +113,13 @@ tags: [rules, session, thread]
 
 ## 🗑 线程删除/清理机制
 
-### 可用的删除方式
-
 | 方式 | 命令 | 说明 | 推荐场景 |
 |------|------|------|----------|
 | `/new` | 终端输入 | 归档当前会话，开启新会话 | 日常任务切换 |
 | `/reset` | 终端输入 | 原地重置，保留 transcript | 同一任务重启 |
-| `openclaw sessions cleanup` | CLI | 商店级维护，清理过期条目 | 定期维护 |
-| `openclaw sessions compact` | CLI | 压缩会话转录，减少体积 | 大会话瘦身 |
-| 硬删除 | 手动删 sessions.json 条目 | 彻底抹除 | 仅限极端情况 |
+| `openclaw sessions cleanup` | CLI | 清理过期条目 | 按需维护 |
 
-### 定期清理
-
-```
-# 查看所有会话
-openclaw sessions list --agent main
-
-# 清理过期条目
-openclaw sessions cleanup
-
-# 会话商店自动维护
-# 配置在 session.maintenance 中，默认 30d 自动清理
-```
-
-### 自动清理配置
-
-在 `openclaw.json` 中可配置：
-
-```json5
-{
-  session: {
-    maintenance: {
-      mode: "enforce",          // enforce | warn
-      pruneAfter: "30d",        // 30 天后自动清理
-      maxEntries: 500,          // 最多保留 500 条
-      maxDiskBytes: "500mb",    // 磁盘上限
-    },
-    reset: {
-      mode: "daily",            // daily | idle
-      atHour: 4,                // 凌晨 4 点自动重置
-    },
-  },
-}
-```
+> 不配置自动清理参数，按需手动清理即可。
 
 ---
 
@@ -139,16 +148,6 @@ openclaw sessions cleanup
 3. **启动新会话** — 用 dashboard 的 `/new` 或新建对话
 4. **继续工作** — 在新会话中带上上下文摘要继续
 
-### 被污染线程的处理
-
-```
-# 记录后，保留现场或压缩
-openclaw sessions compact --agent main
-
-# 需要彻底清理时
-openclaw sessions cleanup
-```
-
 > **原则：** 宁可新开线程重来，不在污染线程里挣扎。新线程开销远低于排查死循环的时间。
 
 ---
@@ -159,13 +158,12 @@ openclaw sessions cleanup
 
 | 操作 | 命令 |
 |------|------|
-| 命名线程 | `/name 项目-动作` |
+| 命名线程 | `/name 主-项目-动作` |
 | 开新线程 | `/new` |
 | 重置线程 | `/reset` |
 | 停止运行 | `/stop` |
 | 查看会话列表 | `openclaw sessions list --agent main` |
 | 清理过期会话 | `openclaw sessions cleanup` |
-| 压缩会话 | `openclaw sessions compact` |
 | 导出会话 | `/export-session` |
 
 ### 会话状态颜色
@@ -178,4 +176,4 @@ openclaw sessions cleanup
 
 ---
 
-_建立: 2026-07-03_
+_Updated: 2026-07-03 ─ 命名格式增加主/子前缀、中文动作；保存分两级；会话记录规范；删除简化_
