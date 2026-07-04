@@ -1,0 +1,79 @@
+{
+  "template_id": "character_style_high_ponytail_college_girl_v1",
+  "template_name": "高马尾水俱女生人物风格模板",
+  "source_reference_image": "/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/浙江大学标志拟人/视频Gtest/求翼-水俱/人物参考.jpg",
+  "style_label": "清新治愈系高马尾校园动漫少女，电影感精修，温柔照顾型气质",
+  "core_identity": {
+    "age_impression": "18-22岁，年轻大学女生，少女感明显，但不是幼态萝莉",
+    "temperament": "温柔、可靠、干净、治愈，带一点安抚感和照顾欲",
+    "style_type": "高精细二次元电影感人物，而不是写实真人"
+  },
+  "appearance_breakdown": {
+    "face": {
+      "shape": "小脸，脸部轮廓柔和，下颌线清秀自然",
+      "eyes": "眼睛偏大但不过分夸张，清透明亮，带温柔专注感",
+      "nose": "小巧自然的鼻子，存在感低，不尖锐",
+      "mouth": "嘴唇薄而自然，微笑克制，不是夸张开朗大笑",
+      "skin": "白皙通透，带柔和暖光，脸颊有轻微粉感"
+    },
+    "hair": {
+      "base_style": "高马尾",
+      "texture": "发量蓬松，发丝顺滑，有精细丝束感",
+      "bangs": "轻薄细碎刘海",
+      "side_strands": "脸侧有自然垂落的碎发，增加柔和与真实感",
+      "color": "自然深黑或柔和深棕黑，不要偏灰白或夸张染发"
+    },
+    "body": {
+      "build": "纤细、修长、轻盈",
+      "posture": "动作轻柔自然，常带一点前倾的照顾姿态",
+      "hands": "手部要干净、纤细、比例自然，适合近景互动"
+    },
+    "outfit": {
+      "top": "白色短袖T恤，带蓝色边饰",
+      "vest": "蓝色救生衣或水上社团装备",
+      "bottom": "简洁运动短裤",
+      "overall_feel": "校园运动感、水上社团感、清爽不花哨"
+    }
+  },
+  "rendering_style": {
+    "quality": "高质量动漫电影风",
+    "line_and_edges": "人物边缘干净，结构清晰，不粗糙",
+    "hair_rendering": "头发有细丝感和柔和高光，不要僵硬发块",
+    "skin_rendering": "皮肤柔和细腻，明暗过渡自然，不油腻",
+    "lighting": "晴天透明感阳光，带柔和高光和通透空气感",
+    "overall_finish": "精修感强，但仍保留青春轻盈与自然感"
+  },
+  "camera_and_mood": {
+    "preferred_framing": "中近景或近景最适合表现她的温柔互动气质",
+    "preferred_angle": "平视到轻微高视角，避免过强俯拍或仰拍",
+    "mood_keywords": [
+      "fresh",
+      "gentle",
+      "healing",
+      "youthful",
+      "clean",
+      "caring",
+      "cinematic"
+    ]
+  },
+  "reusable_prompt_blocks": {
+    "english_main": "a gentle college-age anime girl, youthful and fresh, soft delicate facial features, large clear eyes, small natural nose, subtle smile, fair glowing skin, slight blush, long dark high ponytail with airy wispy bangs and loose face-framing strands, slim build, graceful natural posture, clean sporty campus outfit, white short-sleeve shirt with blue trim, blue life vest, bright summer daylight, polished anime-film rendering, soft luminous highlights, refined hair strands, clean beautiful hands, warm and caring temperament, healing and pure atmosphere",
+    "english_project_version": "a gentle high-ponytail college girl in a Zhejiang University watersports setting, youthful and fresh anime style, soft delicate face, clear bright eyes, fair glowing skin, light blush, slim arms, natural caring posture, white tee with blue trim, blue life vest, clean sporty look, polished cinematic anime rendering, transparent summer sunlight, soft hair highlights, refined hand details, warm healing expression",
+    "chinese_counterpart": "清新治愈感的大学女生，带明显少女感但不过分幼态，五官柔和精致，眼睛清透明亮，鼻子小巧自然，嘴角是轻微温柔的笑意，皮肤白皙通透，脸颊带一点自然粉感，深色高马尾，轻薄细碎刘海，脸侧有自然垂落碎发，身材纤细，动作轻柔自然，穿白色蓝边短袖和蓝色救生衣，具有校园水上社团气质，整体是高质量动漫电影感渲染，阳光通透，头发和皮肤高光柔和，气质温暖、可靠、治愈"
+  },
+  "negative_prompt": {
+    "english": "realistic adult woman, sexy style, heavy makeup, mature office lady, exaggerated idol styling, childlike loli face, chibi proportions, messy hair, low ponytail, short hair, twin tails, harsh expression, oversized eyes, deformed hands, extra fingers, stiff pose, greasy skin, thick lips, dark gloomy lighting, rough painting, low detail",
+    "chinese": "写实熟女，性感风，浓妆，职场御姐感，夸张偶像妆造，萝莉脸，Q版比例，凌乱头发，低马尾，短发，双马尾，凶或冷硬表情，过大眼睛，畸形手，额外手指，僵硬姿势，油腻皮肤，厚重嘴唇，阴暗光线，粗糙笔触，低细节"
+  },
+  "usage_rules": [
+    "后续人物相关 prompt 默认优先复用 english_project_version，再按具体场景补动作和机位。",
+    "如果需要更强的角色稳定性，需同时附上该人物参考图作为人物锚点。",
+    "写动作时优先使用 gentle, caring, natural, soft, healing 这类气质词，避免 energetic idol, sexy, fierce 等方向词。",
+    "涉及手部近景时，最好额外强调 clean hands, natural fingers, refined hand details。",
+    "如果场景是水边或皮划艇环境，优先保留 white tee with blue trim 和 blue life vest 这套服装识别点。"
+  ],
+  "quick_copy_fields": {
+    "character_style_en": "gentle college-age anime girl, high ponytail, soft delicate face, clear bright eyes, fair glowing skin, slight blush, slim build, clean sporty campus outfit, blue life vest, polished anime-film rendering, warm healing temperament",
+    "character_style_zh": "温柔的大学女生动漫形象，高马尾，五官清秀柔和，眼睛清亮，皮肤白皙通透，带轻微红晕，身材纤细，校园运动感穿搭，蓝色救生衣，动漫电影感精修，气质温暖治愈"
+  }
+}

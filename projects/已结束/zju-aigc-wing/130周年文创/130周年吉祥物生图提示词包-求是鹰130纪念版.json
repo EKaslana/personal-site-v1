@@ -1,0 +1,176 @@
+{
+  "document_artifacts": {
+    "project": "浙江大学标志拟人",
+    "asset_id": "zju_130th_qiushi_eagle_prompt_pack_v1",
+    "asset_title": "求是鹰·130纪念版 生图提示词包",
+    "language": "en+zh",
+    "format": "bilingual-image-generation-prompt-json",
+    "usage": "用于生成浙江大学130周年吉祥物参赛版4:3横版主视觉、空白背景主视觉与三视图提交页"
+  },
+  "submission_constraints": {
+    "main_visual_ratio": "4:3 horizontal",
+    "three_view_requirement": "must include front, side, and back views",
+    "delivery_format": "vector preferred; otherwise TIFF or JPG",
+    "min_resolution_note": "submission export should be 600 dpi or above",
+    "file_size_limit": "under 100MB",
+    "must_be_original": true,
+    "must_be_unpublished": true,
+    "ai_disclosure_required": true,
+    "notes_zh": [
+      "主视觉必须按4:3横版构图",
+      "必须附正视图、侧视图、背视图",
+      "最终提交优先整理为矢量格式；若位图提交，则导出为600dpi以上TIF或JPG",
+      "文件整体需控制在100MB以内",
+      "作品必须为原创且此前未发表",
+      "若使用AI辅助，必须在投稿说明中明确注明"
+    ]
+  },
+  "design_positioning": {
+    "role": "official commemorative mascot for Zhejiang University 130th anniversary",
+    "role_zh": "浙江大学建校130周年官方纪念吉祥物方向",
+    "style_direction": "formal, youthful, scholarly, commemorative, approachable but not childish",
+    "style_direction_zh": "正式、青年、学术、纪念、亲和但不低幼",
+    "must_keep": [
+      "eagle identity must be clear",
+      "semi-symbolic mascot design rather than a fully realistic bird",
+      "official ceremonial temperament",
+      "clean silhouette and merchandise-friendly structure",
+      "Zhejiang University blue, white, restrained gold"
+    ],
+    "must_keep_zh": [
+      "必须有明确的鹰类识别",
+      "必须是符号化吉祥物，而不是写实鸟",
+      "必须有官方纪念感与仪式感",
+      "必须轮廓清晰，适合文创转化",
+      "必须保持浙大蓝、白、克制金色体系"
+    ],
+    "must_avoid": [
+      "super chibi proportions",
+      "huge baby eyes",
+      "pink blush cuteness",
+      "fluffy toy-like overdesign",
+      "anime pet mascot style",
+      "sticker-like pasted logo"
+    ],
+    "must_avoid_zh": [
+      "极端Q版头身比",
+      "超大婴儿眼",
+      "粉腮卖萌感",
+      "毛绒玩具式过度蓬松",
+      "动画宠物吉祥物感",
+      "把校徽像贴纸一样直接贴上去"
+    ]
+  },
+  "consistency_lock": {
+    "species": "commemorative eagle mascot",
+    "body_ratio": "around 2.5 to 3 heads tall, stable upright body, broad upper body and solid lower body",
+    "head_shape": "clean rounded head with a restrained upward feather crest, not oversized",
+    "eyes": "clear almond-shaped blue eyes, intelligent and calm, medium size, not exaggerated",
+    "beak": "short sharp dark beak with refined eagle identity",
+    "chest": "geometric feather structure inspired by the eagle motif from the Zhejiang University emblem, naturally integrated into the chest plumage",
+    "wings": "semi-open layered wings with clear feather rhythm and restrained gold accent lines",
+    "tail": "structured tail feathers with rhythmic commemorative ornament hinting at 130 years",
+    "colors": "Zhejiang University blue, white, restrained commemorative gold",
+    "temperament": "clear, upright, scholarly, youthful, trustworthy, forward-looking",
+    "species_zh": "纪念型求是鹰吉祥物",
+    "body_ratio_zh": "约2.5到3头身，站姿稳定，上宽下稳，不是极端Q版",
+    "head_shape_zh": "头部圆润但克制，顶部保留简洁向上的羽冠，不能过大",
+    "eyes_zh": "蓝色杏眼，清澈、理性、坚定，中等大小，不夸张",
+    "beak_zh": "短而利落的深色鹰喙，体现鹰类识别",
+    "chest_zh": "胸前羽纹从浙江大学校徽鹰形语言转译而来，作为自然生长的几何羽片结构",
+    "wings_zh": "双翼半展，羽层清晰，节奏整齐，辅以克制金色线条",
+    "tail_zh": "尾羽结构化排布，含有130周年纪念节奏暗示",
+    "colors_zh": "浙大蓝、白色、克制纪念金",
+    "temperament_zh": "清朗、挺拔、学术、青年、可信、面向未来"
+  },
+  "global_negative_prompt_en": "super chibi mascot, overly cute bird, baby proportions, giant sparkling eyes, pink blush cheeks, plush toy fluff explosion, rounded chick body, childish cartoon pet, low-age anime mascot, pasted logo on chest, photorealistic wild eagle, aggressive predator, dark fantasy bird, metallic armor bird, overcomplicated decorations, random ancient costume, crowded background, extra characters, campus scenery overpowering the subject, bad anatomy, broken wings, deformed feet, extra feathers in wrong places, inconsistent colors, muddy blue, purple dominant tone, text, watermark, logo overlay, blurry render, low detail, low resolution, dramatic horror lighting",
+  "global_negative_prompt_zh": "极端Q版吉祥物，过度可爱的小鸟，幼崽比例，巨大闪亮眼，粉腮，毛绒爆炸感，小鸡仔身体，低幼动画宠物感，胸口直接贴logo，写实野生猛禽，凶狠捕食者气质，黑暗奇幻鸟，金属铠甲鸟，装饰过满，莫名古风服饰，背景过于复杂，出现多余人物，校园环境压过主体，结构错误，翅膀畸形，脚部错误，多余羽毛，颜色不统一，脏蓝色，紫色主导，文字，水印，额外logo，模糊，低清晰度，恐怖打光",
+  "recommended_settings": {
+    "main_visual_ratio": "4:3 horizontal",
+    "three_view_ratio": "4:3 horizontal sheet or 3 separate orthographic source images combined into one horizontal board",
+    "render_preference": "high-detail illustration / premium mascot concept art",
+    "background_rule": "clean light neutral background or blank studio background; never let background compete with the mascot",
+    "postprocess_note": "final submission should be manually refined, unified across views, and vectorized or exported as 600dpi TIFF/JPG after AI generation"
+  },
+  "main_visual": {
+    "shot_name": "主视觉概念图-戴眼镜书生气主版",
+    "task_en": "Create a 4:3 horizontal main concept image for a glasses-wearing scholarly version of the official commemorative mascot 'Qiushi Eagle' for the 130th anniversary of Zhejiang University.",
+    "task_zh": "生成浙江大学130周年官方纪念吉祥物“求是鹰·130纪念版”的4:3横版戴眼镜书生气主视觉概念图。",
+    "positive_prompt_en": "Create a premium mascot concept illustration in a 4:3 horizontal composition for a glasses-wearing scholarly version of the official commemorative mascot 'Qiushi Eagle' for the 130th anniversary of Zhejiang University. Show one single semi-symbolic eagle mascot with a youthful, intellectual, elegant, and ceremonial presence. The character stands upright in a stable front three-quarter pose, with semi-open wings, a clean upward feather crest, clear almond-shaped blue eyes behind thin refined round or slightly oval academic glasses, a refined dark beak, and a calm, thoughtful, determined expression. The glasses should feel light, tasteful, and integrated into the character design, enhancing a scholarly and bookish temperament rather than becoming a comedic prop. The body ratio should be around 2.5 to 3 heads tall, avoiding chibi exaggeration. Integrate the visual language of the eagle motif from the Zhejiang University emblem into the chest feather geometry, wing rhythm, and tail structure, but do not directly paste or copy the logo. Use Zhejiang University blue and white as the main palette with restrained commemorative gold accents. The silhouette should remain clean, elegant, highly recognizable, and suitable for official anniversary merchandise. Compose the horizontal canvas for submission use: keep the mascot visually dominant, leave balanced breathing room around the figure, avoid cropping wings or tail, and ensure the overall image reads clearly at poster scale. The overall mood should feel bright, dignified, youthful, intellectual, cultivated, and forward-looking, with a subtle literati aura. Background should be simple and unobtrusive, with a refined commemorative atmosphere rather than a busy campus scene. No text, no watermark, no logo overlay. High-detail illustration, premium mascot design, strong shape clarity, polished feather layering, official design presentation quality.",
+    "positive_prompt_zh": "生成一张高质量官方纪念吉祥物概念图，画面必须为4:3横版投稿构图，主角是浙江大学建校130周年的“求是鹰·130纪念版”戴眼镜书生气版本。画面中只出现一只角色。角色是一只具有青年感、学术感、书卷气与仪式感的符号化鹰类吉祥物，整体不是低幼可爱风，而是正式、温雅、理性、可信、带有书生气的纪念形象。角色以稳定的正面偏三分之四站姿出现，双翼半展，头顶有简洁向上的羽冠，蓝色杏眼清澈理性，佩戴轻薄、精致、略圆或微椭圆的学者气细框眼镜，眼镜必须自然融入角色设计，用来增强文雅、聪慧、书卷气，而不是变成搞笑道具。深色鹰喙利落，神情平静、沉思、坚定。身体比例约为2.5到3头身，不能画成极端Q版。将浙江大学校徽中的鹰形语言转化为胸前羽纹、翼面节奏和尾羽结构，但不要直接复制或粘贴校徽。主配色为浙大蓝与白色，辅以克制的纪念金线条。整体轮廓要清晰、高级、庄重，具备官方130周年纪念属性，同时更有书生气、学者感与文化气质，并适合后续开发为玩偶、徽章、纪念章等文创。横版画面需要为投稿留出舒展空间，角色主体清晰完整，翅膀与尾羽不能被裁切，整体在海报尺度下也要一眼可读。背景保持简洁克制，不做复杂校园场景，只保留轻微纪念氛围。禁止文字、水印和额外logo。高细节插画，官方吉祥物设计稿质感，羽层精致，轮廓明确，成品感强。",
+    "negative_prompt_en": "super cute bird, mascot baby, huge glossy eyes, round fluffy chick, soft toy proportions, pink cheeks, comedy expression, pet bird vibe, oversized cartoon glasses, thick black nerd glasses, funny professor costume, random school uniform, too much campus architecture, dynamic action jump, flying in the sky, realistic animal documentary style",
+    "negative_prompt_zh": "超级萌鸟，宝宝吉祥物，巨大高光眼，圆滚滚雏鸟，毛绒玩具比例，粉腮，搞笑表情，宠物鸟感，夸张卡通大眼镜，厚重黑框傻气眼镜，搞笑教授装扮，乱加校服，大量校园建筑，跳跃动作，天空飞行镜头，动物纪录片式写实"
+  },
+  "main_visual_blank_background": {
+    "shot_name": "主视觉概念图-戴眼镜书生气空白背景版",
+    "task_en": "Create a 4:3 horizontal blank-background main concept image for a glasses-wearing scholarly version of the official commemorative mascot 'Qiushi Eagle' for the 130th anniversary of Zhejiang University, for submission-ready presentation.",
+    "task_zh": "生成浙江大学130周年官方纪念吉祥物“求是鹰·130纪念版”的4:3横版戴眼镜书生气空白背景主视觉概念图，用于更干净的投稿展示。",
+    "positive_prompt_en": "Create a premium mascot concept illustration in a 4:3 horizontal composition for a glasses-wearing scholarly version of the official commemorative mascot 'Qiushi Eagle' for the 130th anniversary of Zhejiang University. Show one single semi-symbolic eagle mascot with a youthful, intellectual, elegant, and ceremonial presence. The character stands upright in a stable front three-quarter pose, with semi-open wings, a clean upward feather crest, clear almond-shaped blue eyes behind thin refined round or slightly oval academic glasses, a refined dark beak, and a calm, thoughtful, determined expression. The glasses should feel light, tasteful, and integrated into the character design, enhancing a scholarly and bookish temperament rather than becoming a comedic prop. The body ratio should be around 2.5 to 3 heads tall, avoiding chibi exaggeration. Integrate the visual language of the eagle motif from the Zhejiang University emblem into the chest feather geometry, wing rhythm, and tail structure, but do not directly paste or copy the logo. Use Zhejiang University blue and white as the main palette with restrained commemorative gold accents. The silhouette should remain clean, elegant, highly recognizable, and suitable for official anniversary merchandise. Compose the horizontal canvas for submission use: keep the mascot visually dominant, leave balanced breathing room, avoid cropping wings or tail, and ensure the whole form reads clearly for later vector tracing. Use a pure blank background, clean white or near-white studio presentation background, with no campus architecture, no environmental props, no decorative backdrop, and no visual distractions. No text, no watermark, no logo overlay. High-detail illustration, premium mascot design, strong shape clarity, polished feather layering, official design presentation quality.",
+    "positive_prompt_zh": "生成一张高质量官方纪念吉祥物概念图，画面必须为4:3横版投稿构图，主角是浙江大学建校130周年的“求是鹰·130纪念版”戴眼镜书生气版本，画面中只出现一只角色。角色是一只具有青年感、学术感、书卷气与仪式感的符号化鹰类吉祥物，整体不是低幼可爱风，而是正式、温雅、理性、可信、带有书生气的纪念形象。角色以稳定的正面偏三分之四站姿出现，双翼半展，头顶有简洁向上的羽冠，蓝色杏眼清澈理性，佩戴轻薄、精致、略圆或微椭圆的学者气细框眼镜，眼镜必须自然融入角色设计，用来增强文雅、聪慧、书卷气，而不是变成搞笑道具。深色鹰喙利落，神情平静、沉思、坚定。身体比例约为2.5到3头身，不能画成极端Q版。将浙江大学校徽中的鹰形语言转化为胸前羽纹、翼面节奏和尾羽结构，但不要直接复制或粘贴校徽。主配色为浙大蓝与白色，辅以克制的纪念金线条。整体轮廓要清晰、高级、庄重，具备官方130周年纪念属性，同时更有书生气、学者感与文化气质，并适合后续开发为玩偶、徽章、纪念章等文创。横版画面需要为投稿留出舒展空间，角色主体清晰完整，方便后续矢量化整理。背景必须是纯净空白背景，使用白色或近白色棚拍式背景，不要校园建筑，不要道具，不要装饰性底纹，不要任何干扰主体的环境元素。禁止文字、水印和额外logo。高细节插画，官方吉祥物设计稿质感，羽层精致，轮廓明确，成品感强。",
+    "negative_prompt_en": "super cute bird, mascot baby, huge glossy eyes, round fluffy chick, soft toy proportions, pink cheeks, comedy expression, pet bird vibe, oversized cartoon glasses, thick black nerd glasses, funny professor costume, random school uniform, any campus architecture, scenic background, decorative frame, stage props, dynamic action jump, flying in the sky, realistic animal documentary style",
+    "negative_prompt_zh": "超级萌鸟，宝宝吉祥物，巨大高光眼，圆滚滚雏鸟，毛绒玩具比例，粉腮，搞笑表情，宠物鸟感，夸张卡通大眼镜，厚重黑框傻气眼镜，搞笑教授装扮，乱加校服，任何校园建筑，风景背景，装饰边框，舞台道具，跳跃动作，天空飞行镜头，动物纪录片式写实"
+  },
+  "main_visual_glasses": {
+    "shot_name": "主视觉概念图-戴眼镜书生气版",
+    "task_en": "Create the main concept image for a glasses-wearing scholarly version of the official commemorative mascot 'Qiushi Eagle' for the 130th anniversary of Zhejiang University.",
+    "task_zh": "生成浙江大学130周年官方纪念吉祥物“求是鹰·130纪念版”的戴眼镜书生气主视觉概念图。",
+    "positive_prompt_en": "Create a premium mascot concept illustration for a glasses-wearing scholarly version of the official commemorative mascot 'Qiushi Eagle' for the 130th anniversary of Zhejiang University. Show a semi-symbolic eagle mascot with a youthful, intellectual, elegant, and ceremonial presence. The character stands upright in a stable front three-quarter pose, with semi-open wings, a clean upward feather crest, clear almond-shaped blue eyes behind thin refined round or slightly oval academic glasses, a refined dark beak, and a calm, thoughtful, determined expression. The glasses should feel light, tasteful, and integrated into the character design, enhancing a scholarly and bookish temperament rather than becoming a comedic prop. The body ratio should be around 2.5 to 3 heads tall, avoiding chibi exaggeration. Integrate the visual language of the eagle motif from the Zhejiang University emblem into the chest feather geometry, wing rhythm, and tail structure, but do not directly paste or copy the logo. Use Zhejiang University blue and white as the main palette with restrained commemorative gold accents. The silhouette should remain clean, elegant, highly recognizable, and suitable for official anniversary merchandise. The overall mood should feel bright, dignified, youthful, intellectual, cultivated, and forward-looking, with a subtle literati aura. Background should be simple and unobtrusive, with a refined commemorative atmosphere rather than a busy campus scene. High-detail illustration, premium mascot design, strong shape clarity, polished feather layering, official design presentation quality.",
+    "positive_prompt_zh": "生成一张高质量官方纪念吉祥物概念图，主角是浙江大学建校130周年的“求是鹰·130纪念版”戴眼镜书生气版本。角色是一只具有青年感、学术感、书卷气与仪式感的符号化鹰类吉祥物，整体不是低幼可爱风，而是正式、温雅、理性、可信、带有书生气的纪念形象。角色以稳定的正面偏三分之四站姿出现，双翼半展，头顶有简洁向上的羽冠，蓝色杏眼清澈理性，佩戴轻薄、精致、略圆或微椭圆的学者气细框眼镜，眼镜必须自然融入角色设计，用来增强文雅、聪慧、书卷气，而不是变成搞笑道具。深色鹰喙利落，神情平静、沉思、坚定。身体比例约为2.5到3头身，不能画成极端Q版。将浙江大学校徽中的鹰形语言转化为胸前羽纹、翼面节奏和尾羽结构，但不要直接复制或粘贴校徽。主配色为浙大蓝与白色，辅以克制的纪念金线条。整体轮廓要清晰、高级、庄重，具备官方130周年纪念属性，同时更有书生气、学者感与文化气质，并适合后续开发为玩偶、徽章、纪念章等文创。背景保持简洁克制，不做复杂校园场景，只保留轻微纪念氛围。高细节插画，官方吉祥物设计稿质感，羽层精致，轮廓明确，成品感强。",
+    "negative_prompt_en": "super cute bird, mascot baby, huge glossy eyes, round fluffy chick, soft toy proportions, pink cheeks, comedy expression, pet bird vibe, oversized cartoon glasses, thick black nerd glasses, funny professor costume, random school uniform, too much campus architecture, dynamic action jump, flying in the sky, realistic animal documentary style",
+    "negative_prompt_zh": "超级萌鸟，宝宝吉祥物，巨大高光眼，圆滚滚雏鸟，毛绒玩具比例，粉腮，搞笑表情，宠物鸟感，夸张卡通大眼镜，厚重黑框傻气眼镜，搞笑教授装扮，乱加校服，大量校园建筑，跳跃动作，天空飞行镜头，动物纪录片式写实"
+  },
+  "front_view": {
+    "shot_name": "正视图-戴眼镜书生气版",
+    "task_en": "Create the front orthographic mascot view for the glasses-wearing scholarly version of the model-sheet presentation.",
+    "task_zh": "生成戴眼镜书生气版本的正视图标准形，用于三视图展示。",
+    "positive_prompt_en": "Create a clean front orthographic mascot model-sheet view of the glasses-wearing scholarly version of 'Qiushi Eagle', the official commemorative mascot for Zhejiang University's 130th anniversary. The character stands symmetrically and upright, facing directly forward. Keep the body stable and centered, wings slightly opened but controlled, feet evenly placed, and tail aligned with the central axis. Show thin refined round or slightly oval academic glasses clearly from the front, naturally integrated with the face and enhancing a calm intellectual expression. Show the chest feather geometry clearly as the main identity feature, derived from the emblem-inspired eagle language but naturally integrated into the plumage. Preserve the refined blue-white-gold palette, calm intelligent eyes, scholarly temperament, restrained ceremonial presence, and merchandise-friendly silhouette. Use a clean neutral or blank background and presentation-style lighting. The image should feel like a professional design sheet, clear and highly readable.",
+    "positive_prompt_zh": "生成“求是鹰·130纪念版”戴眼镜书生气版本的正视图标准形，用于专业三视图展示。角色正面直立，整体轴线对称，重心稳定，双翼微微外展但保持克制，双脚均匀落地，尾羽沿中轴线收束。正面需要清晰展示轻薄、精致、略圆或微椭圆的学者气细框眼镜，眼镜必须自然融入面部结构，用来强化平静、理性、聪慧的书生气。胸前羽纹作为最重要识别点，需要清晰展示，其结构来自浙大校徽鹰形语言的转译，但必须自然长在羽毛里。保留蓝白金配色、清澈理性的眼神、书卷气和克制庄重的纪念气质。背景干净、中性或空白，像专业吉祥物设定图一样清晰易读。",
+    "negative_prompt_en": "three-quarter angle, perspective distortion, dramatic pose, one foot lifted, asymmetrical body twist, smiling comedy face, giant eyes, plush fluff overload, oversized cartoon glasses, thick black nerd glasses, background decoration",
+    "negative_prompt_zh": "三分之四透视，夸张透视变形，戏剧化姿势，单脚抬起，身体扭转不对称，搞笑笑脸，巨大眼睛，毛绒感过强，夸张卡通大眼镜，厚重黑框傻气眼镜，背景装饰太多"
+  },
+  "side_view": {
+    "shot_name": "侧视图-戴眼镜书生气版",
+    "task_en": "Create the side orthographic mascot view for the glasses-wearing scholarly version of the model-sheet presentation.",
+    "task_zh": "生成戴眼镜书生气版本的侧视图标准形，用于三视图展示。",
+    "positive_prompt_en": "Create a clean side orthographic mascot model-sheet view of the glasses-wearing scholarly version of 'Qiushi Eagle', the official commemorative mascot for Zhejiang University's 130th anniversary. Show the full side profile clearly, emphasizing the eagle beak silhouette, head-to-neck transition, chest projection, layered semi-open wing thickness, stable torso volume, structured tail rhythm, and the elegant side profile of the thin academic glasses. The posture should suggest restrained readiness and forward aspiration without looking aggressive. Keep the ceremonial, scholarly, youthful tone. Preserve the blue-white-gold palette and the emblem-inspired feather geometry where visible from the side. Use a plain neutral or blank background and presentation-sheet clarity.",
+    "positive_prompt_zh": "生成“求是鹰·130纪念版”戴眼镜书生气版本的侧视图标准形，用于专业三视图展示。清晰表现完整侧面轮廓，重点展示鹰喙线条、头颈衔接、胸部前探关系、半展翼的羽层厚度、稳定的躯干体积、尾羽的结构节奏，以及学者气细框眼镜在侧面的优雅轮廓。姿态要有蓄势与向前的精神感，但不能显得凶猛或攻击性过强。整体仍保持纪念性、学术感、书卷气与青年气质。保留蓝白金配色，以及从侧面可见的校徽语言转译羽纹。背景保持纯净或空白，像标准设定图一样清楚。",
+    "negative_prompt_en": "extreme action pose, fully spread flight wings, cartoon pet profile, tiny beak, oversized forehead, exaggerated cuteness, predator attack posture, messy tail, oversized cartoon glasses, thick black nerd glasses",
+    "negative_prompt_zh": "极端动作姿态，完全飞行展开翅膀，卡通宠物侧脸，小到不合理的喙，额头过大，过度卖萌，猛禽扑击姿势，尾羽凌乱，夸张卡通大眼镜，厚重黑框傻气眼镜"
+  },
+  "back_view": {
+    "shot_name": "背视图-戴眼镜书生气版",
+    "task_en": "Create the back orthographic mascot view for the glasses-wearing scholarly version of the model-sheet presentation.",
+    "task_zh": "生成戴眼镜书生气版本的背视图标准形，用于三视图展示。",
+    "positive_prompt_en": "Create a clean back orthographic mascot model-sheet view of the glasses-wearing scholarly version of 'Qiushi Eagle', the official commemorative mascot for Zhejiang University's 130th anniversary. Focus on the order and rhythm of the layered back feathers, semi-open wings, structured tail arrangement, and subtle indication of the glasses temples near the head sides where appropriate. The back view should communicate clarity, discipline, accumulated knowledge, and forward expansion. Keep the silhouette elegant and stable, with clean feather separations suitable for merchandise adaptation. Use Zhejiang University blue and white as the dominant fields, with restrained gold lines only where necessary for commemorative emphasis. Neutral plain or blank background, professional design sheet readability.",
+    "positive_prompt_zh": "生成“求是鹰·130纪念版”戴眼镜书生气版本的背视图标准形，用于专业三视图展示。重点表现背部羽层秩序、半展双翼的展开节奏、尾羽的结构化排布，并在合理情况下轻微体现眼镜镜腿在头部侧后方的结构关系。背视图需要传达清晰、克制、积淀、展开的感觉，体现纪念吉祥物的秩序感、书卷气与面向未来的姿态。整体轮廓要优雅稳定，羽层分界清楚，适合后续做文创转化。色彩仍以浙大蓝和白为主，只在必要位置使用少量纪念金线。背景中性纯净或空白，具有专业设定图可读性。",
+    "negative_prompt_en": "messy feather explosion, fluffy toy backside, no wing structure, random decorative symbols, complicated background, heavy metallic texture, dark dramatic shading, oversized cartoon glasses",
+    "negative_prompt_zh": "羽毛炸开凌乱，毛绒玩具背影，没有翅膀结构，乱加符号装饰，复杂背景，重金属质感，阴暗戏剧化阴影，夸张卡通大眼镜"
+  },
+  "three_view_sheet": {
+    "shot_name": "三视图提交页-4比3横版",
+    "task_en": "Create a 4:3 horizontal three-view submission sheet containing the front, side, and back orthographic views of the glasses-wearing scholarly version of 'Qiushi Eagle'.",
+    "task_zh": "生成“求是鹰·130纪念版”戴眼镜书生气版本的4:3横版三视图提交页，包含正视图、侧视图、背视图。",
+    "positive_prompt_en": "Create a clean 4:3 horizontal mascot submission sheet showing the front view, side view, and back view of the glasses-wearing scholarly version of 'Qiushi Eagle', the official commemorative mascot for Zhejiang University's 130th anniversary. All three views must be orthographic, aligned on the same baseline, at the same scale, and evenly spaced from left to right. The character should keep consistent body ratio, glasses shape, head crest, beak size, chest feather geometry, wing rhythm, tail structure, and blue-white-gold color placement across all views. The front view should clearly show the academic glasses and chest emblematic feather geometry, the side view should clearly show the beak profile and glasses side silhouette, and the back view should clearly show wing layering, tail arrangement, and subtle glasses temple structure. Use a plain white or near-white blank background, no shadows that hide details, no decorative frame, no props, no text, no labels inside the image, no watermark. The board should look like a professional submission-ready design sheet.",
+    "positive_prompt_zh": "生成一张专业的4:3横版吉祥物三视图提交页，内容为“求是鹰·130纪念版”戴眼镜书生气版本的正视图、侧视图、背视图。三视图必须为标准正投影视角，站在同一基线，比例完全一致，从左到右均匀排布。角色在三视图中必须保持同一头身比、同一眼镜形制、同一羽冠、同一喙长、同一胸前羽纹结构、同一翼面节奏、同一尾羽结构，以及一致的蓝白金配色位置。正视图要清晰展示学者气细框眼镜与胸前识别羽纹，侧视图要清晰展示喙部侧轮廓与眼镜侧面线条，背视图要清晰展示翅膀层次、尾羽排布，以及镜腿在侧后方的合理结构。背景必须为纯白或近白空白背景，不要遮挡细节的重阴影，不要装饰边框，不要道具，不要图内文字和标签，不要水印。整张图应呈现专业、干净、可直接用于投稿排版的设定板质感。",
+    "negative_prompt_en": "perspective view, different scales between views, inconsistent glasses, inconsistent colors, character pose mismatch, floating character, decorative scene, dark background, text labels, arrows, watermark, frame border, shadow too heavy, extra fourth view",
+    "negative_prompt_zh": "透视视角，三视图比例不一致，眼镜不一致，颜色不一致，姿态不一致，角色悬空，装饰场景，深色背景，图中文字标签，箭头说明，水印，边框，阴影过重，多出第四视图"
+  },
+  "optional_variants": {
+    "variant_a": {
+      "name": "更庄重版",
+      "prompt_addition_en": "slightly more ceremonial and dignified, with a calmer expression and stronger emblematic symmetry",
+      "prompt_addition_zh": "整体再更庄重一些，表情更沉稳，图形对称性更强，纪念徽章感更明确"
+    },
+    "variant_b": {
+      "name": "更青年版",
+      "prompt_addition_en": "slightly more youthful and approachable while still formal, with lighter posture and clearer eye vitality",
+      "prompt_addition_zh": "整体略微更青年、更亲和，但仍然正式，姿态更轻一点，眼神更有生命力"
+    }
+  },
+  "workflow_notes": {
+    "step_1": "先用 main_visual 或 main_visual_blank_background 出4:3横版主视觉方向图",
+    "step_2": "从中选一张最接近官方纪念感且适合矢量整理的版本，回填到 consistency_lock 继续细化",
+    "step_3": "在定稿方向上分别生成 front_view、side_view、back_view，或直接生成 three_view_sheet",
+    "step_4": "最终对AI结果做人手修形，统一胸羽、翼面、尾羽和眼镜结构，再转矢量或导出600dpi以上TIF/JPG，并在投稿说明中注明AI辅助"
+  }
+}

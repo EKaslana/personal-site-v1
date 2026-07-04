@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Opening Gate Prototype</title>
+    <link rel="stylesheet" href="./prototype.css?v=20260610-3" />
+  </head>
+  <body data-state="idle">
+    <main class="app-shell">
+      <div class="scene-stack" aria-hidden="true">
+        <div class="scene scene-idle"></div>
+        <div class="scene scene-activating"></div>
+        <div class="scene scene-opened"></div>
+        <div class="scene scene-home-hero"></div>
+        <div class="ambient-fog ambient-fog-a"></div>
+        <div class="ambient-fog ambient-fog-b"></div>
+        <div class="ritual-glow"></div>
+        <div class="portal-beam"></div>
+        <div class="vignette"></div>
+      </div>
+
+      <div class="ui-layer">
+        <header class="topbar">
+          <p class="brand-mark">YIRAN / IMMORTAL GATE</p>
+          <div class="state-pill" id="state-pill">Idle</div>
+        </header>
+
+        <section class="hero-copy">
+          <p class="eyebrow">Personal Homepage Opening Sequence</p>
+          <h1>入山门</h1>
+          <p class="lead" id="lead-copy">
+            山门未启，法阵仍在沉睡。点击后将唤醒结界，进入主页世界。
+          </p>
+          <div class="action-row">
+            <button class="enter-button" id="enter-button" type="button">
+              开启山门
+            </button>
+            <button class="ghost-button" id="reset-button" type="button">
+              重置分镜
+            </button>
+          </div>
+        </section>
+
+        <aside class="storyboard-panel">
+          <h2>Storyboard</h2>
+          <ol class="storyboard-list">
+            <li class="storyboard-item is-active" data-frame="idle">
+              <span class="frame-index">01</span>
+              <div>
+                <p class="frame-title">开启前</p>
+                <p class="frame-desc">山门关闭，法阵微亮，等待触发。</p>
+              </div>
+            </li>
+            <li class="storyboard-item" data-frame="activating-web">
+              <span class="frame-index">02</span>
+              <div>
+                <p class="frame-title">网页前摇</p>
+                <p class="frame-desc">法阵升亮、粒子上升、镜头轻推，推到峰值。</p>
+              </div>
+            </li>
+            <li class="storyboard-item" data-frame="opening-media">
+              <span class="frame-index">03</span>
+              <div>
+                <p class="frame-title">开门视频层</p>
+                <p class="frame-desc">预留 1 秒转场资产，负责门扉真实开启。</p>
+              </div>
+            </li>
+            <li class="storyboard-item" data-frame="hero-reveal">
+              <span class="frame-index">04</span>
+              <div>
+                <p class="frame-title">Hero 接管</p>
+                <p class="frame-desc">视频退出，首页背景和文案开始接管。</p>
+              </div>
+            </li>
+            <li class="storyboard-item" data-frame="home-ready">
+              <span class="frame-index">05</span>
+              <div>
+                <p class="frame-title">首页就绪</p>
+                <p class="frame-desc">进入真实首页首屏，可继续浏览内容。</p>
+              </div>
+            </li>
+          </ol>
+        </aside>
+
+        <section class="opened-panel" id="opened-panel" aria-live="polite">
+          <p class="opened-kicker">Opening Media</p>
+          <h2>开门转场层已预留</h2>
+          <p id="media-status-copy">
+            当前原型会在这里接入 1 秒视频层；若真实视频资产尚未就位，则自动走
+            网页兜底过渡。
+          </p>
+        </section>
+
+        <section class="media-bridge" id="media-bridge" aria-live="polite">
+          <div class="media-bridge-frame">
+            <video
+              class="opening-media"
+              id="opening-media"
+              muted
+              playsinline
+              preload="metadata"
+              poster="./2026-06-08_开场特效_第二幕_宗门法阵激活.png"
+            ></video>
+            <div class="media-bridge-fallback" id="media-bridge-fallback" aria-hidden="true">
+              <div class="media-fallback-core"></div>
+              <div class="media-fallback-ring"></div>
+              <p class="media-fallback-copy">Opening media placeholder</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="home-preview" id="home-preview" aria-live="polite">
+          <p class="home-preview-kicker">Hero Reveal</p>
+          <h2>云海之上，展开我的作品与方法</h2>
+          <p>
+            这里是首页 Hero 的真实接管层。等 1 秒开门视频接入后，这里会承接导航、
+            标题、CTA 和后续内容，而不是停在一张收束图上。
+          </p>
+          <div class="home-preview-actions">
+            <button class="enter-home-button" type="button">查看作品集</button>
+            <button class="ghost-button" id="restart-button" type="button">
+              重新观看开场
+            </button>
+          </div>
+        </section>
+
+        <div class="transition-flash" id="transition-flash" aria-hidden="true"></div>
+      </div>
+    </main>
+
+    <script src="./prototype.js?v=20260610-3"></script>
+  </body>
+</html>

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>许怡然_DeepSeek_AGI核心业务管培生简历_调整版</title>
+  <style>
+    :root {
+      --bg: #f7f1ea;
+      --paper: #fffdfa;
+      --panel: #f4eadf;
+      --ink: #1f2937;
+      --muted: #5f645f;
+      --line: #e1d2c1;
+      --accent: #865635;
+      --accent-soft: #efdfcf;
+      --shadow: rgba(72, 48, 28, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(134, 86, 53, 0.14), transparent 26%),
+        linear-gradient(180deg, #faf6f1 0%, #f1e8dd 100%);
+      color: var(--ink);
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18px auto;
+      padding: 15mm;
+      background: var(--paper);
+      box-shadow: 0 22px 56px var(--shadow);
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 14px 16px 16px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(134, 86, 53, 0.08), rgba(255, 255, 255, 0.95) 56%),
+        var(--paper);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -28px;
+      right: -42px;
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      background: rgba(134, 86, 53, 0.08);
+    }
+    .eyebrow {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 132px;
+      gap: 16px;
+      align-items: start;
+    }
+    .name {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.05;
+    }
+    .role {
+      margin-top: 8px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .headline {
+      margin-top: 10px;
+      max-width: 620px;
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--muted);
+    }
+    .avatar {
+      justify-self: end;
+      width: 132px;
+    }
+    .avatar img {
+      display: block;
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid rgba(134, 86, 53, 0.14);
+    }
+    .tag-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .proof-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .proof {
+      min-height: 86px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.88);
+    }
+    .proof-kicker {
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .proof strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .proof p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .main {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .sidebar {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 12px;
+    }
+    .panel-title {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .panel p,
+    .panel li {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+    .panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .panel li + li {
+      margin-top: 6px;
+    }
+    .content {
+      display: grid;
+      gap: 14px;
+      height: 100%;
+    }
+    .section {
+      border: 1px solid var(--line);
+      padding: 13px 14px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+    .section-title span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .card {
+      border: 1px solid var(--line);
+      padding: 14px 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(244, 234, 223, 0.48));
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      flex: 1 1 0;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .card-head h3 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+    .badge {
+      flex-shrink: 0;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .meta {
+      margin-bottom: 10px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .star-list {
+      display: grid;
+      gap: 8px;
+    }
+    .star-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .star-label {
+      padding-top: 1px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .star-item p,
+    .edu p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.68;
+    }
+    .edu + .edu {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .edu-head {
+      display: block;
+      margin-bottom: 6px;
+    }
+    .edu-head strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .edu-head span {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      text-align: left;
+    }
+    @media (max-width: 900px) {
+      .page {
+        width: auto;
+        margin: 0;
+        min-height: auto;
+        padding: 18px;
+        box-shadow: none;
+      }
+      .hero-top,
+      .proof-grid,
+      .main {
+        grid-template-columns: 1fr;
+      }
+      .avatar {
+        justify-self: start;
+      }
+    }
+    @media print {
+      @page {
+        size: A4;
+        margin: 5mm;
+      }
+      html {
+        width: 210mm;
+      }
+      body {
+        background: #fff;
+        zoom: 0.92;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page {
+        margin: 0;
+        width: auto;
+        min-height: auto;
+        padding: 0;
+        box-shadow: none;
+      }
+      .hero {
+        padding: 10px 12px 11px;
+      }
+      .eyebrow {
+        margin-bottom: 8px;
+        font-size: 10px;
+      }
+      .hero-top {
+        display: grid;
+        grid-template-columns: 1fr 108px;
+        gap: 12px;
+        align-items: start;
+      }
+      .name {
+        font-size: 30px;
+      }
+      .role {
+        margin-top: 6px;
+        font-size: 17px;
+      }
+      .headline {
+        margin-top: 8px;
+        font-size: 12px;
+        line-height: 1.55;
+      }
+      .avatar {
+        width: 108px;
+        justify-self: end;
+      }
+      .tag-row {
+        gap: 6px;
+        margin-top: 10px;
+      }
+      .tag {
+        padding: 4px 8px;
+        font-size: 11px;
+      }
+      .proof-grid {
+        gap: 8px;
+        grid-template-columns: repeat(3, 1fr);
+        margin-top: 10px;
+      }
+      .proof {
+        min-height: 72px;
+        padding: 9px;
+      }
+      .proof-kicker {
+        margin-bottom: 4px;
+        font-size: 10px;
+      }
+      .proof strong {
+        margin-bottom: 3px;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      .proof p {
+        font-size: 10.5px;
+        line-height: 1.45;
+      }
+      .main {
+        display: grid;
+        grid-template-columns: 196px 1fr;
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .sidebar {
+        gap: 8px;
+      }
+      .panel {
+        padding: 9px;
+      }
+      .panel-title {
+        margin-bottom: 6px;
+        font-size: 11px;
+      }
+      .panel p,
+      .panel li {
+        font-size: 11px;
+        line-height: 1.48;
+      }
+      .panel li + li {
+        margin-top: 4px;
+      }
+      .content {
+        gap: 10px;
+        height: 100%;
+      }
+      .section {
+        padding: 10px 11px 12px;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+      .section-title {
+        margin-bottom: 7px;
+        padding-bottom: 5px;
+      }
+      .section-title h2 {
+        font-size: 16px;
+      }
+      .section-title span {
+        font-size: 10px;
+      }
+      .cards {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      .card {
+        padding: 11px 9px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        flex: 1 1 0;
+      }
+      .card-head {
+        margin-bottom: 6px;
+        gap: 10px;
+      }
+      .card-head h3 {
+        font-size: 13px;
+        line-height: 1.32;
+      }
+      .badge {
+        padding: 3px 7px;
+        font-size: 10px;
+      }
+      .meta {
+        margin-bottom: 6px;
+        font-size: 10.5px;
+        line-height: 1.4;
+      }
+      .star-list {
+        gap: 6px;
+      }
+      .star-item {
+        grid-template-columns: 32px 1fr;
+        gap: 8px;
+      }
+      .star-label {
+        font-size: 10px;
+      }
+      .star-item p,
+      .edu p {
+        font-size: 11.5px;
+        line-height: 1.5;
+      }
+      .edu + .edu {
+        margin-top: 8px;
+        padding-top: 8px;
+      }
+      .edu-head {
+        margin-bottom: 4px;
+      }
+      .edu-head strong {
+        font-size: 12px;
+        line-height: 1.35;
+      }
+      .edu-head span {
+        margin-top: 2px;
+        font-size: 10.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="eyebrow">DeepSeek Resume</div>
+      <div class="hero-top">
+        <div>
+          <h1 class="name">许怡然</h1>
+          <div class="role">AGI核心业务管培生 / AI方向综合培养</div>
+          <div class="headline">能够在陌生主题中快速进入状态，建立理解框架，并把复杂信息转化为可执行结果。对 AI 与真实业务场景保持持续关注，适合在研究、产品与业务协同之间承担高潜力、高学习速度的综合型角色。</div>
+        </div>
+        <div class="avatar">
+          <img src="../assets/profile-photo.jpeg" alt="许怡然证件照" />
+        </div>
+      </div>
+      <div class="tag-row">
+        <div class="tag">真实业务场景交付</div>
+        <div class="tag">结构化流程拆解</div>
+        <div class="tag">AIGC 迭代探索</div>
+      </div>
+      <div class="proof-grid">
+        <div class="proof">
+          <div class="proof-kicker">Proof 01</div>
+          <strong>完成企业真实需求平台交付，而非只做概念页</strong>
+          <p>说明能进入具体业务场景，并把需求转成可交付结果。</p>
+        </div>
+        <div class="proof">
+          <div class="proof-kicker">Proof 02</div>
+          <strong>能把模糊想法拆成结构化步骤并组织成可推进流程</strong>
+          <p>在 Product Flow Agent 这类工作台尝试中训练“快速框定问题 → 逐步形成输出”的能力。</p>
+        </div>
+        <div class="proof">
+          <div class="proof-kicker">Proof 03</div>
+          <strong>围绕校园角色做 AIGC 视频迭代，并整理出多版发布成片</strong>
+          <p>说明对 AI 方向的兴趣不只停留在体验层，而是会主动试错、迭代并组织成可展示成果。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="main">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2 class="panel-title">基本信息</h2>
+          <p>电话：18857283381</p>
+          <p>邮箱：1025130154@qq.com</p>
+          <p>所在地：浙江杭州</p>
+          <p>学历：本科</p>
+          <p>院校：浙江大学</p>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">教育背景</h2>
+          <div class="edu">
+            <div class="edu-head">
+              <strong>浙江大学 竺可桢学院｜<br />金融学（本科）</strong>
+              <span>2022.08 - 2026.06</span>
+            </div>
+            <p>课程覆盖概率论、随机过程、时间序列分析、中级计量经济学、金融工程、证券投资学、Python、会计学等，提供定量分析与结构化学习基础。</p>
+          </div>
+          <div class="edu">
+            <div class="edu-head">
+              <strong>牛津大学 学术交流｜<br />AI 与机器学习课程学习</strong>
+              <span>2024.08 - 2024.09</span>
+            </div>
+            <p>系统学习优化算法、贝叶斯网络、神经网络与 Transformer，为持续关注 AI 与大模型技术动态及应用场景提供方法基础。</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">核心关键词</h2>
+          <ul>
+            <li>AI 与大模型持续关注</li>
+            <li>跨主题学习与迁移</li>
+            <li>复杂任务结构化拆解</li>
+            <li>调研、分析与内容组织</li>
+            <li>AIGC 视频迭代与可展示产物</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">能力侧重</h2>
+          <ul>
+            <li>信息整理与结论输出</li>
+            <li>Python / Excel / 结构化数据</li>
+            <li>英语沟通能力</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">荣誉奖项</h2>
+          <ul>
+            <li>全球资产配置模拟大赛优胜奖</li>
+            <li>全国大学生数学竞赛浙江赛区数学A类三等奖</li>
+            <li>浙江大学三等奖学金</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="content">
+        <section class="section">
+          <div class="section-title">
+            <h2>核心项目证据</h2>
+            <span>High Potential Signals</span>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <div class="card-head">
+                <h3>国能科技能碳平台｜企业数据平台 0-1 交付</h3>
+                <div class="badge">真实场景</div>
+              </div>
+              <div class="meta">类型：企业数字化能碳平台 ｜ 关键事实：支持 Excel/CSV、本地解析、不上传服务器、PNG 导出、静态部署、企业实际使用</div>
+              <div class="star-list">
+                <div class="star-item">
+                  <div class="star-label">场景</div>
+                  <p>面对企业能碳管理这一陌生但真实的业务主题，需要先理解指标口径和汇报场景，再决定产品该怎么搭。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">动作</div>
+                  <p>围绕上传 Excel/CSV、识别字段、切换图表和导出大屏组织平台结构，把真实业务需求转成可操作页面与部署结果。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">结果</div>
+                  <p>平台支持本地浏览器解析、不上传服务器、导出当前大屏 PNG，并已交付企业实际使用，说明自己能够进入具体业务并完成交付闭环。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Product Flow Agent｜把模糊想法整理成可执行流程工作台</h3>
+                <div class="badge">主动探索</div>
+              </div>
+              <div class="meta">类型：AI 产品流程工作台 ｜ 关键事实：7 步流程、统一 JSON 输出、服务端 DeepSeek API、失败自动回退本地 mock</div>
+              <div class="star-list">
+                <div class="star-item">
+                  <div class="star-label">场景</div>
+                  <p>围绕 AI 与产品结合的方向，希望不只停留在“有一个想法”，而是实际试验模糊需求怎样被一步步整理成结构化、可继续推进的工作流。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">动作</div>
+                  <p>把产品推进路径拆成 7 步网页流程，补齐结构化输入、阶段记忆、统一 JSON 输出，并通过服务端接入 DeepSeek API，同时保留异常场景下的本地回退。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">结果</div>
+                  <p>形成了一个能把“问题发现、方案整理、Demo 规划、PRD 输出”串起来的可运行工作台，说明自己会主动把 AI 方向兴趣推进为真实可演示的结构化产物。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>求翼｜校园角色 AIGC 迭代项目</h3>
+                <div class="badge">主动实践</div>
+              </div>
+              <div class="meta">类型：校园角色 / AIGC 视频创作 ｜ 关键事实：角色设定、分镜 JSON、多版视频迭代、1.0 / 2.0 / 3.0 发布版本与封面整理</div>
+              <div class="star-list">
+                <div class="star-item">
+                  <div class="star-label">场景</div>
+                  <p>围绕校园角色/IP 的创作方向，希望不只停留在“想做一个故事或角色”的兴趣层，而是实际试验 AIGC 内容怎样经过多轮调整后形成可展示成片。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">动作</div>
+                  <p>完成角色设定、提示词探索、分镜 JSON 组织、关键动作与情绪连续性约束，并围绕视频版本和封面持续筛选、修正与迭代。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">结果</div>
+                  <p>形成了 1.0、2.0、3.0 多版发布视频和封面，不是一次性生成即停止，而是把 AIGC 方向兴趣推进为有迭代过程、有完成态的可展示成果。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>数独小游戏｜从想法到上线展示的可运行 Demo</h3>
+                <div class="badge">执行意愿</div>
+              </div>
+              <div class="meta">类型：To C Demo ｜ 关键事实：9x9 / 4x4 双版本、SQLite 访问统计 API、独立统计页、Render 部署</div>
+              <div class="star-list">
+                <div class="star-item">
+                  <div class="star-label">场景</div>
+                  <p>希望把个人体验想法变成真正能打开、能访问、能被回看数据的成品，而不是停在静态展示页。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">动作</div>
+                  <p>完成双版本页面、Node 服务托管、统计接口和独立统计页，把玩法、部署和数据回收都纳入同一个 Demo。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">结果</div>
+                  <p>项目可本地运行也可部署上线，统计接口返回 PV、UV、7 日趋势和来源渠道聚合结果，体现把想法推进到成品展示的执行意愿。</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+</body>
+</html>

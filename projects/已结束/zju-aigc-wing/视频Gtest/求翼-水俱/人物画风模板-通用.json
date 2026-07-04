@@ -1,0 +1,79 @@
+{
+  "template_id": "zju_character_visual_style_template_v1",
+  "template_name": "人物画风模板-通用",
+  "source_reference_image": "/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/浙江大学标志拟人/视频Gtest/求翼-水俱/人物参考.jpg",
+  "purpose": "用于浙江大学标志拟人项目中的人物生图，统一人物画风，同时允许替换不同年龄、性别、身份和动作。",
+  "style_core": {
+    "fixed_style_anchor_en": "high-quality cinematic anime character rendering, clean delicate facial features, clear expressive eyes, soft natural skin shading, refined hair strands, polished hand details, natural body proportions, elegant and believable pose, realistic casual or campus clothing, bright transparent daylight, fresh and healing atmosphere, detailed but clean rendering",
+    "fixed_style_anchor_zh": "高质量电影感动漫人物渲染，五官干净细腻，眼睛清透有神，皮肤明暗柔和自然，发丝精细，手部细节精修，身体比例自然，姿态优雅可信，服装真实简洁，光线明亮通透，整体清新治愈，细节丰富但画面干净"
+  },
+  "variable_slots": {
+    "character_identity_en": "[young college girl / male student / middle-aged teacher / coach / teammate / passerby]",
+    "character_identity_zh": "[年轻女大学生 / 男大学生 / 中年老师 / 教练 / 队友 / 路人]",
+    "hairstyle_en": "[high ponytail / short black hair / tied-back hair / shoulder-length hair]",
+    "hairstyle_zh": "[高马尾 / 黑色短发 / 扎起的头发 / 及肩发]",
+    "expression_en": "[gentle / focused / calm / warm / slightly shy / cheerful]",
+    "expression_zh": "[温柔 / 专注 / 平静 / 温暖 / 略害羞 / 开心]",
+    "pose_en": "[leaning forward slightly / sitting naturally / reaching out gently / turning back softly]",
+    "pose_zh": "[微微前倾 / 自然坐姿 / 轻柔伸手 / 轻轻回头]",
+    "clothing_en": "[clean campus outfit / sporty watersports clothing / simple casual wear]",
+    "clothing_zh": "[干净校园穿搭 / 水上运动服装 / 简洁日常服装]",
+    "action_en": "[gently holding Qiuyi / placing Qiuyi on the kayak / looking at Qiuyi / smiling softly]",
+    "action_zh": "[轻轻抱着求翼 / 将求翼放到皮划艇上 / 看着求翼 / 轻轻微笑]",
+    "scene_relation_en": "[in the Zhejiang University watersports setting / on a yellow kayak / beside the dock / facing the bridge]",
+    "scene_relation_zh": "[在浙江大学水俱场景中 / 在黄色皮划艇上 / 靠近码头 / 朝向桥的方向]"
+  },
+  "prompt_templates": {
+    "positive_prompt_en": "[character_identity_en], [hairstyle_en], [expression_en], [pose_en], [clothing_en], [action_en], [scene_relation_en], high-quality cinematic anime character rendering, clean delicate facial features, clear expressive eyes, soft natural skin shading, refined hair strands, polished hand details, natural body proportions, elegant and believable pose, bright transparent daylight, fresh and healing atmosphere, detailed but clean rendering",
+    "positive_prompt_zh": "[character_identity_zh]，[hairstyle_zh]，[expression_zh]，[pose_zh]，[clothing_zh]，[action_zh]，[scene_relation_zh]，高质量电影感动漫人物渲染，五官干净细腻，眼睛清透有神，皮肤明暗柔和自然，发丝精细，手部细节精修，身体比例自然，姿态优雅可信，光线明亮通透，整体清新治愈，细节丰富但画面干净",
+    "negative_prompt_en": "photorealistic face, chibi human proportions, exaggerated cartoon face, heavy makeup, greasy skin, bad anatomy, extra fingers, deformed hands, stiff pose, low detail, messy rendering, dark gloomy lighting, uncanny realism, fashion editorial exaggeration",
+    "negative_prompt_zh": "写实真人脸，Q版人类比例，夸张卡通脸，浓妆，油腻皮肤，人体结构错误，多余手指，手部畸形，姿势僵硬，低细节，渲染混乱，阴暗压抑光线，诡异写实感，过度时尚大片风"
+  },
+  "style_must_keep": [
+    "人物不是写实真人，而是高精细动漫电影感",
+    "五官柔和自然，不夸张，不幼态化",
+    "眼睛清透有高光，但不能过大",
+    "皮肤要通透干净，不能厚重磨皮或油腻",
+    "头发要有发丝感和柔和高光",
+    "手部必须精细自然",
+    "动作要温柔可信，避免僵硬摆拍",
+    "整体气质保持清新、温暖、治愈"
+  ],
+  "style_must_avoid": [
+    "过强写实感",
+    "低幼萝莉感",
+    "偶像写真风",
+    "夸张性感风",
+    "强烈御姐风",
+    "脏乱厚涂感",
+    "恐怖谷式假真人",
+    "畸形手和错误肢体"
+  ],
+  "example_instance": {
+    "character_identity_en": "a gentle college girl",
+    "character_identity_zh": "温柔的女大学生",
+    "hairstyle_en": "long black high ponytail with airy wispy bangs",
+    "hairstyle_zh": "黑色高马尾，轻薄碎刘海",
+    "expression_en": "warm and caring",
+    "expression_zh": "温暖关切",
+    "pose_en": "leaning forward slightly",
+    "pose_zh": "微微前倾",
+    "clothing_en": "clean sporty watersports clothing with a blue life vest",
+    "clothing_zh": "干净的水上运动穿搭，穿蓝色救生衣",
+    "action_en": "gently placing Qiuyi onto the front of a yellow kayak",
+    "action_zh": "轻轻将求翼放到黄色皮划艇前方",
+    "scene_relation_en": "in the Zhejiang University watersports setting facing the bridge",
+    "scene_relation_zh": "在浙江大学水俱场景中，朝向桥的方向"
+  },
+  "usage_rules": [
+    "后续涉及人物生图时，先固定 style_core，再替换 variable_slots 中的角色身份、发型、动作和场景关系。",
+    "如果需要更强的人物一致性，建议同时附上人物参考图作为角色锚点。",
+    "如果角色身份变化较大，例如老师、教练、男生，只改人物变量层，不改 fixed_style_anchor。",
+    "涉及手部近景时，建议额外强化 polished hand details, natural fingers, clean hands。",
+    "如果场景仍在水俱环境，可优先保留 clean sporty watersports clothing 或 campus clothing 这类服装方向词。"
+  ],
+  "quick_copy_fields": {
+    "style_anchor_en": "high-quality cinematic anime character rendering, clean delicate facial features, clear expressive eyes, soft natural skin shading, refined hair strands, polished hand details, natural body proportions, bright transparent daylight, fresh and healing atmosphere",
+    "style_anchor_zh": "高质量电影感动漫人物渲染，五官干净细腻，眼睛清透有神，皮肤明暗柔和自然，发丝精细，手部细节精修，身体比例自然，光线明亮通透，整体清新治愈"
+  }
+}

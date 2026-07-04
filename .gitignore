@@ -6,3 +6,4 @@
 openclaw-workspace-state.json
 *.log
 node_modules/
+tmp/

@@ -1,0 +1,47 @@
+# 《时间的梦境》素材生图 Excel 索引
+
+- 总控文件：`/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/时间的梦境_全素材生图总控.xlsx`
+- 四个关键重生成文件：
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/S级/道具包/时间的梦境_怀表AIXTV生图执行清单_重生成.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/A级/道具包/时间的梦境_密信AIXTV生图执行清单_重生成.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/S级/角色包/时间的梦境_民国主角AIXTV生图执行清单_重生成.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/S级/角色包/时间的梦境_现代主角AIXTV生图执行清单_重生成.xlsx`
+- 其余资产分表：
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/C级/场景包/A-extra-20260613-001-v1_城市普通人群像补镜_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/S级/关键帧包/A-frame-20260613-001-v1_怀表镜面时空转场关键帧_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/S级/关键帧包/A-frame-20260613-002-v1_跌倒抓回怀表关键帧_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/S级/关键帧包/A-frame-20260613-003-v1_怀表开盖逼近12点关键帧_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/S级/关键帧包/A-frame-20260613-004-v1_鱼档白光追捕关键帧_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/S级/关键帧包/A-frame-20260613-005-v1_水珠转微尘关键帧_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/S级/关键帧包/A-frame-20260613-006-v1_跳窗叠化关键帧_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/S级/关键帧包/A-frame-20260613-007-v1_现代托表回望城市关键帧_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/S级/关键帧包/A-frame-20260613-008-v1_怀表映民国青年关键帧_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/S级/关键帧包/A-frame-20260613-009-v1_无人机夜空编队关键帧_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/A级/功能节点包/A-node-20260613-001-v1_立钟节点包_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/A级/功能节点包/A-node-20260613-002-v1_草鞋踏水洼节点包_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/A级/功能节点包/A-node-20260613-003-v1_街角特务与礼帽节点包_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/A级/功能节点包/A-node-20260613-004-v1_检录大屏节点包_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/A级/功能节点包/A-node-20260613-005-v1_绿色通道与通行证节点包_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/A级/功能节点包/A-node-20260613-006-v1_检录闸机绿灯节点包_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/A级/功能节点包/A-node-20260613-007-v1_货船离港节点包_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/A级/道具包/A-prop-20260613-003-v1_报纸悲剧信息包_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/A级/功能节点包/A-prop-20260613-004-v1_手机来电与蓝牙耳机节点包_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/A级/功能节点包/A-role-20260613-003-v1_前线同伴节点包_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/A级/功能节点包/A-role-20260613-004-v1_特务角色节点包_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-001-v1_巨型绿植时钟航拍版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-002-v1_现代广场地面时钟指针近景版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-003-v1_民国学堂走廊细雨版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-004-v1_钱江新城细雨奔跑版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-005-v1_民国雨巷中到急雨版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-006-v1_过街天桥 AR 导航版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-007-v1_旧牌坊与断桥远轮廓版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-008-v1_断桥湿滑大雨版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-009-v1_江边栈道雨渐弱版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-010-v1_钱塘江旧码头暴雨版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-011-v1_大莲花外广场雨停版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-012-v1_大莲花入口公共时刻版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-013-v1_民国阁楼暴雨版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-014-v1_大莲花内通道雨停版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-015-v1_现代正式赛道转晴版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-016-v1_杭州夜生活转晴版_AIXTV生图执行清单.xlsx`
+  - `/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/HFAIIFF/outputs/all_asset_exec/individual/B级/场景包/A-scene-20260613-017-v1_休息区长椅与怀表静置版_AIXTV生图执行清单.xlsx`

@@ -1,0 +1,202 @@
+{
+  "main": {
+    "id": "cecbb67350f98f3f",
+    "type": "split",
+    "children": [
+      {
+        "id": "c1e6e7e866a2221a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3a6590ad5aac1996",
+            "type": "leaf",
+            "state": {
+              "type": "image",
+              "state": {
+                "file": "outputs/watch_exec/时间的梦境_怀表AIXTV生图执行清单_执行清单预览.png"
+              },
+              "icon": "lucide-image",
+              "title": "时间的梦境_怀表AIXTV生图执行清单_执行清单预览"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "7d2eaa330f6c72fe",
+    "type": "split",
+    "children": [
+      {
+        "id": "d95093054614988a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "228dcc689aa5e978",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "0d2e399175cbf53f",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "98080fe462f619ea",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "2b9a4879ed8af7eb",
+    "type": "split",
+    "children": [
+      {
+        "id": "13f794aff9133547",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "55b7b25c03855d1a",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "outputs/watch_exec/时间的梦境_怀表AIXTV生图执行清单_执行清单预览.png",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "时间的梦境_怀表AIXTV生图执行清单_执行清单预览 的反向链接列表"
+            }
+          },
+          {
+            "id": "719b1ba53a591846",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "outputs/watch_exec/时间的梦境_怀表AIXTV生图执行清单_执行清单预览.png",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "时间的梦境_怀表AIXTV生图执行清单_执行清单预览 的出链列表"
+            }
+          },
+          {
+            "id": "5761e83cabbe9974",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "99c4d71e9a848f88",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "d13c285f2e0de81c",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "outputs/watch_exec/时间的梦境_怀表AIXTV生图执行清单_执行清单预览.png",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "时间的梦境_怀表AIXTV生图执行清单_执行清单预览 的大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "3a6590ad5aac1996",
+  "lastOpenFiles": [
+    "00_HFAIIFF_比赛留痕库/03_素材生成证据/AIXTV生图规则_按素材重要级.md",
+    "outputs/watch_exec/时间的梦境_怀表AIXTV生图执行清单.xlsx",
+    "outputs/watch_exec/时间的梦境_怀表AIXTV生图执行清单_执行清单预览.png",
+    "outputs/watch_exec/build_watch_execution_workbook.mjs",
+    "00_HFAIIFF_比赛留痕库/98_模板/会话记录模板.md",
+    "00_HFAIIFF_比赛留痕库/98_模板/里程碑验收模板.md",
+    "00_HFAIIFF_比赛留痕库/98_模板/人工操作与环境证明模板.md",
+    "00_HFAIIFF_比赛留痕库/98_模板/日报模板.md",
+    "00_HFAIIFF_比赛留痕库/98_模板/素材证据卡模板.md",
+    "00_HFAIIFF_比赛留痕库/98_模板/提交归档模板.md",
+    "00_HFAIIFF_比赛留痕库/98_模板/制作过程记录模板.md",
+    "00_HFAIIFF_比赛留痕库/07_复盘与流程化沉淀/README.md",
+    "准备资料/Day2_对外详细日程_v1.pdf",
+    "准备资料/04_赛前准备清单.pdf",
+    "准备资料/00_参赛者手册_v1.1.pdf"
+  ]
+}

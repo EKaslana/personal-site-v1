@@ -1,0 +1,431 @@
+/* ============================================================
+   浙大金融答辩 PPT 生成器
+   配色：浙大蓝 #003F88 · 米色 #D0B296 · 浅蓝 #D9E5F2 · 文字 #262626
+   字体：思源宋体 / 微软雅黑（中文）+ Inter（英文/数字）
+   ============================================================ */
+
+:root {
+  --zju-blue: #003F88;
+  --zju-blue-dk: #1F3864;
+  --zju-blue-hl: #2B7BD6;
+  --beige: #D0B296;
+  --light-blue: #D9E5F2;
+  --light-blue-2: #EAF1F8;
+  --text-dark: #262626;
+  --text-muted: #5a5a5a;
+  --border: #E2E6EB;
+  --bg: #F7F8FA;
+  --bg-card: #ffffff;
+
+  --radius: 10px;
+  --shadow-sm: 0 1px 2px rgba(0, 63, 136, 0.04), 0 2px 8px rgba(0, 63, 136, 0.04);
+  --shadow-md: 0 4px 16px rgba(0, 63, 136, 0.08);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: "PingFang SC", "Microsoft YaHei", "微软雅黑", "Helvetica Neue",
+               -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+  line-height: 1.6;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--zju-blue); text-decoration: none; }
+a:hover { color: var(--zju-blue-hl); }
+
+/* ============== Hero ============== */
+.hero {
+  background: linear-gradient(135deg, var(--zju-blue) 0%, var(--zju-blue-dk) 100%);
+  color: #fff;
+  padding: 48px 24px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  /* 远山水墨纹理装饰 */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/bg_mountain.png") center bottom / cover no-repeat;
+  opacity: 0.18;
+  pointer-events: none;
+}
+.hero-inner {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.hero-logo img {
+  width: 96px;
+  height: 96px;
+  display: block;
+  filter: brightness(0) invert(1);
+}
+.hero-text { flex: 1; }
+.hero-text h1 {
+  margin: 0 0 6px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.subtitle {
+  margin: 0 0 20px;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ============== Buttons ============== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.btn-primary {
+  background: #fff;
+  color: var(--zju-blue);
+  border-color: #fff;
+}
+.btn-primary:hover {
+  background: var(--light-blue);
+  color: var(--zju-blue-dk);
+}
+.btn-ghost {
+  background: transparent;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
+}
+.btn-secondary {
+  background: var(--zju-blue);
+  color: #fff;
+  border-color: var(--zju-blue);
+}
+.btn-secondary:hover {
+  background: var(--zju-blue-dk);
+  border-color: var(--zju-blue-dk);
+}
+.btn.big {
+  padding: 14px 36px;
+  font-size: 16px;
+}
+.footer-actions .btn-primary {
+  background: var(--zju-blue);
+  color: #fff;
+  border-color: var(--zju-blue);
+  box-shadow: var(--shadow-md);
+}
+.footer-actions .btn-primary:hover {
+  background: var(--zju-blue-dk);
+}
+
+/* ============== Layout ============== */
+.container {
+  max-width: 1180px;
+  margin: -32px auto 0;
+  padding: 0 24px 60px;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+/* ============== 侧边导航 ============== */
+.progress-nav {
+  position: sticky;
+  top: 24px;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 18px 16px;
+}
+.progress-title {
+  font-weight: 700;
+  color: var(--zju-blue);
+  font-size: 14px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--light-blue);
+}
+.progress-nav ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: nav;
+}
+.progress-nav ol li {
+  counter-increment: nav;
+  margin: 6px 0;
+}
+.progress-nav ol li a {
+  display: block;
+  padding: 6px 8px 6px 32px;
+  position: relative;
+  color: var(--text-dark);
+  font-size: 13.5px;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+.progress-nav ol li a::before {
+  content: counter(nav);
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--light-blue);
+  color: var(--zju-blue);
+  font-weight: 700;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.progress-nav ol li a:hover {
+  background: var(--light-blue-2);
+  color: var(--zju-blue);
+}
+
+/* ============== 表单卡片 ============== */
+.form-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 24px 28px 28px;
+  scroll-margin-top: 24px;
+}
+.card h2 {
+  margin: 0 0 18px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--zju-blue);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--light-blue);
+}
+.card h2 .num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: var(--zju-blue);
+  color: #fff;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+.card h3 {
+  font-size: 15px;
+  color: var(--zju-blue);
+  margin: 18px 0 8px;
+  padding-left: 10px;
+  border-left: 3px solid var(--zju-blue);
+}
+.card .hint {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 6px 0 10px;
+  padding: 8px 12px;
+  background: var(--light-blue-2);
+  border-radius: 6px;
+  border-left: 3px solid var(--zju-blue-hl);
+}
+
+/* ============== Word Upload ============== */
+.upload-card {
+  border: 1px solid rgba(0, 63, 136, 0.08);
+}
+.dropzone {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 118px;
+  padding: 20px;
+  border: 2px dashed #B8C7D8;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #F8FBFF 0%, #FFFFFF 100%);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.dropzone:hover,
+.dropzone:focus,
+.dropzone.is-dragover {
+  outline: none;
+  border-color: var(--zju-blue);
+  background: #F0F6FF;
+  box-shadow: 0 0 0 3px rgba(0, 63, 136, 0.08);
+}
+.dropzone-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 8px;
+  background: var(--zju-blue);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+.dropzone-title {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--zju-blue);
+}
+.dropzone-status {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.upload-card.is-working .dropzone-status { color: var(--zju-blue); }
+.upload-card.is-success .dropzone-status { color: #1D7F45; }
+.upload-card.is-error .dropzone-status { color: #B42318; }
+
+/* ============== Form Fields ============== */
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+.full { grid-column: 1 / -1; }
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+  margin-bottom: 12px;
+}
+
+input[type="text"], textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-dark);
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  font-weight: 400;
+}
+input[type="text"]:focus, textarea:focus {
+  outline: none;
+  border-color: var(--zju-blue);
+  box-shadow: 0 0 0 3px rgba(0, 63, 136, 0.1);
+}
+textarea {
+  resize: vertical;
+  min-height: 60px;
+  line-height: 1.6;
+  font-family: "PingFang SC", "Microsoft YaHei", "微软雅黑", Consolas, monospace;
+}
+
+/* ============== Footer 按钮区 ============== */
+.footer-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+  padding: 32px;
+  background: linear-gradient(135deg, var(--light-blue-2), #fff);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ============== Footer ============== */
+.page-footer {
+  text-align: center;
+  padding: 28px 24px;
+  color: var(--text-muted);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+/* ============== Overlay ============== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 30, 70, 0.55);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: #fff;
+  gap: 18px;
+  z-index: 1000;
+  font-size: 15px;
+}
+.overlay.hidden { display: none; }
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============== Responsive ============== */
+@media (max-width: 900px) {
+  .container { grid-template-columns: 1fr; }
+  .progress-nav { position: static; }
+  .hero-inner { flex-direction: column; text-align: center; }
+  .hero-text h1 { font-size: 26px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .dropzone { grid-template-columns: 1fr; text-align: center; }
+  .dropzone-icon,
+  .dropzone .btn { justify-self: center; }
+}

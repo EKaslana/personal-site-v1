@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>浙大金融答辩 PPT 生成器</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- PptxGenJS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+</head>
+<body>
+
+<!-- ============== 顶部 Hero ============== -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-logo">
+      <img src="assets/zju_logo.png" alt="浙江大学" />
+    </div>
+    <div class="hero-text">
+      <h1>浙大金融答辩 PPT 生成器</h1>
+      <p class="subtitle">填入论文要素，一键生成 24 页浙江大学风格毕业答辩 PPT</p>
+      <div class="hero-actions">
+        <button id="btn-load-demo" class="btn btn-ghost">填入示例数据</button>
+        <button id="btn-clear" class="btn btn-ghost">清空</button>
+        <button id="btn-generate" class="btn btn-primary">生成并下载 PPT</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============== 表单主体 ============== -->
+<main class="container">
+
+  <!-- 进度指引 -->
+  <aside class="progress-nav">
+    <div class="progress-title">章节导航</div>
+    <ol id="progress-list">
+      <li><a href="#sec-meta">封面信息</a></li>
+      <li><a href="#sec-intro">绪论</a></li>
+      <li><a href="#sec-lit">文献综述</a></li>
+      <li><a href="#sec-inst">制度背景</a></li>
+      <li><a href="#sec-design">研究设计</a></li>
+      <li><a href="#sec-emp">实证分析</a></li>
+      <li><a href="#sec-concl">结论与展望</a></li>
+    </ol>
+  </aside>
+
+  <div class="form-wrap">
+
+  <!-- Word 上传 -->
+  <section class="card upload-card" id="sec-upload">
+    <h2><span class="num">0</span>Word 文档导入</h2>
+    <div id="word-dropzone" class="dropzone" role="button" tabindex="0" aria-controls="word-file">
+      <input id="word-file" class="file-input" type="file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+      <div class="dropzone-icon">DOC</div>
+      <div>
+        <p class="dropzone-title">拖拽 Word 文档到这里</p>
+        <p id="word-status" class="dropzone-status">支持 .doc / .docx，当前使用 mock 分析填充</p>
+      </div>
+      <button id="btn-upload-word" class="btn btn-secondary" type="button">选择文件</button>
+    </div>
+  </section>
+
+  <!-- 1. 封面 -->
+  <section class="card" id="sec-meta">
+    <h2><span class="num">1</span>封面信息</h2>
+    <div class="grid-2">
+      <label>论文标题（中）<input type="text" id="f-title-cn" placeholder="例如：地方政府专项债发行与中小银行风险" /></label>
+      <label>副标题<input type="text" id="f-subtitle-cn" placeholder="例如：——基于 2015—2024 年我国中小银行的实证研究" /></label>
+      <label>论文标题（英）<input type="text" id="f-title-en" placeholder="Local Government Special Bond Issuance and Risk of SMBs" /></label>
+      <label>英文副标题<input type="text" id="f-subtitle-en" placeholder="An Empirical Study Based on Chinese SMBs" /></label>
+      <label>学院/系<input type="text" id="f-faculty" placeholder="经济学院金融学系" /></label>
+      <label>作者姓名<input type="text" id="f-author" placeholder="许怡然" /></label>
+      <label>导师<input type="text" id="f-advisor" placeholder="章 华" /></label>
+      <label>答辩日期<input type="text" id="f-date" placeholder="2026 年 3 月" /></label>
+    </div>
+  </section>
+
+  <!-- 2. 绪论 -->
+  <section class="card" id="sec-intro">
+    <h2><span class="num">2</span>绪论</h2>
+    <label class="full">研究背景（一段话，含关键词加粗用 **粗体** 标记）
+      <textarea id="f-background" rows="4" placeholder="近年来，地方政府 **专项债发行规模** 快速攀升……"></textarea>
+    </label>
+    <label class="full">研究问题（每行一条）
+      <textarea id="f-question" rows="3" placeholder="专项债发行是否影响中小银行风险？&#10;财政压力是否会调节这一影响？"></textarea>
+    </label>
+    <label class="full">研究内容/章节简介（每行一条）
+      <textarea id="f-content" rows="4" placeholder="引言与文献综述：交代背景与缺口&#10;制度背景与研究假设：理论推导 + 提出 H1、H2&#10;研究设计：样本变量与模型&#10;实证分析：基准+机制+稳健+异质&#10;结论与政策建议"></textarea>
+    </label>
+    <div class="grid-2">
+      <label class="full">研究意义（每行一条）
+        <textarea id="f-significance" rows="4" placeholder="理论意义：从**专项债视角**拓展……&#10;实践意义：为**政策设计**提供依据……"></textarea>
+      </label>
+      <label class="full">创新点（每行一条）
+        <textarea id="f-innovation" rows="4" placeholder="研究视角创新：将专项债从一般政府债务中剥离……&#10;理论机制创新：引入**地方财政压力**作为调节变量……"></textarea>
+      </label>
+    </div>
+  </section>
+
+  <!-- 3. 文献综述 -->
+  <section class="card" id="sec-lit">
+    <h2><span class="num">3</span>文献综述</h2>
+    <p class="hint">将分为 4 页：政府债务扩张 / 资本金补充 / 隐性担保与财政压力 / 文献评述。每页填 3-5 条要点（每行一条）。</p>
+    <label class="full">3.1 政府债务扩张与银行风险
+      <textarea id="f-lit-1" rows="4"></textarea>
+    </label>
+    <label class="full">3.2 专项债直接补充银行资本金
+      <textarea id="f-lit-2" rows="4"></textarea>
+    </label>
+    <label class="full">3.3 政府隐性担保、财政压力与银行风险
+      <textarea id="f-lit-3" rows="4"></textarea>
+    </label>
+    <label class="full">3.4 文献评述（已有研究的不足）
+      <textarea id="f-lit-4" rows="4"></textarea>
+    </label>
+  </section>
+
+  <!-- 4. 制度背景 -->
+  <section class="card" id="sec-inst">
+    <h2><span class="num">4</span>制度背景</h2>
+    <label class="full">引言段（一句话概括）
+      <input type="text" id="f-inst-intro" placeholder="例如：我国专项债制度建设以多阶段渐进式方式展开……" />
+    </label>
+    <p class="hint">填写 4 个发展阶段（每个阶段一行：年份 | 名称 | 描述，用 `|` 分隔）</p>
+    <label class="full">阶段列表
+      <textarea id="f-inst-stages" rows="6" placeholder="2014—2015 | 法律地位确立 | 新《预算法》允许地方政府发行专项债……&#10;2017—2018 | 品种与机制完善 | 试点收益自平衡品种……&#10;2019—2020 | 扩容与用途扩展 | 规模显著扩容并允许用作部分项目资本金……&#10;2021 至今 | 穿透监管+提质增效 | 强化项目储备……"></textarea>
+    </label>
+  </section>
+
+  <!-- 5. 研究设计 -->
+  <section class="card" id="sec-design">
+    <h2><span class="num">5</span>研究设计</h2>
+    <div class="grid-2">
+      <label class="full">研究假设 H1
+        <textarea id="f-h1" rows="3" placeholder="H1：专项债发行规模与中小银行风险水平负相关。"></textarea>
+      </label>
+      <label class="full">研究假设 H2
+        <textarea id="f-h2" rows="3" placeholder="H2：地方财政压力会削弱专项债对银行风险的缓释作用。"></textarea>
+      </label>
+    </div>
+    <div class="grid-2">
+      <label>样本期间<input type="text" id="f-sample-period" placeholder="2015—2024 年" /></label>
+      <label>样本数量<input type="text" id="f-sample-size" placeholder="110 家中小银行，1027 个观测" /></label>
+      <label>数据来源<input type="text" id="f-data-source" placeholder="CSMAR、中国地方政府债券信息公开平台、Wind" /></label>
+      <label>处理方法<input type="text" id="f-data-method" placeholder="上下 1% 缩尾；使用 EXCEL、SAS、Python" /></label>
+    </div>
+    <label class="full">变量设定（每行一条，格式：变量类型 | 变量名 | 测度方法）
+      <textarea id="f-vars" rows="6" placeholder="被解释变量 | 中小银行风险 Risk | 风险加权资产 / 总资产&#10;核心解释变量 | 专项债发行额 LGSB | ln(原始专项债发行总额 + 1)&#10;调节变量 | 财政压力 Deficit | (一般公共预算支出 − 收入) / GDP&#10;替代被解释变量 | 不良贷款率 NPL | 用于稳健性检验&#10;控制变量 | 银行层面 | Size、CR、LDR、BSL、Deposit&#10;控制变量 | 地区层面 | GDP、CPI"></textarea>
+    </label>
+    <div class="grid-2">
+      <label class="full">基准回归模型 (4-1)
+        <input type="text" id="f-eq1" placeholder="Risk_{i,t} = α₀ + α₁·LGSB_{r,t} + β·Controls + λ_i + μ_t + ε" />
+      </label>
+      <label class="full">机制（调节效应）模型 (4-2)
+        <input type="text" id="f-eq2" placeholder="Risk_{i,t} = α₀ + α₁·LGSB + α₂·Deficit + α₃·LGSB×Deficit + β·Controls + λ_i + μ_t + ε" />
+      </label>
+    </div>
+  </section>
+
+  <!-- 6. 实证分析 -->
+  <section class="card" id="sec-emp">
+    <h2><span class="num">6</span>实证分析</h2>
+
+    <h3>6.1 描述统计</h3>
+    <label class="full">描述统计表（每行一条：变量 | 均值 | 标准差 | 最小值 | 最大值）
+      <textarea id="f-desc" rows="6" placeholder="Risk | 64.46 | 8.96 | 36.14 | 89.32&#10;LGSB | 7.28 | 0.77 | 4.23 | 9.16&#10;Deficit | 0.066 | 0.041 | 0.013 | 0.275&#10;NPL | 1.62 | 0.95 | 0.34 | 5.21&#10;Size | 25.31 | 1.42 | 22.46 | 28.93"></textarea>
+    </label>
+
+    <h3>6.2 基准回归</h3>
+    <label class="full">回归结果表（每行：变量名 | 列(1) | 列(2) | 列(3) | 列(4)，固定效应行用 No/Yes）
+      <textarea id="f-reg" rows="10" placeholder="LGSB | -0.9470*** | -2.2809*** | -1.5821*** | -1.7213***&#10;Size | — | -5.8021*** | — | -4.7615***&#10;CR | — | -0.1342*** | — | -0.0985***&#10;LDR | — | 0.0871*** | — | 0.0612***&#10;BSL | — | 0.0524** | — | 0.0438**&#10;Deposit | — | 0.0762** | — | 0.0581**&#10;GDP | — | -1.2034* | — | -0.8927*&#10;CPI | — | 0.0142 | — | 0.0098&#10;Bank FE | No | No | Yes | Yes&#10;Year FE | No | No | Yes | Yes&#10;N | 1027 | 1027 | 1027 | 1027&#10;Adj.R² | 0.082 | 0.341 | 0.502 | 0.587"></textarea>
+    </label>
+    <label class="full">基准回归结论（一句话）
+      <input type="text" id="f-reg-concl" placeholder="地方政府专项债发行规模与中小银行风险水平显著负相关。" />
+    </label>
+
+    <h3>6.3 机制分析（财政压力调节效应）</h3>
+    <label class="full">关键系数与结论
+      <textarea id="f-mech" rows="4" placeholder="列(4) LGSB×Deficit = **18.9906***&#10;财政压力高的地区，专项债的风险缓释作用被削弱甚至反转。"></textarea>
+    </label>
+
+    <h3>6.4 稳健性检验</h3>
+    <label class="full">稳健性发现
+      <textarea id="f-robust" rows="5" placeholder="替换被解释变量为 NPL 后：&#10;列(3)(4) LGSB = 0.2026***、0.1327** 转为正显著&#10;交互项 LGSB×Deficit = 1.9575***&#10;说明：风险加权资产维度风险下降，但 NPL 维度可能上升。"></textarea>
+    </label>
+
+    <h3>6.5 内生性检验</h3>
+    <label class="full">IV-2SLS 关键指标
+      <textarea id="f-endo" rows="4" placeholder="工具变量：地区滞后期一般公共预算收入&#10;第一阶段 F 值 = 1508 / 219 / 61 / 56（远超 10）&#10;DWH p 值 = 0.37–0.86（未拒绝外生性）&#10;结论：基准结论稳健。"></textarea>
+    </label>
+
+    <h3>6.6 异质性分析</h3>
+    <label class="full">异质性发现（每行一条）
+      <textarea id="f-hetero" rows="4" placeholder="小规模银行对财政压力下的专项债扩张更敏感&#10;城商行、农商行受影响显著大于股份制银行&#10;高财政压力地区银行的风险传导更强"></textarea>
+    </label>
+  </section>
+
+  <!-- 7. 结论 -->
+  <section class="card" id="sec-concl">
+    <h2><span class="num">7</span>结论与展望</h2>
+    <label class="full">研究结论（每行一条）
+      <textarea id="f-concl" rows="5" placeholder="专项债发行总体上**降低了**中小银行风险加权资产维度风险&#10;财政压力是关键调节变量，会削弱乃至反转该效应&#10;NPL 维度风险可能伴随项目偿付压力而上升&#10;银行规模与性质决定了风险传导差异"></textarea>
+    </label>
+    <label class="full">政策建议（每行一条，建议 6 条）
+      <textarea id="f-policy" rows="7" placeholder="一、提高资金使用质量&#10;二、差异化专项债管理机制&#10;三、强化财政—金融信息联动&#10;四、差异化银行风险监管&#10;五、提升银行项目识别能力&#10;六、完善政策效果评估体系"></textarea>
+    </label>
+    <label class="full">研究不足与未来展望（每行一条）
+      <textarea id="f-future" rows="4" placeholder="样本期受数据可得性约束&#10;微观层面银行—项目对应数据缺失&#10;省级面板下个体异质性识别有限&#10;未来可结合更精细的项目层数据深入研究"></textarea>
+    </label>
+  </section>
+
+  <!-- 底部生成按钮 -->
+  <div class="footer-actions">
+    <button id="btn-generate-2" class="btn btn-primary big">生成并下载 PPT</button>
+  </div>
+
+  </div><!-- /.form-wrap -->
+
+</main>
+
+<footer class="page-footer">
+  <p>浙大金融答辩 PPT 生成器 · 模板基于浙江大学经济学院答辩 PPT 复刻 · 字体：微软雅黑 + Arial</p>
+</footer>
+
+<!-- 生成中遮罩 -->
+<div id="overlay" class="overlay hidden">
+  <div class="spinner"></div>
+  <p>正在生成 24 页 PPT，请稍候……</p>
+</div>
+
+<script src="assets_b64.js"></script>
+<script src="generator.js"></script>
+<script src="mock_analyzer.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

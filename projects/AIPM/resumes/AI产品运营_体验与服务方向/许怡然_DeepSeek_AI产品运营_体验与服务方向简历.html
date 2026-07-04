@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>许怡然_DeepSeek_AI产品运营_体验与服务方向简历</title>
+  <style>
+    :root {
+      --bg: #f6f2fb;
+      --paper: #fffdfa;
+      --panel: #f1ebf8;
+      --ink: #1f2937;
+      --muted: #5e6276;
+      --line: #ddd2ed;
+      --accent: #5a4795;
+      --accent-soft: #e7def7;
+      --shadow: rgba(60, 45, 98, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(90, 71, 149, 0.14), transparent 24%),
+        linear-gradient(180deg, #faf8fd 0%, #f0ebf7 100%);
+      color: var(--ink);
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 18px auto;
+      padding: 15mm;
+      background: var(--paper);
+      box-shadow: 0 22px 56px var(--shadow);
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 14px 16px 16px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(90, 71, 149, 0.08), rgba(255, 255, 255, 0.95) 56%),
+        var(--paper);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: -30px;
+      right: -44px;
+      width: 176px;
+      height: 176px;
+      border-radius: 50%;
+      background: rgba(90, 71, 149, 0.08);
+    }
+    .eyebrow {
+      position: relative;
+      z-index: 1;
+      margin-bottom: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 132px;
+      gap: 16px;
+      align-items: start;
+    }
+    .name {
+      margin: 0;
+      font-size: 34px;
+      line-height: 1.05;
+    }
+    .role {
+      margin-top: 8px;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .headline {
+      margin-top: 10px;
+      max-width: 620px;
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--muted);
+    }
+    .avatar {
+      justify-self: end;
+      width: 132px;
+    }
+    .avatar img {
+      display: block;
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid rgba(90, 71, 149, 0.16);
+    }
+    .tag-row {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .proof-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .proof {
+      min-height: 86px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.88);
+    }
+    .proof-kicker {
+      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .proof strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .proof p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .main {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .sidebar {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 12px;
+    }
+    .panel-title {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .panel p,
+    .panel li {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.65;
+    }
+    .panel ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .panel li + li {
+      margin-top: 6px;
+    }
+    .content {
+      display: grid;
+      gap: 14px;
+    }
+    .section {
+      border: 1px solid var(--line);
+      padding: 13px 14px;
+      background: #fff;
+    }
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+    .section-title span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .cards {
+      display: grid;
+      gap: 10px;
+    }
+    .card {
+      border: 1px solid var(--line);
+      padding: 12px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(241, 235, 248, 0.48));
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .card-head h3 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+    .badge {
+      flex-shrink: 0;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .meta {
+      margin-bottom: 10px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .star-list {
+      display: grid;
+      gap: 8px;
+    }
+    .star-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .star-label {
+      padding-top: 1px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .star-item p,
+    .edu p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.68;
+    }
+    .edu + .edu {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+    }
+    .edu-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+      align-items: baseline;
+    }
+    .edu-head strong {
+      font-size: 14px;
+    }
+    .edu-head span {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    @media (max-width: 900px) {
+      .page {
+        width: auto;
+        margin: 0;
+        min-height: auto;
+        padding: 18px;
+        box-shadow: none;
+      }
+      .hero-top,
+      .proof-grid,
+      .main {
+        grid-template-columns: 1fr;
+      }
+      .avatar {
+        justify-self: start;
+      }
+    }
+    @media print {
+      body { background: #fff; }
+      .page {
+        margin: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div class="eyebrow">DeepSeek Resume</div>
+      <div class="hero-top">
+        <div>
+          <h1 class="name">许怡然</h1>
+          <div class="role">AI 产品运营（体验与服务方向）</div>
+          <div class="headline">把体验问题、服务路径和反馈回收整理得更清楚。我的工作方式不是堆运营话术，而是先找出用户在哪一步看不懂、进不去、用不顺，再把页面表达和反馈链路理顺。</div>
+        </div>
+        <div class="avatar">
+          <img src="../assets/profile-photo.jpeg" alt="许怡然证件照" />
+        </div>
+      </div>
+      <div class="tag-row">
+        <div class="tag">体验问题归因</div>
+        <div class="tag">服务链路清晰化</div>
+        <div class="tag">反馈与数据回收</div>
+      </div>
+      <div class="proof-grid">
+        <div class="proof">
+          <div class="proof-kicker">Proof 01</div>
+          <strong>双版本入口 + 独立统计页 + 来源聚合</strong>
+          <p>关注用户如何进入、切换、被统计与被回收，而不只关注玩法本身。</p>
+        </div>
+        <div class="proof">
+          <div class="proof-kicker">Proof 02</div>
+          <strong>把数据导入到汇报结果的路径做成清晰页面</strong>
+          <p>从上传文件、识别字段到导出大屏，重点解决“用户怎么读懂结果”。</p>
+        </div>
+        <div class="proof">
+          <div class="proof-kicker">Proof 03</div>
+          <strong>请求失败自动回退，降低服务中断对体验的影响</strong>
+          <p>在复杂流程中保留可继续使用的 fallback，减少用户理解成本。</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="main">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2 class="panel-title">基本信息</h2>
+          <p>电话：18857283381</p>
+          <p>邮箱：1025130154@qq.com</p>
+          <p>所在地：浙江杭州</p>
+          <p>学历：本科</p>
+          <p>院校：浙江大学</p>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">方向关键词</h2>
+          <ul>
+            <li>体验问题归因</li>
+            <li>服务链路清晰化</li>
+            <li>反馈整理与回收</li>
+            <li>页面表达优化</li>
+            <li>基础数据意识</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">补充能力</h2>
+          <ul>
+            <li>结构化信息整理</li>
+            <li>Excel / Python / 基础数据处理</li>
+            <li>英语沟通能力</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">荣誉奖项</h2>
+          <ul>
+            <li>全球资产配置模拟大赛优胜奖</li>
+            <li>全国大学生数学竞赛浙江赛区数学A类三等奖</li>
+            <li>浙江大学三等奖学金</li>
+          </ul>
+        </section>
+      </aside>
+
+      <main class="content">
+        <section class="section">
+          <div class="section-title">
+            <h2>核心项目证据</h2>
+            <span>Experience And Service</span>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <div class="card-head">
+                <h3>数独小游戏｜体验链路与访问统计闭环</h3>
+                <div class="badge">首证据</div>
+              </div>
+              <div class="meta">类型：可部署网页 Demo ｜ 关键事实：9x9 / 4x4 双版本、独立统计页、SQLite 统计 API、PV / UV / 7 日趋势 / 来源聚合</div>
+              <div class="star-list">
+                <div class="star-item">
+                  <div class="star-label">场景</div>
+                  <p>如果一个小游戏只有玩法页面，用户从哪里进入、如何切换版本、后续怎么回看访问数据都很模糊，体验链路并不完整。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">动作</div>
+                  <p>在 9x9 主版本和 4x4 轻量版本之外，补充 Node 服务托管、访问日志记录和独立统计页，把进入路径、切换路径和反馈回收路径一并补齐。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">结果</div>
+                  <p>项目既能本地运行也能部署上线，统计接口返回 PV、UV、最近 7 日趋势和来源渠道聚合结果，形成“用户进入 → 使用 → 被统计”的闭环。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>国能科技能碳平台｜信息输入与大屏表达优化</h3>
+                <div class="badge">体验路径</div>
+              </div>
+              <div class="meta">类型：企业数字化能碳平台 ｜ 关键事实：支持 Excel/CSV、本地浏览器解析、字段识别、图表切换、PNG 导出</div>
+              <div class="star-list">
+                <div class="star-item">
+                  <div class="star-label">场景</div>
+                  <p>企业用户不是只需要图表，更需要一条清楚的路径：怎么导入数据、怎么识别字段、怎么理解指标、怎么得到可汇报结果。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">动作</div>
+                  <p>围绕上传 Excel/CSV、自动识别字段、切换图表与导出大屏重组页面结构，把信息输入、理解与输出组织成单页可完成的链路。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">结果</div>
+                  <p>平台支持本地解析数据且不上传服务器，用户可在一个页面内完成“上传数据 → 查看图表 → 导出 PNG”，更接近真实服务场景中的可用工具。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Product Flow Agent｜复杂流程中的服务连续性设计</h3>
+                <div class="badge">Fallback</div>
+              </div>
+              <div class="meta">类型：AI 产品流程工作台 ｜ 关键事实：7 步流程、服务端 DeepSeek API、请求失败自动回退本地 mock</div>
+              <div class="star-list">
+                <div class="star-item">
+                  <div class="star-label">场景</div>
+                  <p>当产品流程高度依赖模型生成时，请求失败、返回异常或 key 未配置都会直接中断使用体验。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">动作</div>
+                  <p>把产品推进过程拆成 7 步，并让页面优先调用服务端模型接口；一旦请求失败或返回不合法，即自动切回本地 mock 输出。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">结果</div>
+                  <p>工作台在异常场景下仍能继续生成结构化内容，减少用户因服务中断而失去上下文的成本，也提高了演示与试用的连续性。</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">
+            <h2>实践经历</h2>
+            <span>Signal Extraction</span>
+          </div>
+          <div class="cards">
+            <article class="card">
+              <div class="card-head">
+                <h3>浙江大学 导师科研团队｜研究助理</h3>
+                <div class="badge">2023.09 - 2025.06</div>
+              </div>
+              <div class="star-list">
+                <div class="star-item">
+                  <div class="star-label">场景</div>
+                  <p>研究项目需要从大量文献、政策和数据资料里快速找出重点，否则后续分析会被信息噪音拖慢。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">动作</div>
+                  <p>负责梳理政策资料、归并文献观点并支持问题拆解，把分散素材整理成可直接被研究分析使用的结构化输入。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">结果</div>
+                  <p>长期训练了“从大量信息中提取重点并形成清晰输出”的能力，这套方法也被延续到页面表达与用户反馈整理场景中。</p>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>浙江大学 导师团队｜产业调研项目</h3>
+                <div class="badge">2024 - 2025</div>
+              </div>
+              <div class="star-list">
+                <div class="star-item">
+                  <div class="star-label">场景</div>
+                  <p>围绕杭州“六小龙”相关产业，需要先把企业、行业和趋势资料整理清楚，才能支撑后续表达与判断。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">动作</div>
+                  <p>收集并整理企业现状、行业机会和未来趋势资料，按阅读顺序与问题逻辑压缩内容，而不是简单堆叠材料。</p>
+                </div>
+                <div class="star-item">
+                  <div class="star-label">结果</div>
+                  <p>形成更适合决策和表达场景的内容输出，证明自己能把长链路信息转成清楚、可被复用的服务材料。</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-title">
+            <h2>教育背景</h2>
+            <span>Foundation</span>
+          </div>
+          <div class="edu">
+            <div class="edu-head">
+              <strong>浙江大学 竺可桢学院｜金融学（本科）</strong>
+              <span>2022.08 - 2026.06</span>
+            </div>
+            <p>课程覆盖概率论、时间序列分析、中级计量经济学、Python、会计学等，为数据理解、信息整理和基础分析提供支撑。</p>
+          </div>
+          <div class="edu">
+            <div class="edu-head">
+              <strong>牛津大学 学术交流｜AI 与机器学习课程学习</strong>
+              <span>2024.08 - 2024.09</span>
+            </div>
+            <p>接触机器学习与 AI 方法基础，为理解 AI 产品体验、交互和应用场景提供方法支撑。</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

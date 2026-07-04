@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>许怡然 | 个人作品集</title>
+  <link rel="stylesheet" href="./assets/base.css" />
+</head>
+<body>
+  <main class="folio" id="app"></main>
+
+  <script id="site-content-fallback" type="application/json">
+{
+  "meta": {
+    "title": "许怡然 | 个人作品集",
+    "subtitle": "把项目证据、产品叙事和长期维护入口组合成一套可持续更新的个人总作品集。",
+    "updated": "2026-06-27"
+  },
+  "profile": {
+    "name": "许怡然",
+    "roles": [
+      "AI 产品经理",
+      "产品策划",
+      "前端导向型项目表达"
+    ],
+    "summary": "我更偏好把作品集做成“项目证据 + 产品叙事 + 后续维护入口”的组合，而不是单纯罗列标题。当前这套本地母目录既服务求职展示，也服务后续候选项目分层管理。",
+    "methods": [
+      "先分层，再补内容",
+      "只把可验证信息写成事实",
+      "把 completed / in_progress / candidate 分开维护"
+    ]
+  },
+  "overview": {
+    "statement": "当前最有代表性的内容包括：一个已形成部署与统计闭环的数独 Demo、一个完成度较高的能碳可视化看板、一个把产品推进过程做成工作台的 Product Flow Agent，以及一个仍在候选层、但方向清晰的金融每日决策系统。"
+  },
+  "project_cards": [
+    {
+      "slug": "guoneng-carbon-dashboard",
+      "title": "数字化能碳管理看板",
+      "status": "completed",
+      "tagline": "Excel / CSV 导入后生成业务感明确的工业能碳数据大屏。",
+      "highlights": ["纯前端静态交付", "支持多图表与本地解析", "适合静态部署"]
+    },
+    {
+      "slug": "shudu-mini-game",
+      "title": "数独小游戏",
+      "status": "completed",
+      "tagline": "从玩法到部署、从统计到轻量版都相对完整的小游戏成品。",
+      "highlights": ["9x9 主玩法", "4x4 轻量版", "访问统计"]
+    },
+    {
+      "slug": "product-flow-agent",
+      "title": "Product Flow Agent",
+      "status": "in_progress",
+      "tagline": "把模糊产品想法按七步流程沉淀成结构化 PRD 的网页 Agent。",
+      "highlights": ["七步流程工作台", "结构化输出", "真实 API / mock 回退边界"]
+    },
+    {
+      "slug": "finance-daily-intelligence",
+      "title": "金融每日决策系统",
+      "status": "candidate",
+      "tagline": "把高信号金融事件压缩成可决策结构的候选项目。",
+      "highlights": ["信息筛选", "结构化表达", "候选层管理"]
+    }
+  ],
+  "featured_cases": [
+    {
+      "slug": "guoneng-carbon-dashboard",
+      "eyebrow": "Case 01",
+      "title": "数字化能碳管理 Excel 可视化看板",
+      "status": "Completed",
+      "summary": "这是一个纯前端静态项目，用于上传 Excel / CSV 后生成工业企业和园区能碳管理风格的数据大屏。它适合展示“业务感明确、交付边界清晰、可部署”的前端作品。",
+      "problem": "把分散的表格数据快速变成可展示、可解释的业务看板，同时保留本地解析边界。",
+      "solution": "在浏览器内完成数据读取、字段选择、图表切换和 PNG 导出，避免引入重后台依赖。",
+      "outcomes": [
+        "支持 xlsx / xls / csv",
+        "支持饼图、柱状图、折线图、仪表盘等类型",
+        "可部署到 GitHub Pages 或 Render Static Site"
+      ],
+      "evidence_paths": [
+        "/Users/xuyiran/Desktop/project/01_代码项目/02_已发布/guoneng-carbon-dashboard/README.md"
+      ]
+    },
+    {
+      "slug": "shudu-mini-game",
+      "eyebrow": "Case 02",
+      "title": "数独小游戏",
+      "status": "Completed",
+      "summary": "数独项目是当前最明确的成品型作品之一。它不仅有主玩法页面，还延伸出 4x4 轻量版与独立统计页，因此比单页面原型更适合作为作品集中的落地案例。",
+      "problem": "做一个既能直接玩、又能说明完整交付意识的小体量产品。",
+      "solution": "围绕玩法体验、本地运行、部署说明和访问统计建立完整链路。",
+      "outcomes": [
+        "支持本地运行和线上部署",
+        "具备主玩法、轻量版和统计页",
+        "能说明从前端到简单数据追踪的闭环"
+      ],
+      "evidence_paths": [
+        "/Users/xuyiran/Desktop/project/02_知识库/01_工作知识库/工作库_主库/00_项目索引/Codex可视化项目/作品集库/10_项目档案/shudu-mini-game.md"
+      ]
+    },
+    {
+      "slug": "product-flow-agent",
+      "eyebrow": "Case 03",
+      "title": "Product Flow Agent",
+      "status": "In Progress",
+      "summary": "Product Flow Agent 是当前最能体现 AI 产品经理思维方式的主项目。它把“从想法到 PRD”的推进过程做成可操作的网页系统，让用户逐步整理限制条件、阶段记忆和结构化输出。",
+      "problem": "很多产品想法卡在“会想不会落”，缺少面向初学者的流程型工作台。",
+      "solution": "把问题、定义、方案、MVP、实现、展示和 PRD 输出拆成 7 步，并为每一步提供结构化生成与保存机制。",
+      "outcomes": [
+        "七步流程已成型",
+        "支持限制条件、阶段记忆和结构化输出",
+        "有真实 API / mock 回退边界"
+      ],
+      "evidence_paths": [
+        "/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/product-flow-agent/README.md",
+        "/Users/xuyiran/Desktop/project/02_知识库/01_工作知识库/工作库_主库/00_项目索引/Codex可视化项目/作品集库/10_项目档案/product-flow-agent.md"
+      ]
+    }
+  ],
+  "candidate": {
+    "title": "金融每日决策系统",
+    "summary": "当前档案中对它的判断是“项目方案与简历表达较完整，但正式成品与公开入口待确认”。因此这轮保留为 pipeline，而不是直接写成完成态项目。",
+    "next_steps": [
+      "确认正式页面或仓库入口",
+      "补充可公开演示链路",
+      "形成后再考虑 formal 入库"
+    ]
+  },
+  "evidence_paths": [
+    "/Users/xuyiran/Desktop/project/01_代码项目/02_已发布/guoneng-carbon-dashboard/README.md",
+    "/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/product-flow-agent/README.md",
+    "/Users/xuyiran/Desktop/project/02_知识库/01_工作知识库/工作库_主库/00_项目索引/Codex可视化项目/作品集库/10_项目档案/shudu-mini-game.md",
+    "/Users/xuyiran/Desktop/project/02_知识库/01_工作知识库/工作库_主库/00_项目索引/Codex可视化项目/作品集库/10_项目档案/finance-daily-intelligence.md"
+  ]
+}
+  </script>
+
+  <script>
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderPills(items) {
+      return items.map((item) => `<span class="pill">${escapeHtml(item)}</span>`).join("");
+    }
+
+    function renderCard(item) {
+      return `
+        <article class="card">
+          <div class="card-head">
+            <h3>${escapeHtml(item.title)}</h3>
+            <span class="status">${escapeHtml(item.status)}</span>
+          </div>
+          <p class="tagline">${escapeHtml(item.tagline)}</p>
+          <div class="pill-row">${renderPills(item.highlights)}</div>
+        </article>
+      `;
+    }
+
+    function renderCase(item) {
+      return `
+        <section class="section">
+          <div class="section-title">${escapeHtml(item.eyebrow)} · ${escapeHtml(item.title)}</div>
+          <div class="case-box">
+            <div class="case-head">
+              <h3>${escapeHtml(item.title)}</h3>
+              <span class="status">${escapeHtml(item.status)}</span>
+            </div>
+            <p class="case-copy">${escapeHtml(item.summary)}</p>
+            <div class="split">
+              <div>
+                <div class="mini-title">Problem</div>
+                <p class="box-copy">${escapeHtml(item.problem)}</p>
+              </div>
+              <div>
+                <div class="mini-title">Solution</div>
+                <p class="box-copy">${escapeHtml(item.solution)}</p>
+              </div>
+            </div>
+            <div class="mini-title" style="margin-top: 12px;">Outcomes</div>
+            <ul class="case-points">
+              ${item.outcomes.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}
+            </ul>
+            <div class="mini-title" style="margin-top: 12px;">Evidence Paths</div>
+            <ul class="evidence-list">
+              ${item.evidence_paths.map((path) => `<li class="path code">${escapeHtml(path)}</li>`).join("")}
+            </ul>
+          </div>
+        </section>
+      `;
+    }
+
+    function fallbackData() {
+      return JSON.parse(document.getElementById("site-content-fallback").textContent);
+    }
+
+    async function loadData() {
+      try {
+        const response = await fetch("../04_data/site-content.json", { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error("fetch failed");
+        }
+        return await response.json();
+      } catch {
+        return fallbackData();
+      }
+    }
+
+    function renderApp(data) {
+      const app = document.getElementById("app");
+      const cases = data.featured_cases;
+      app.innerHTML = `
+        <section class="sheet">
+          <header class="hero">
+            <div class="eyebrow">Portfolio Master</div>
+            <div class="hero-grid">
+              <div>
+                <h1 class="display">许怡然<br />个人作品集</h1>
+                <p class="hero-subtitle">${escapeHtml(data.meta.subtitle)}</p>
+              </div>
+              <aside class="hero-note">
+                <strong>维护说明</strong>
+                <p>页面优先读取 <span class="code">../04_data/site-content.json</span>；直接打开本文件时，会自动回退到内嵌 JSON 快照，避免 <span class="code">file://</span> 读取限制。</p>
+              </aside>
+            </div>
+          </header>
+          <div class="layout">
+            <aside class="rail">
+              <div class="photo">
+                <img src="./assets/profile-photo.jpeg" alt="许怡然" />
+              </div>
+              <div class="rail-block">
+                <div class="rail-title">Profile</div>
+                <div class="rail-text"><span class="label">姓名：</span>${escapeHtml(data.profile.name)}</div>
+                <div class="rail-text"><span class="label">方向：</span>${escapeHtml(data.profile.roles.join(" / "))}</div>
+                <div class="rail-text"><span class="label">更新：</span>${escapeHtml(data.meta.updated)}</div>
+              </div>
+              <div class="rail-block">
+                <div class="rail-title">Working Method</div>
+                <ul class="rail-list">
+                  ${data.profile.methods.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+                </ul>
+              </div>
+            </aside>
+            <div class="content">
+              <section class="section">
+                <div class="section-title">Portfolio Overview</div>
+                <p class="lead">${escapeHtml(data.profile.summary)}</p>
+                <p class="body-copy" style="margin-top: 10px;">${escapeHtml(data.overview.statement)}</p>
+              </section>
+              <section class="section">
+                <div class="section-title">Selected Work Matrix</div>
+                <div class="band">
+                  ${data.project_cards.map(renderCard).join("")}
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+        <section class="sheet">
+          <div class="content" style="padding-top: 36px;">
+            ${renderCase(cases[0])}
+            ${renderCase(cases[1])}
+          </div>
+        </section>
+        <section class="sheet">
+          <div class="content" style="padding-top: 36px;">
+            ${renderCase(cases[2])}
+            <section class="section">
+              <div class="section-title">Candidate & Working Method</div>
+              <div class="candidate-box">
+                <h3>${escapeHtml(data.candidate.title)}</h3>
+                <p class="case-copy">${escapeHtml(data.candidate.summary)}</p>
+                <div class="mini-title" style="margin-top: 12px;">Next Steps</div>
+                <ol class="steps">
+                  ${data.candidate.next_steps.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+                </ol>
+              </div>
+            </section>
+            <section class="section">
+              <div class="section-title">Evidence Paths In Project</div>
+              <div class="evidence-box">
+                <ul class="evidence-list">
+                  ${data.evidence_paths.map((path) => `<li class="path code">${escapeHtml(path)}</li>`).join("")}
+                </ul>
+                <p class="footer-note">这套页面的编辑入口在 <span class="code">portfolio-master/</span>；项目档案层继续由 Obsidian 作品集库承担，二者不混写。</p>
+              </div>
+            </section>
+          </div>
+        </section>
+      `;
+    }
+
+    loadData().then(renderApp);
+  </script>
+</body>
+</html>

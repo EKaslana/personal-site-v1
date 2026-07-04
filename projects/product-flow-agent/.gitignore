@@ -1,0 +1,18 @@
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Node runtime
+node_modules/
+.next/
+.npm-cache/
+
+# Local workflow state
+.demo-builder/
+.product-flow/
+
+# Logs and OS noise
+npm-debug.log*
+.DS_Store
+*.tsbuildinfo

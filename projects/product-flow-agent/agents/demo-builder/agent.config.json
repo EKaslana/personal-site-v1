@@ -1,0 +1,82 @@
+{
+  "name": "demo-builder",
+  "version": "0.1.0",
+  "mode": "mock-first",
+  "defaultPrdSearchOrder": [
+    "docs/prd.md",
+    "docs/PRD.md",
+    "product-flow/outputs/prd.md",
+    ".product-flow/latest/prd.md"
+  ],
+  "runRoot": ".demo-builder/runs",
+  "requiredPrdFields": [
+    "product_name",
+    "product_goal",
+    "target_users",
+    "problem_definition",
+    "mvp_features",
+    "user_flow",
+    "inputs",
+    "outputs",
+    "constraints",
+    "non_mvp_features",
+    "future_extensions"
+  ],
+  "agents": [
+    {
+      "id": "prd-intake",
+      "file": "prd-intake-agent.md",
+      "inputs": ["prd.md"],
+      "outputs": ["prd_context.json", "prd_validation_report.md"],
+      "canContinueOnMissingInput": false
+    },
+    {
+      "id": "demo-planner",
+      "file": "demo-planner-agent.md",
+      "inputs": ["prd_context.json", "prd_validation_report.md"],
+      "outputs": ["demo_plan.md"],
+      "canContinueOnMissingInput": true
+    },
+    {
+      "id": "ux-flow",
+      "file": "ux-flow-agent.md",
+      "inputs": ["prd_context.json", "demo_plan.md"],
+      "outputs": ["ux_flow.md"],
+      "canContinueOnMissingInput": true
+    },
+    {
+      "id": "data-mock",
+      "file": "data-mock-agent.md",
+      "inputs": ["prd_context.json", "demo_plan.md", "ux_flow.md"],
+      "outputs": ["data_schema.json"],
+      "canContinueOnMissingInput": true
+    },
+    {
+      "id": "code-generation",
+      "file": "code-generation-agent.md",
+      "inputs": ["demo_plan.md", "ux_flow.md", "data_schema.json"],
+      "outputs": ["file_changes.json"],
+      "canContinueOnMissingInput": true
+    },
+    {
+      "id": "verification",
+      "file": "verification-agent.md",
+      "inputs": ["file_changes.json", "demo_plan.md", "ux_flow.md", "data_schema.json"],
+      "outputs": ["verification_report.md"],
+      "canContinueOnMissingInput": true
+    },
+    {
+      "id": "handoff",
+      "file": "handoff-agent.md",
+      "inputs": ["verification_report.md", "file_changes.json"],
+      "outputs": ["handoff.md"],
+      "canContinueOnMissingInput": true
+    }
+  ],
+  "templates": {
+    "demoPlan": ".demo-builder/templates/demo_plan.template.md",
+    "uxFlow": ".demo-builder/templates/ux_flow.template.md",
+    "verificationReport": ".demo-builder/templates/verification_report.template.md",
+    "handoff": ".demo-builder/templates/handoff.template.md"
+  }
+}

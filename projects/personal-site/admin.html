@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yiran | 可视化编辑后台</title>
+  <meta
+    name="description"
+    content="用于编辑修仙风个人品牌站内容的本地可视化后台，支持实时预览、本地保存、导入导出。"
+  >
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body data-page="admin">
+  <div class="admin-shell">
+    <header class="admin-header">
+      <div>
+        <p class="eyebrow">Visual Editor</p>
+        <h1>个人主页可视化后台</h1>
+        <p class="admin-header__lead">修改左侧字段会自动保存到浏览器本地，并可在右侧预览首页、关于我和作品页。</p>
+      </div>
+      <div class="admin-header__actions">
+        <a class="pill-button pill-button--ghost" href="index.html" target="_blank" rel="noreferrer">打开站点</a>
+        <button class="pill-button pill-button--solid" type="button" id="export-json-button">导出 JSON</button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <nav class="admin-sidebar__nav" aria-label="后台导航">
+          <a href="#editor-brand">基础信息</a>
+          <a href="#editor-home">首页内容</a>
+          <a href="#editor-about">关于我</a>
+          <a href="#editor-works">作品配置</a>
+          <a href="#editor-contact">联系与页脚</a>
+        </nav>
+
+        <div class="admin-actions">
+          <button class="pill-button pill-button--ghost" type="button" id="reset-data-button">恢复默认</button>
+          <label class="pill-button pill-button--ghost admin-file-button">
+            导入 JSON
+            <input type="file" id="import-json-input" accept="application/json">
+          </label>
+          <p class="admin-status" id="admin-status">已载入本地数据。</p>
+        </div>
+      </aside>
+
+      <main class="admin-main">
+        <section class="admin-section" id="editor-brand">
+          <div class="section-title">
+            <h2>基础信息</h2>
+          </div>
+          <div class="admin-field-grid" id="editor-brand-fields"></div>
+        </section>
+
+        <section class="admin-section" id="editor-home">
+          <div class="section-title">
+            <h2>首页内容</h2>
+          </div>
+          <div class="admin-field-grid" id="editor-home-fields"></div>
+          <div class="admin-repeater" id="editor-home-featured"></div>
+          <div class="admin-repeater" id="editor-home-skills"></div>
+        </section>
+
+        <section class="admin-section" id="editor-about">
+          <div class="section-title">
+            <h2>关于我</h2>
+          </div>
+          <div class="admin-field-grid" id="editor-about-fields"></div>
+          <div class="admin-repeater" id="editor-about-timeline"></div>
+          <div class="admin-repeater" id="editor-about-values"></div>
+          <div class="admin-repeater" id="editor-about-skills"></div>
+        </section>
+
+        <section class="admin-section" id="editor-works">
+          <div class="section-title">
+            <h2>作品配置</h2>
+          </div>
+          <div class="admin-field-grid" id="editor-works-fields"></div>
+          <div class="admin-repeater" id="editor-works-projects"></div>
+        </section>
+
+        <section class="admin-section" id="editor-contact">
+          <div class="section-title">
+            <h2>联系与页脚</h2>
+          </div>
+          <div class="admin-field-grid" id="editor-contact-fields"></div>
+          <div class="admin-repeater" id="editor-shared-contacts"></div>
+          <div class="admin-repeater" id="editor-shared-socials"></div>
+          <div class="admin-repeater" id="editor-footer-links"></div>
+        </section>
+      </main>
+
+      <aside class="preview-panel">
+        <div class="preview-toolbar">
+          <strong>实时预览</strong>
+          <div class="preview-toolbar__buttons" role="group" aria-label="预览页面切换">
+            <button type="button" class="icon-button is-active" data-preview-page="index.html">首页</button>
+            <button type="button" class="icon-button" data-preview-page="about.html">关于我</button>
+            <button type="button" class="icon-button" data-preview-page="works.html">作品页</button>
+          </div>
+        </div>
+        <iframe
+          id="preview-frame"
+          title="个人主页实时预览"
+          src="index.html"
+          loading="lazy"
+        ></iframe>
+      </aside>
+    </div>
+  </div>
+
+  <script src="site-data.js?v=20260624-file-open-fix"></script>
+  <script src="admin.js?v=20260624-file-open-fix"></script>
+</body>
+</html>

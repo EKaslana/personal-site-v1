@@ -1,0 +1,39 @@
+[
+  {
+    "slug": "product-flow-agent",
+    "status": "in_progress",
+    "maturity": "demo_ready",
+    "public_ready": true,
+    "source_paths": [
+      "/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/product-flow-agent/README.md",
+      "/Users/xuyiran/Desktop/project/02_知识库/01_工作知识库/工作库_主库/00_项目索引/Codex可视化项目/作品集库/10_项目档案/product-flow-agent.md"
+    ]
+  },
+  {
+    "slug": "shudu-mini-game",
+    "status": "completed",
+    "maturity": "shippable",
+    "public_ready": true,
+    "source_paths": [
+      "/Users/xuyiran/Desktop/project/02_知识库/01_工作知识库/工作库_主库/00_项目索引/Codex可视化项目/作品集库/10_项目档案/shudu-mini-game.md"
+    ]
+  },
+  {
+    "slug": "guoneng-carbon-dashboard",
+    "status": "completed",
+    "maturity": "shippable",
+    "public_ready": true,
+    "source_paths": [
+      "/Users/xuyiran/Desktop/project/01_代码项目/02_已发布/guoneng-carbon-dashboard/README.md"
+    ]
+  },
+  {
+    "slug": "finance-daily-intelligence",
+    "status": "candidate",
+    "maturity": "concept_validated",
+    "public_ready": false,
+    "source_paths": [
+      "/Users/xuyiran/Desktop/project/02_知识库/01_工作知识库/工作库_主库/00_项目索引/Codex可视化项目/作品集库/10_项目档案/finance-daily-intelligence.md"
+    ]
+  }
+]

@@ -1,0 +1,198 @@
+{
+  "main": {
+    "id": "5e0b996cec525a71",
+    "type": "split",
+    "children": [
+      {
+        "id": "845e2b44ce4fc35b",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "16cfe0fb1fd074f6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "02_AI会话与提示词留痕/2026-06-12_线程留痕/E-20260612-003_Codex_线程留痕_构思杭州时空叙事短片.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "E-20260612-003_Codex_线程留痕_构思杭州时空叙事短片"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "6fd632f90683d85c",
+    "type": "split",
+    "children": [
+      {
+        "id": "6d077321d51462a6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "746df1c50de0cfcf",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "b42f7daa196cada3",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "c59d7c6583974c70",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "de0d7ff80fe3465e",
+    "type": "split",
+    "children": [
+      {
+        "id": "1f70c3c51a74ff7a",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "90da6b8d1f8d6e9c",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "02_AI会话与提示词留痕/2026-06-12_线程留痕/E-20260612-003_Codex_线程留痕_构思杭州时空叙事短片.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "E-20260612-003_Codex_线程留痕_构思杭州时空叙事短片 的反向链接列表"
+            }
+          },
+          {
+            "id": "3f63182349551c14",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "02_AI会话与提示词留痕/2026-06-12_线程留痕/E-20260612-003_Codex_线程留痕_构思杭州时空叙事短片.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "E-20260612-003_Codex_线程留痕_构思杭州时空叙事短片 的出链列表"
+            }
+          },
+          {
+            "id": "08defa629f967f85",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "85fa03deaaf69a07",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "5172d31b3df18032",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "02_AI会话与提示词留痕/2026-06-12_线程留痕/E-20260612-003_Codex_线程留痕_构思杭州时空叙事短片.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "E-20260612-003_Codex_线程留痕_构思杭州时空叙事短片 的大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "16cfe0fb1fd074f6",
+  "lastOpenFiles": [
+    "02_AI会话与提示词留痕/2026-06-12_线程留痕/E-20260612-002_Codex_线程留痕_规划_HFAIIFF_记录库.md",
+    "02_AI会话与提示词留痕/2026-06-12_赛前准备/E-20260612-001_Codex_留痕库设计与落地.md",
+    "01_时间线与日报/Day0_赛前.md",
+    "00_总控台/缺失项清单.md",
+    "03_素材生成证据/AIXTV生图规则_按素材重要级.md",
+    "02_AI会话与提示词留痕/2026-06-12_线程留痕/E-20260612-003_Codex_线程留痕_构思杭州时空叙事短片.md",
+    "02_AI会话与提示词留痕/2026-06-12_线程留痕",
+    "00_总控台/命名规范.md",
+    "00_总控台/比赛目标与留痕标准.md"
+  ]
+}

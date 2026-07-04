@@ -1,0 +1,59 @@
+{
+  "document_artifacts": {
+    "project": "浙江大学标志拟人",
+    "scene_id": "segment_03_opening_keyframe_place_qiuyi_on_yellow_kayak_v2",
+    "scene_title": "女生将求翼轻轻放到自己明黄色皮划艇前方-双参考修正版",
+    "language": "en+zh",
+    "format": "bilingual-image-generation-prompt-json",
+    "usage": "片段3开场关键帧生图，仅使用两张参考图"
+  },
+  "reference_images": {
+    "primary_scene_anchor": "/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/浙江大学标志拟人/视频Gtest/求翼-水俱/人物参考2.jpg",
+    "secondary_background_anchor": "/Users/xuyiran/Desktop/project/01_代码项目/01_进行中/浙江大学标志拟人/浙大相关/ZJU-水俱/file1782034720062_322005.jpg"
+  },
+  "reference_roles": {
+    "primary_scene_anchor": "主参考图，强锁女生的人物画风、脸感、高马尾、服装、手部细节、求翼当前造型、黄皮划艇朝向、以及“轻轻放下求翼”这一动作关系",
+    "secondary_background_anchor": "辅助背景参考图，只负责补右侧桥景、远处水面、树木与开阔空间氛围，不改变主参考图中的皮划艇方向和主体动作"
+  },
+  "task": "Create a single bright, fresh keyframe showing the exact moment when one high-ponytail college girl gently places Qiuyi onto the front area of her own bright yellow kayak. Use the primary reference image as the main action, character, kayak, and camera-behavior anchor. Use the secondary bridge image only as a background atmosphere and right-side bridge reference. Do not change the kayak direction from the primary image; only adjust and enrich the background according to the corrected camera-side understanding. The scene should keep the same action logic and subject placement from the primary reference while making the right-side bridge environment cleaner and more open.",
+  "task_zh": "生成一张明媚清新的单帧关键画面，内容是高马尾女大学生将求翼轻轻放到自己明黄色皮划艇前方的瞬间。以主参考图作为动作、人物、皮划艇和镜头行为的主要锚点；以桥景参考图仅作为背景氛围和右侧桥景补充。不要因为背景切换而改变主参考图中皮划艇本身的朝向，只调整并丰富背景，使镜头视角理解正确、右侧桥景更清晰开阔。整体应保持主参考图中的动作逻辑和主体位置，同时让右侧桥景环境更干净、更自然。",
+  "style_profile": {
+    "lighting": "bright transparent summer daylight, clear gentle sunshine, soft sparkling water reflections",
+    "line_quality": "clean polished cinematic anime rendering, refined face drawing, stable anatomy, elegant hands, detailed hair strands",
+    "color_palette": "fresh willow greens, bright sky blues, calm aqua water, vivid yellow kayak, soft warm skin tones, white-and-blue mascot colors",
+    "environment_tone": "youthful Zhejiang University waterfront, fresh, calm, clean, healing, cinematic",
+    "overall_mood": "bright, fresh, gentle, youthful, healing, cinematic"
+  },
+  "preservation_rules": {
+    "use_only_two_reference_images": true,
+    "keep_primary_action_and_subject_layout": true,
+    "keep_primary_kayak_direction": true,
+    "allow_background_adjustment_only": true,
+    "keep_bridge_environment": true,
+    "keep_character_identity": true
+  },
+  "continuity_notes": {
+    "scene_role": "片段3的开场关键帧，仅表现“放下求翼”的瞬间",
+    "must_fix_from_previous_version": [
+      "修正镜头方向理解：改变的是镜头拍摄方向理解，不是皮划艇方向",
+      "求翼头顶只能有一根呆毛，不能出现两根",
+      "参考图数量严格限制为两张"
+    ],
+    "must_not_include_future_actions": [
+      "不要出现求翼比心",
+      "不要出现女生明显大笑",
+      "不要出现求翼转身面向前方",
+      "不要出现继续划行中的动作"
+    ]
+  },
+  "positive_prompt": "Use the primary reference image as the strongest anchor for the entire shot. Preserve the same core action: one high-ponytail college girl gently placing Qiuyi onto the front area of her own bright yellow kayak with both hands. Preserve the girl's face style, hairstyle, life vest, clothing feeling, hand shape, body proportions, and gentle temperament from the primary reference. Preserve Qiuyi's overall white-and-blue mascot appearance from the primary reference, but correct the head detail so Qiuyi has exactly one tuft of hair on top, not two. Preserve the kayak orientation and the action relationship from the primary reference image; do not reinterpret the scene by rotating or reversing the kayak direction. The correction is about camera understanding and background composition, not about changing the boat heading itself. Use the secondary bridge image only to enrich the background atmosphere on the right side: clearer bridge structure, more open water, and cleaner riverside depth. Keep the main subject arrangement and placement logic from the primary image, with the girl and Qiuyi remaining the visual focus. The background should feel like a natural Zhejiang University waterfront extension, with willow trees, clean water reflections, and a bright campus boating environment, but it must not look like a hard collage. The final image should be warm, healing, youthful, and cinematic, with transparent daylight, polished anime-film rendering, beautiful hands, stable anatomy, and clean details.",
+  "positive_prompt_zh": "以主参考图作为整张画面的最强锚点，保留其中的核心动作：一位高马尾女大学生正用双手轻轻把求翼放到自己明黄色皮划艇前方。女生的脸感、发型、救生衣、服装气质、手部形状、身体比例和温柔气质都要尽量贴近主参考图。求翼整体保持主参考图中的白蓝吉祥物形象，但必须修正头顶细节：头上只能有一根呆毛，不能出现两根。保留主参考图中的皮划艇朝向和人物动作关系，不要因为背景切换而把船体方向重新理解、旋转或反转。这里修正的是镜头拍摄方向和背景构图理解，不是改船头方向。桥景参考图只用于补充右侧背景氛围：让桥的结构更清晰，水面更开阔，右侧空间更干净。主体摆位和动作逻辑仍然以主参考图为准，女生和求翼始终是画面焦点。背景要像浙江大学水岸场景的自然延展，保留柳树、水面反光和清爽的校园划艇环境，但不能做成生硬拼贴。最终画面要温暖、治愈、青春、电影感强，光线明亮通透，动漫电影风精修，手部优雅，人体结构稳定，整体细节干净。",
+  "negative_prompt": "changing kayak direction, reversed boat heading, rotated boat logic, misunderstanding the scene as boat-direction change, camera confusion that flips the subject layout, hard background collage seam, split-screen composition, mismatched perspective, broken shoreline logic, extra girls, extra people, crowd focus, too many kayaks, wrong girl face, wrong hairstyle, low ponytail, short hair, twin tails, missing life vest, deformed hands, extra fingers, bad anatomy, stiff pose, aggressive pose, unclear placing action, holding-up pose instead of placing-down pose, Qiuyi with two hair tufts, Qiuyi with no tuft, Qiuyi too large, Qiuyi too tiny, realistic bird, humanized mascot, wrong wing color, wrong chest emblem, future action such as heart gesture, turning around, loud laughing, moving forward in action, photorealism, dark gloomy lighting, blur, low detail, dirty water, overdesigned background, text, logo, watermark",
+  "negative_prompt_zh": "改变皮划艇方向，船头方向被反转，把场景误解成改船方向，镜头理解错误导致主体布局翻转，背景硬拼接，像分屏，透视不一致，岸线逻辑错误，多余女生，多余人物，人群成为重点，过多皮划艇，女生长相跑偏，发型错误，低马尾，短发，双马尾，救生衣缺失，手部畸形，多余手指，人体结构错误，姿势僵硬，动作生硬，放下动作不清楚，变成抱起动作，求翼出现两根呆毛，求翼没有呆毛，求翼过大，求翼太小不可见，变成写实鸟，变成人形吉祥物，翅膀颜色错误，胸前标志错误，提前出现比心，提前转身，提前大笑，已经进入划行状态，过强写实，阴暗光线，模糊，低细节，水面脏乱，背景设计过满，文字，logo，水印",
+  "recommended_settings": {
+    "mode": "image-to-image",
+    "strength": "medium",
+    "aspect_ratio": "16:9",
+    "scene_type": "character_environment_keyframe_two_reference_control"
+  }
+}
