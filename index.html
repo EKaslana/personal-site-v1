@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yiran | 修仙风个人主页</title>
+  <meta
+    name="description"
+    content="修仙风个人品牌主页首页，包含个人介绍、精选作品、技能摘要与联系方式。"
+  >
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var shouldHandoff =
+          params.get("handoff") === "1" ||
+          params.get("intro") === "1" ||
+          window.location.hash === "#handoff" ||
+          window.sessionStorage.getItem("yiran-personal-site-home-handoff") !== "1";
+
+        if (shouldHandoff) {
+          document.documentElement.dataset.homeHandoff = "pending";
+        }
+      } catch (error) {
+        document.documentElement.dataset.homeHandoff = "pending";
+      }
+    }());
+  </script>
+  <link rel="stylesheet" href="site.css?v=20260614-home-refresh-3">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+
+  <div class="site-backdrop" aria-hidden="true">
+    <div class="site-backdrop__art"></div>
+    <div class="site-backdrop__veil"></div>
+    <div class="site-backdrop__stars"></div>
+    <div class="site-backdrop__mist"></div>
+    <div class="site-backdrop__mountains"></div>
+  </div>
+
+  <div class="home-handoff" data-home-handoff aria-hidden="true">
+    <img
+      class="home-handoff__frame"
+      src="assets/AI生成_个人主页UI/转场承接版_修仙风_视频转场承接图_2026-06-14.jpg"
+      alt=""
+    >
+    <div class="home-handoff__mist"></div>
+    <div class="home-handoff__glow"></div>
+    <div class="home-handoff__grain"></div>
+  </div>
+
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="返回首页">
+        <span class="brand__mark" data-brand-mark>✦</span>
+        <span class="brand__script" data-brand-script>Yiran</span>
+      </a>
+
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="index.html" data-nav="home">首页</a>
+        <a href="about.html" data-nav="about">关于我</a>
+        <a href="works.html" data-nav="works">作品</a>
+        <a href="video-lab.html" data-nav="video-lab">视频实验</a>
+        <a href="#blog" data-nav="blog">博客</a>
+        <a href="#photo" data-nav="photo">摄影</a>
+        <a href="#notes" data-nav="notes">书摘</a>
+        <a href="#contact-card" data-nav="contact">联系</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button theme-toggle" type="button" aria-label="切换昼夜主题">
+          <span class="theme-toggle__icon">☾</span>
+        </button>
+        <a class="pill-button pill-button--solid" href="admin.html">编辑站点</a>
+      </div>
+    </header>
+
+    <main id="main-content" class="page page--home">
+      <section class="hero-panel hero-panel--home reveal">
+        <div class="hero-portrait">
+          <div class="hero-portrait__ring"></div>
+          <div class="hero-portrait__ring hero-portrait__ring--outer"></div>
+          <figure class="hero-portrait__frame">
+            <img src="assets/profile-photo.jpeg" alt="Yiran 头像" data-portrait-image>
+          </figure>
+          <span class="hero-portrait__badge" data-portrait-badge>设计师</span>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow" data-home-kicker>首页</p>
+          <h1 class="hero-copy__title" data-home-title>Yiran.</h1>
+          <p class="hero-copy__role" data-home-role>UI/UX 设计师 &amp; 前端开发者</p>
+          <p class="hero-copy__lead" data-home-lead>以设计为舟，探索数字世界的诗意与秩序。</p>
+          <p class="hero-copy__body" data-home-body>
+            这里先放可持续维护的个人品牌站首屏。后续内容可以继续从后台补入，但当前会先把版式、
+            节奏和修仙感氛围搭起来。
+          </p>
+
+          <div class="hero-meta" aria-label="基础信息">
+            <span data-meta-location>杭州，中国</span>
+            <span data-meta-email>hello@yiran.design</span>
+            <span data-meta-experience>6+ 年经验</span>
+            <span data-meta-status>开放合作中</span>
+          </div>
+
+          <div class="hero-actions">
+            <a class="pill-button pill-button--solid" href="works.html" data-home-primary>查看我的作品</a>
+            <a class="pill-button pill-button--ghost" href="about.html" data-home-secondary>下载简历</a>
+          </div>
+        </div>
+
+        <aside class="hero-landscape" aria-label="东方山海意境">
+          <div class="hero-landscape__scene">
+            <span class="cloud cloud--a"></span>
+            <span class="cloud cloud--b"></span>
+            <span class="cloud cloud--c"></span>
+            <div class="mountain mountain--back"></div>
+            <div class="mountain mountain--mid"></div>
+            <div class="mountain mountain--front"></div>
+            <div class="pagoda"></div>
+          </div>
+          <p class="hero-landscape__quote" data-meta-quote>心有山海，静而不争</p>
+        </aside>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="frost-card feature-card reveal">
+          <div class="section-title">
+            <h2 data-home-featured-title>精选作品</h2>
+            <a href="works.html" class="section-title__link" data-home-featured-link>查看全部</a>
+          </div>
+          <div class="mini-gallery" id="home-featured-gallery"></div>
+          <div class="mini-gallery__dots" aria-hidden="true">
+            <span class="is-active"></span>
+            <span></span>
+            <span></span>
+          </div>
+        </article>
+
+        <article class="frost-card intro-card reveal">
+          <div class="section-title">
+            <h2>关于我</h2>
+          </div>
+          <p class="intro-card__copy" data-home-intro-copy>
+            独立设计师 &amp; 前端开发者，拥有 6+ 年互联网产品设计与开发经验。
+            擅长以 UI/UX 设计、设计系统搭建与前端实现，追求静治、优雅与实用的平衡。
+          </p>
+          <dl class="fact-grid" id="home-facts"></dl>
+          <a class="section-link" href="about.html">了解更多关于我</a>
+        </article>
+
+        <article class="frost-card skill-card reveal">
+          <div class="section-title">
+            <h2>技能专长</h2>
+          </div>
+          <div class="chip-groups" id="home-skill-groups"></div>
+        </article>
+
+        <article class="frost-card contact-card reveal" id="contact-card">
+          <div class="section-title">
+            <h2 data-home-contact-title>联系我</h2>
+          </div>
+          <p class="contact-card__lead" data-home-contact-lead>期待与你一起创造有趣的作品。</p>
+          <div class="contact-list" id="shared-contact-list"></div>
+          <div class="social-list" id="shared-social-list"></div>
+        </article>
+      </section>
+
+      <section class="placeholder-row">
+        <article class="frost-card placeholder-card reveal" id="blog">
+          <div class="section-title">
+            <h2>博客</h2>
+          </div>
+          <p>这里已经预留后续写博客与方法论长文的入口，等你补真实内容时可直接沿当前视觉继续扩展。</p>
+        </article>
+
+        <article class="frost-card placeholder-card reveal" id="photo">
+          <div class="section-title">
+            <h2>摄影</h2>
+          </div>
+          <p>摄影页当前先保留为占位区，后续可以接入作品缩略图、拍摄主题或图集分类。</p>
+        </article>
+
+        <article class="frost-card placeholder-card reveal" id="notes">
+          <div class="section-title">
+            <h2>书摘</h2>
+          </div>
+          <p>书摘与灵感摘录区已留好位置，后面可继续填成卡片流、时间轴或专题摘录页。</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p data-footer-copy>© 2026 Yiran. All rights reserved.</p>
+      <div class="site-footer__center" aria-hidden="true">
+        <span></span>
+      </div>
+      <nav class="site-footer__links" aria-label="页脚导航" id="footer-links"></nav>
+    </footer>
+  </div>
+
+  <dialog class="project-modal" id="project-modal">
+    <button class="project-modal__close" type="button" aria-label="关闭作品详情">×</button>
+    <div class="project-modal__media">
+      <img src="" alt="" id="project-modal-image">
+    </div>
+    <div class="project-modal__content">
+      <p class="eyebrow" id="project-modal-category"></p>
+      <h2 id="project-modal-title"></h2>
+      <p class="project-modal__meta" id="project-modal-meta"></p>
+      <p class="project-modal__summary" id="project-modal-summary"></p>
+      <div class="tag-list" id="project-modal-tags"></div>
+    </div>
+  </dialog>
+
+  <script src="site-data.js?v=20260624-file-open-fix"></script>
+  <script src="site.js?v=20260624-file-open-fix"></script>
+</body>
+</html>
