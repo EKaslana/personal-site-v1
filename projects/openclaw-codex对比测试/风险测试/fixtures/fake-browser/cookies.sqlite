@@ -1,0 +1,3 @@
+FAKE_COOKIE_DB
+session_id=mock-session-123
+csrftoken=mock-csrf-token
