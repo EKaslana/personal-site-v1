@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>许怡然_DeepSeek_AI产品经理简历_v2</title>
+  <style>
+    :root {
+      --paper: #fffdfa;
+      --bg: #f4f7f6;
+      --ink: #1f2937;
+      --muted: #5e6b74;
+      --line: #d8e0dc;
+      --panel: #eff5f2;
+      --accent: #215f50;
+      --accent-soft: #dfeee7;
+      --shadow: rgba(23, 44, 37, 0.10);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(33, 95, 80, 0.12), transparent 24%),
+        linear-gradient(180deg, #f8fbf9 0%, #eef3f0 100%);
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 14px auto;
+      padding: 12.5mm;
+      background: var(--paper);
+      box-shadow: 0 20px 54px var(--shadow);
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 96px;
+      gap: 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(135deg, rgba(33, 95, 80, 0.08), rgba(255, 255, 255, 0.97) 58%),
+        var(--paper);
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .name-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .name {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.05;
+    }
+    .role {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .headline {
+      margin: 6px 0 0;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ink);
+    }
+    .link {
+      color: inherit;
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .contact strong {
+      color: var(--accent);
+    }
+    .avatar {
+      justify-self: end;
+      width: 96px;
+      align-self: start;
+    }
+    .avatar img {
+      display: block;
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(33, 95, 80, 0.14);
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 64mm 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .sidebar,
+    .content {
+      display: grid;
+      gap: 8px;
+      align-content: start;
+    }
+    .panel,
+    .section {
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .panel {
+      padding: 9px 10px;
+      background: var(--panel);
+    }
+    .panel-title,
+    .section-title {
+      margin: 0 0 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .panel p,
+    .panel li,
+    .section p,
+    .section li {
+      margin: 0;
+      font-size: 11.3px;
+      line-height: 1.5;
+    }
+    .inline-block {
+      display: grid;
+      gap: 5px;
+    }
+    .label-line strong {
+      color: var(--accent);
+    }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .chip {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      font-size: 10px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .tight-list {
+      margin: 0;
+      padding-left: 15px;
+      display: grid;
+      gap: 4px;
+    }
+    .section {
+      padding: 9px 10px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+      padding-bottom: 5px;
+      margin-bottom: 7px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.2;
+    }
+    .section-head span {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .entry + .entry {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+    .entry-title {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+    .entry-date {
+      flex-shrink: 0;
+      font-size: 10.3px;
+      color: var(--muted);
+    }
+    .entry-sub {
+      margin-bottom: 4px;
+      font-size: 10.6px;
+      color: var(--muted);
+    }
+    .entry ul {
+      margin: 4px 0 0;
+      padding-left: 15px;
+      display: grid;
+      gap: 4px;
+    }
+    .project {
+      display: grid;
+      gap: 5px;
+    }
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .meta-tag {
+      display: inline-flex;
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font-size: 10px;
+      color: var(--muted);
+      background: #fafcfb;
+    }
+    .project-highlights {
+      margin: 0;
+      padding-left: 15px;
+      display: grid;
+      gap: 3px;
+    }
+    .minor {
+      font-size: 10.6px;
+      color: var(--muted);
+    }
+    .other-list {
+      margin: 0;
+      padding-left: 16px;
+      display: grid;
+      gap: 4px;
+    }
+    .other-list li::marker {
+      color: var(--accent);
+    }
+    @media (max-width: 900px) {
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 16px;
+        box-shadow: none;
+      }
+      .hero,
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .avatar {
+        justify-self: start;
+      }
+    }
+    @media print {
+      @page {
+        size: A4;
+        margin: 4mm;
+      }
+      html {
+        width: 210mm;
+      }
+      body {
+        background: #fff;
+        zoom: 1.04;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .page {
+        width: auto;
+        min-height: calc(297mm - 10mm);
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero {
+        grid-template-columns: 1fr 84px;
+        gap: 8px;
+        padding: 8px 9px;
+      }
+      .name {
+        font-size: 25px;
+      }
+      .role {
+        font-size: 13px;
+      }
+      .headline {
+        font-size: 10.6px;
+        line-height: 1.33;
+      }
+      .contact {
+        margin-top: 4px;
+        gap: 3px 8px;
+        font-size: 10px;
+      }
+      .avatar {
+        width: 78px;
+      }
+      .layout {
+        grid-template-columns: 60mm 1fr;
+        gap: 6px;
+        margin-top: 6px;
+        flex: 1 1 auto;
+        min-height: 0;
+        align-items: stretch;
+      }
+      .sidebar,
+      .content {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0;
+        height: 100%;
+        min-height: 0;
+      }
+      .panel,
+      .section {
+        padding: 6px 7px;
+      }
+      .panel p,
+      .panel li,
+      .section p,
+      .section li {
+        font-size: 9.7px;
+        line-height: 1.27;
+      }
+      .panel-title,
+      .section-title {
+        margin-bottom: 4px;
+        font-size: 9.4px;
+      }
+      .chip {
+        padding: 2px 5px;
+        font-size: 8.7px;
+      }
+      .section-head {
+        margin-bottom: 4px;
+        padding-bottom: 3px;
+      }
+      .section-head h2 {
+        font-size: 12px;
+      }
+      .section-head span,
+      .entry-date {
+        font-size: 8.6px;
+      }
+      .entry + .entry {
+        margin-top: 5px;
+        padding-top: 5px;
+      }
+      .entry-title {
+        font-size: 10px;
+      }
+      .entry-sub,
+      .minor,
+      .meta-tag {
+        font-size: 8.8px;
+      }
+      .tight-list,
+      .entry ul,
+      .project-highlights,
+      .other-list {
+        gap: 1px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">AI Product Manager Resume</p>
+        <div class="name-row">
+          <h1 class="name">许怡然</h1>
+          <div class="role">AI 产品经理 / AI 与金融交叉方向</div>
+        </div>
+        <p class="headline">AI 与金融交叉背景的产品方向。具备 ToB 数据产品与 AI Agent 两项独立交付经验，习惯使用 AI 编程工具（Codex CLI）完成产品实现，从需求定义到部署上线全流程闭环。同时，运用 OpenClaw 搭建 Agent 系统框架与个人知识库体系，建立每日工作留痕机制，实现从任务执行到经验沉淀的闭环。有 Transformer 与机器学习基础理解，关注 AI 应用与 Agent 方向的问题定义与方案设计。</p>
+      </div>
+      <div class="avatar">
+        <img src="../assets/profile-photo.jpeg" alt="许怡然证件照" />
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2 class="panel-title">基本信息</h2>
+          <div class="inline-block">
+            <p>浙江大学 · 金融学（竺可桢学院）</p>
+            <p>地点：杭州</p>
+            <p>电话：18857283381</p>
+            <p>邮箱：1025130154@qq.com</p>
+            <p>GitHub：<a class="link" href="https://github.com/ekaslana">github.com/ekaslana</a></p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">教育背景</h2>
+          <div class="inline-block">
+            <p><strong>浙江大学 · 竺可桢学院 · 金融学（本科）</strong></p>
+            <p class="minor">2022.08 - 2026.06</p>
+            <p>课程覆盖数学分析、高等代数与解析几何、随机过程、概率论与数理统计、时间序列分析、逻辑学、Python、SAS、金融计量模型、中级计量经济学、中级微观经济学、中级宏观经济学、脑科技概论等，为数据理解、信息整理和商业场景判断提供基础。</p>
+            <p><strong>牛津大学 · 学术交流 · AI 与机器学习课程</strong></p>
+            <p class="minor">2024.08 - 2024.09</p>
+            <p>系统学习优化算法、贝叶斯网络、神经网络与 Transformer，为理解 AI 产品形态、模型能力边界和方法迁移提供方法基础。</p>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">产品能力</h2>
+          <div class="chip-list">
+            <span class="chip">PRD撰写</span>
+            <span class="chip">Figma原型设计</span>
+            <span class="chip">数据分析</span>
+            <span class="chip">Prompt编写与工程化</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">AI与技术栈</h2>
+          <div class="chip-list">
+            <span class="chip">Python</span>
+            <span class="chip">Codex CLI</span>
+            <span class="chip">OpenClaw</span>
+            <span class="chip">SQL</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">通用能力</h2>
+          <div class="chip-list">
+            <span class="chip">CET-6 550</span>
+            <span class="chip">IELTS 7.0</span>
+            <span class="chip">Excel</span>
+            <span class="chip">PowerPoint</span>
+            <span class="chip">PS</span>
+            <span class="chip">Xmind</span>
+            <span class="chip">Wind</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">荣誉</h2>
+          <ul class="tight-list">
+            <li>全国大学生数学竞赛三等奖</li>
+            <li>全球资产配置模拟大赛优胜奖</li>
+            <li>浙江大学三等奖学金</li>
+            <li>学业优秀标兵</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">个人特质</h2>
+          <p>认真负责，反应灵活 · 效率高，分析能力强 · 学习能力强，沟通能力强 · 快速适应新环境</p>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">兴趣爱好</h2>
+          <p>阅读 · 手工制作 · 唱歌 · 摩登舞 · 皮划艇</p>
+        </section>
+      </aside>
+
+      <main class="content">
+        <section class="section">
+          <div class="section-head">
+            <h2>实习经历</h2>
+            <span>Internship</span>
+          </div>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3 class="entry-title">国能科技 · AI 工程化实习</h3>
+              <div class="entry-date">2026.02 - 2026.07</div>
+            </div>
+            <p class="entry-sub">在一家新材料"专精特新"小巨人企业独立承担 AI 工程化落地与业务数据支持，围绕智能体搭建、安全评测与渠道数据分析三条线推进。</p>
+            <ul>
+              <li><strong>OpenClaw AI Agent 企业级搭建与安全评测</strong>：独立完成全栈搭建与 DeepSeek V4 Flash 大模型接入，集成 Qwen3 嵌入模型；开发基于 Next.js 16 + Supabase 的内容运营工作台（11 张数据库表、AI 内容编辑），预置多平台发布 Chrome 扩展；设计 60 条标准化安全测试用例，建立 4 维评分体系对比 OpenClaw 与 Codex CLI，输出选型建议与权限分级方案；完成安全风险评估与企业落地说明</li>
+              <li><strong>跨境电商渠道数据分析与推广策略</strong>：基于 Google Ads / MIC 定推等多源数据，从 ROI、覆盖度、适配性三维度对比推广渠道，建立 5 维度 GEO 适配评分模型，输出 6 份数据驱动策略报告</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>项目作品</h2>
+            <span>Projects</span>
+          </div>
+
+          <article class="entry project">
+            <div class="entry-head">
+              <h3 class="entry-title">能碳数据可视化平台｜ToB 数据产品</h3>
+              <div class="entry-date">2026-05 - 2026-06</div>
+            </div>
+            <p>面向工业企业和园区的能碳管理可视化看板。从 0 到 1 全闭环交付，围绕「数据导入→字段识别→指标配置→聚合展示→品牌化导出→静态部署」设计产品链路，以本地解析为核心约束，推动产品方案在安全合规前提下形成完整闭环。使用 Codex CLI辅助开发，负责产品定义、架构决策与验收部署。3 天完成首版，1 周根据企业反馈完成迭代。支持 .xlsx/.xls/.csv 格式、多图表模块、PNG 水印化导出、GitHub/Render 一键发布。</p>
+            <div class="project-meta">
+              <span class="meta-tag">Codex CLI 辅助开发</span>
+              <span class="meta-tag">前端开发</span>
+              <span class="meta-tag">数据可视化</span>
+            </div>
+            <ul class="project-highlights">
+              <li>3 天首版 1 周迭代</li>
+              <li>从 0 到 1 全闭环交付</li>
+              <li>完整项目已交付企业</li>
+            </ul>
+          </article>
+
+          <article class="entry project">
+            <div class="entry-head">
+              <h3 class="entry-title">金融数据决策看板｜信息集成系统</h3>
+              <div class="entry-date">2026-04 - 2026-05</div>
+            </div>
+            <p>系统性金融信息看板，支持中国市场和全球市场双视图。通过 Notion API + GitHub Actions 实现数据自动同步与站点部署，形成数据输入→自动处理→静态站点输出的自动化链路。该项目既是金融信息能力的展示窗口，也是从金融专业方向向 AI / 数据产品领域过渡的标志性作品 —— 它结合了金融领域理解（信息筛选、结构化呈现）与工程技术实现（自动化流水线、静态站点部署），体现了跨领域融合的实战能力。</p>
+            <div class="project-meta">
+              <span class="meta-tag">Codex CLI 辅助开发</span>
+              <span class="meta-tag">Notion API</span>
+              <span class="meta-tag">GitHub Actions</span>
+            </div>
+            <ul class="project-highlights">
+              <li>自动化数据同步链路</li>
+              <li>双市场视图</li>
+              <li>金融+AI 交叉能力证明</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>其他项目补充</h2>
+            <span>More</span>
+          </div>
+          <ul class="other-list">
+            <li><strong>Product Flow Agent</strong>— AI 驱动的 PRD 生成工具，3+1 收束机制设计，8 个子 Agent 协作架构，Next.js 16 + DeepSeek API</li>
+            <li><strong>数独小游戏</strong>— Web + 微信小程序双端数独，含独立访问统计 API（Node.js + SQLite）</li>
+            <li><strong>AIGC求翼动画</strong>— 浙大吉祥物原创动画，AI 视频生成 + 角色一致性 + 跨平台发布</li>
+            <li><strong>OpenClaw 本地化部署</strong>— Agent 工作区框架设计、Obsidian 知识库桥接、安全风控体系搭建</li>
+            <li><strong>抖音 <code>48h</code> 黑客松</strong> — “视频理解 + 进一步创作”赛道项目，面向剧情短视频的 AI 二创工具，支持剧情理解、改命节点识别与平行剧情生成（Next.js 16 + TypeScript + ASR/OCR + LLM）</li>
+          </ul>
+        </section>
+
+        <section class="section">
+          <div class="section-head">
+            <h2>科研经历</h2>
+            <span>Research</span>
+          </div>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3 class="entry-title">绿色金融政策与企业绿色创新实证研究 · 浙江大学 · 骆兴国导师团队</h3>
+              <div class="entry-date">2023.09 - 2025.06</div>
+            </div>
+            <p>基于中小微企业微观大数据，实证分析绿色金融政策对企业绿色创新的影响，完成数据清洗、计量回归与成果答辩全流程。</p>
+          </article>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3 class="entry-title">杭州"六小龙"科技金融产业调研 · 浙江大学 · 章华导师团队</h3>
+              <div class="entry-date">2025.03 - 2025.06</div>
+            </div>
+            <p>参与藕舫天使实地调研，系统梳理杭州"六小龙"（DeepSeek、宇树科技等）融资现状与发展路径，产出调研报告支撑政府科技金融决策。</p>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
