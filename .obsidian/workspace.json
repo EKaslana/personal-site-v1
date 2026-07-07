@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "projects/国能科技/AI宣传_会议主持.md",
+                "file": "projects/AIPM/notes/2026-07-07-秋招投递入口一键直达.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "AI宣传_会议主持"
+              "title": "2026-07-07-秋招投递入口一键直达"
             }
           }
         ]
@@ -183,8 +183,16 @@
       "bases:新建数据库": false
     }
   },
-  "active": "4c47baf88c64a650",
+  "active": "5616d22f56385373",
   "lastOpenFiles": [
+    "projects/AIPM/AIPM清单-100加公司.csv",
+    "projects/AIPM/notes/2026-07-07-秋招投递入口表.xlsx",
+    "projects/AIPM/notes/build-excel.mjs",
+    "projects/AIPM/notes/2026-07-07-AIPM-投递总表-100plus.md",
+    "projects/AIPM/notes/2026-07-07-秋招投递入口一键直达.md",
+    "projects/AIPM/notes/2026-07-06-ai-pm-jobs-100plus.md",
+    "projects/AIPM/notes/2026-07-07-AIPM-投递入口速查表.md",
+    "projects/国能科技/AI宣传_会议主持.md",
     "projects/国能科技/AI宣传_产品对标.md",
     "projects/国能科技/工具应用建议/GEO竞品对比_To老板.md",
     "projects/国能科技/工具应用建议/AI工具应用建议_To老板.md",
