@@ -4,6 +4,13 @@
 
 - 需要 Node 运行环境承载 Next.js 服务
 
+## 部署状态
+
+✅ **已部署**
+
+- URL：https://builder-demo-coach.onrender.com
+- 当前在线
+
 ## 最低准备
 
 - 明确构建命令与启动命令
