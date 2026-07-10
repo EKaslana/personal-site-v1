@@ -1,0 +1,34 @@
+<view class="screen stack">
+  <view class="hero-card stack">
+    <view class="section-title">先建立你的拍照风格画像</view>
+    <view class="section-subtitle">后面的模板推荐会优先参考这些偏好。</view>
+  </view>
+
+  <view class="panel stack">
+    <view class="field-label">喜欢的风格</view>
+    <view class="chip-grid">
+      <view wx:for="{{styleOptions}}" wx:key="label" class="chip {{item.active ? 'active' : ''}}" data-value="{{item.label}}" bindtap="toggleStyle">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="panel stack">
+    <view class="field-label">常拍场景</view>
+    <view class="chip-grid">
+      <view wx:for="{{sceneOptions}}" wx:key="label" class="chip {{item.active ? 'active' : ''}}" data-value="{{item.label}}" bindtap="toggleScene">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="panel stack">
+    <view class="field-label">常用姿势</view>
+    <view class="chip-grid">
+      <view wx:for="{{poseOptions}}" wx:key="label" class="chip {{item.active ? 'active' : ''}}" data-value="{{item.label}}" bindtap="togglePose">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="panel stack">
+    <view class="field-label">常穿搭关键词</view>
+    <textarea class="textarea" placeholder="例如：衬衫, 浅色系, 半身裙" value="{{outfitKeywordsText}}" bindinput="onKeywordsInput"></textarea>
+  </view>
+
+  <button class="primary-button" bindtap="save">保存画像</button>
+</view>

@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a1a2e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>AI Daily Log</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📓</text></svg>">
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0f0f1a;
+  --surface: #1a1a2e;
+  --surface-2: #232342;
+  --border: #2a2a4a;
+  --text: #e8e8f0;
+  --text-2: #9898b8;
+  --text-3: #6868a0;
+  --accent: #6c63ff;
+  --accent-2: #4a42d4;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --shadow: 0 4px 24px rgba(0,0,0,.3);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+html, body {
+  height: 100%;
+  font-family: -apple-system, 'Inter', 'SF Pro', 'PingFang SC', 'Noto Sans SC', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* ===== App Shell ===== */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  position: relative;
+  background: var(--bg);
+}
+
+/* ===== Header ===== */
+.header {
+  padding: 16px 20px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  background: var(--bg);
+  z-index: 10;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.header h1 {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.header .badge {
+  font-size: 10px;
+  background: var(--accent);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.header-actions {
+  display: flex;
+  gap: 6px;
+}
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: none;
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s;
+}
+.icon-btn:hover, .icon-btn:active {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+/* ===== Tab Content ===== */
+.tab-content {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px;
+  scroll-behavior: smooth;
+}
+.tab-content::-webkit-scrollbar { width: 0; }
+.tab-pane {
+  display: none;
+  padding: 0 16px;
+  animation: fadeIn .25s ease;
+}
+.tab-pane.active { display: block; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Date Nav ===== */
+.date-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  padding: 0 2px;
+}
+.date-nav .date-display {
+  font-size: 15px;
+  font-weight: 600;
+}
+.date-nav .small-btn {
+  font-size: 12px;
+  color: var(--text-3);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all .2s;
+}
+.date-nav .small-btn:active { background: var(--surface); }
+
+/* ===== Input Area ===== */
+.input-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+  transition: border-color .2s;
+}
+.input-card:focus-within {
+  border-color: var(--accent);
+}
+.input-card textarea {
+  width: 100%;
+  min-height: 120px;
+  max-height: 200px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+  resize: vertical;
+  outline: none;
+  font-family: inherit;
+}
+.input-card textarea::placeholder {
+  color: var(--text-3);
+  font-size: 13px;
+}
+.input-card .hint {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ===== Submit Button ===== */
+.submit-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.btn-primary {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn-primary:active { transform: scale(0.98); opacity: .9; }
+.btn-primary:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn-secondary {
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all .2s;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.btn-secondary:active { background: var(--surface-2); }
+
+/* ===== Loading / AI Thinking ===== */
+.ai-loading {
+  display: none;
+  padding: 16px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.ai-loading.active { display: block; }
+.ai-loading .pulse {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ai-loading .pulse .dot {
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 1.2s infinite;
+}
+.ai-loading .pulse .dot:nth-child(2) { animation-delay: .2s; }
+.ai-loading .pulse .dot:nth-child(3) { animation-delay: .4s; }
+@keyframes pulse {
+  0%, 100% { opacity: .3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+.ai-loading .pulse-text {
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+/* ===== Result Card ===== */
+.result-card {
+  display: none;
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.result-card.active { display: block; }
+
+.result-header {
+  padding: 14px 16px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.result-header .label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.result-header .actions {
+  display: flex;
+  gap: 4px;
+}
+.result-header .actions button {
+  background: none;
+  border: none;
+  color: var(--text-3);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all .2s;
+}
+.result-header .actions button:active { background: var(--surface-2); }
+
+.result-body {
+  padding: 14px 16px 16px;
+}
+.result-body .section {
+  margin-bottom: 14px;
+}
+.result-body .section:last-child { margin-bottom: 0; }
+.result-body .section-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  color: var(--text-3);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.result-body .summary-text {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+/* Tags */
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.tag {
+  font-size: 11px;
+  background: rgba(108,99,255,.15);
+  color: var(--accent);
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+/* Action items */
+.action-list {
+  list-style: none;
+}
+.action-list li {
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 4px 0 4px 18px;
+  position: relative;
+  color: var(--text-2);
+}
+.action-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+}
+
+/* Stats mini */
+.stat-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.stat-item {
+  flex: 1;
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 8px 10px;
+  text-align: center;
+}
+.stat-item .num {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+.stat-item .lbl {
+  font-size: 10px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+/* ===== History Tab ===== */
+/* Month nav */
+.month-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 10px;
+}
+.month-nav .month-label {
+  font-size: 15px;
+  font-weight: 600;
+}
+.month-nav .nav-arrow {
+  background: none;
+  border: none;
+  color: var(--text-2);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 8px;
+  transition: all .2s;
+}
+.month-nav .nav-arrow:active { background: var(--surface); }
+
+/* Calendar grid */
+.calendar {
+  margin-bottom: 14px;
+}
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-3);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  color: var(--text-2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all .15s;
+  position: relative;
+}
+.cal-day.other-month { color: var(--text-3); opacity: .3; }
+.cal-day.today { font-weight: 700; color: var(--accent); }
+.cal-day.has-entry::after {
+  content: '';
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  position: absolute;
+  bottom: 4px;
+}
+.cal-day.selected { background: var(--accent); color: #fff; }
+.cal-day.selected::after { background: #fff; }
+.cal-day:active { background: var(--surface-2); }
+
+/* History log list */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.history-card {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: all .15s;
+}
+.history-card:active { background: var(--surface-2); }
+.history-card .h-date {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-bottom: 4px;
+}
+.history-card .h-preview {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.history-card .h-tags {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+}
+.history-card .h-tags span {
+  font-size: 10px;
+  background: var(--surface-2);
+  color: var(--text-3);
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+/* ===== Bottom Tab Bar ===== */
+.tab-bar {
+  display: flex;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 6px 16px calc(6px + var(--safe-bottom));
+  gap: 4px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.tab-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  border: none;
+  background: none;
+  color: var(--text-3);
+  font-size: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all .2s;
+  font-family: inherit;
+}
+.tab-btn .tab-icon { font-size: 20px; line-height: 1; }
+.tab-btn.active { color: var(--accent); }
+.tab-btn:active { background: var(--surface-2); }
+
+/* ===== Streak Banner ===== */
+.streak-banner {
+  background: linear-gradient(135deg, rgba(108,99,255,.12), rgba(52,211,153,.08));
+  border: 1px solid rgba(108,99,255,.2);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.streak-banner .streak-icon { font-size: 24px; }
+.streak-banner .streak-info { flex: 1; }
+.streak-banner .streak-num {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.streak-banner .streak-text {
+  font-size: 12px;
+  color: var(--text-2);
+}
+
+/* ===== Empty State ===== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  color: var(--text-3);
+}
+.empty-state .empty-icon { font-size: 48px; margin-bottom: 12px; opacity: .5; }
+.empty-state .empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-2);
+  margin-bottom: 4px;
+}
+.empty-state .empty-desc {
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ===== Modal ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  z-index: 100;
+  align-items: flex-end;
+  justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.active { display: flex; }
+.modal-sheet {
+  background: var(--surface);
+  border-radius: var(--radius) var(--radius) 0 0;
+  width: 100%;
+  max-width: 480px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 20px 20px calc(20px + var(--safe-bottom));
+  animation: sheetUp .3s ease;
+}
+@keyframes sheetUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.modal-handle {
+  width: 36px; height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin: 0 auto 16px;
+}
+.modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.modal-body .full-log-text {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 14px;
+  white-space: pre-wrap;
+}
+.modal-close {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.modal-close:active { opacity: .7; }
+
+/* ===== Scrollbar ===== */
+.tab-content::-webkit-scrollbar { width: 3px; }
+.tab-content::-webkit-scrollbar-track { background: transparent; }
+.tab-content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+/* ===== Typing effect ===== */
+.typing-cursor::after {
+  content: '|';
+  animation: blink 1s step-end infinite;
+  color: var(--accent);
+}
+@keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <h1>📓 Daily Log</h1>
+      <span class="badge">BETA</span>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="alert('设置（暂未实现）')" aria-label="设置">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Tab Content -->
+  <div class="tab-content" id="tabContent">
+
+    <!-- === Tab: 记录 === -->
+    <div class="tab-pane active" id="paneRecord">
+
+      <!-- Streak -->
+      <div class="streak-banner">
+        <div class="streak-icon">🔥</div>
+        <div class="streak-info">
+          <span class="streak-num">3</span>
+          <span class="streak-text">天连续记录 · 继续加油</span>
+        </div>
+      </div>
+
+      <!-- Date -->
+      <div class="date-nav">
+        <span class="date-display">📅 2026 年 7 月 9 日 · 周四</span>
+        <button class="small-btn">昨天</button>
+      </div>
+
+      <!-- Input -->
+      <div class="input-card">
+        <textarea id="logInput" placeholder="今天做了什么？&#10;&#10;试试写下零散的流水，让 AI 帮你整理。&#10;比如：&#10;• 上午开了产品评审会，讨论了数据面板的交互改版&#10;• 下午写了两个接口，调通了登录模块&#10;• 晚上改了三页简历投了一家 AI 公司"></textarea>
+        <div class="hint">✏️ 写零散流水即可，不用整理格式</div>
+      </div>
+
+      <!-- Submit -->
+      <div class="submit-row">
+        <button class="btn-primary" id="btnSubmit" onclick="handleSubmit()">
+          <span>✨</span> AI 整理
+        </button>
+        <button class="btn-secondary" onclick="document.getElementById('logInput').value=''">
+          🗑️ 清空
+        </button>
+      </div>
+
+      <!-- Loading -->
+      <div class="ai-loading" id="aiLoading">
+        <div class="pulse">
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <div class="dot"></div>
+          <span class="pulse-text">AI 正在整理你的日志…</span>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="result-card" id="resultCard">
+        <div class="result-header">
+          <div class="label">🤖 AI 整理完成</div>
+          <div class="actions">
+            <button onclick="copyResult()" title="复制">📋</button>
+            <button onclick="editResult()" title="编辑">✏️</button>
+          </div>
+        </div>
+        <div class="result-body" id="resultBody">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- Demo hint for non-interactive prototype -->
+      <div style="text-align:center;font-size:11px;color:var(--text-3);padding:16px 0 8px;opacity:.5">
+        原型阶段 · 点击「AI 整理」查看模拟效果
+      </div>
+    </div>
+
+    <!-- === Tab: 历史 === -->
+    <div class="tab-pane" id="paneHistory">
+
+      <!-- Month Nav -->
+      <div class="month-nav">
+        <button class="nav-arrow" onclick="navigateMonth(-1)">‹</button>
+        <span class="month-label" id="monthLabel">2026 年 7 月</span>
+        <button class="nav-arrow" onclick="navigateMonth(1)">›</button>
+      </div>
+
+      <!-- Calendar -->
+      <div class="calendar">
+        <div class="calendar-weekdays">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+
+      <!-- Selected day detail -->
+      <div id="historyDetail">
+        <!-- Filled by JS -->
+      </div>
+
+      <!-- Recent logs list -->
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:6px;font-weight:600;">📋 近期记录</div>
+      <div class="history-list" id="historyList">
+        <!-- Filled by JS -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom Tab Bar -->
+  <nav class="tab-bar">
+    <button class="tab-btn active" data-tab="record">
+      <span class="tab-icon">✍️</span>
+      <span>记录</span>
+    </button>
+    <button class="tab-btn" data-tab="history">
+      <span class="tab-icon">📅</span>
+      <span>历史</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- ===== Modal (view full log) ===== -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modalTitle">7 月 9 日 · 周四</div>
+    <div class="modal-body">
+      <div class="full-log-text" id="modalLogText"></div>
+      <div id="modalSummary"></div>
+      <button class="modal-close" onclick="closeModal()">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================
+// MOCK DATA
+// ============================================================
+const mockLogs = {
+  '2026-07-07': {
+    raw: '上午：产品评审会，讨论数据面板交互改版，被驳回了两个方案，需要重新设计用户分流逻辑\n下午：写了一个新接口，调通登录模块，修了两个 bug\n晚上：和同事讨论了 Q3 排期',
+    summary: '今天主要围绕数据面板交互改版展开工作。上午产品评审会遇到方案驳回，需重新设计用户分流逻辑。下午完成新接口开发和登录模块调通，修复两个线上 bug。晚上与同事对齐 Q3 排期。',
+    keywords: ['产品评审', '交互改版', '后端开发', 'Q3排期'],
+    actions: ['重新设计用户分流方案', '确认新接口联调时间', '整理 Q3 排期文档'],
+    stats: { meetings: 2, tasks: 5, hours: 7.5 }
+  },
+  '2026-07-08': {
+    raw: '投了一些公司，改了三版简历\n研究了一下作品集展示页怎么搭建\n下午写了两个递归算法题，一个没写出来\n晚上做了个产品方案文档',
+    summary: '全天聚焦求职准备工作。完成三版简历优化，投递多家公司。调研作品集展示页搭建方案。练习两道递归算法题（一道未通过）。晚间接手产品方案文档输出。',
+    keywords: ['求职', '简历', '作品集', '算法', '产品方案'],
+    actions: ['跟进投递回复', '补完未通过算法题', '完成作品集初稿'],
+    stats: { meetings: 0, tasks: 4, hours: 6.0 }
+  }
+};
+
+// Generate some sparse mock data for calendar
+const mockCalendarDays = new Set();
+Object.keys(mockLogs).forEach(d => mockCalendarDays.add(d));
+// Add a few scattered days for visual
+mockCalendarDays.add('2026-07-04');
+mockCalendarDays.add('2026-07-05');
+mockCalendarDays.add('2026-07-03');
+mockCalendarDays.add('2026-07-01');
+
+// Recent history items (for the list)
+const recentHistory = [
+  { date: '2026-07-08', preview: '全天聚焦求职准备工作。完成三版简历优化，投递多家公司…', tags: ['求职', '简历', '算法'] },
+  { date: '2026-07-07', preview: '今天主要围绕数据面板交互改版展开工作。上午产品评审会…', tags: ['产品', '开发', '排期'] },
+  { date: '2026-07-04', preview: '湖州银行业务研究笔记全面重写，从 6 节扩展到 16 节…', tags: ['研究', '银行'] },
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentYear = 2026;
+let currentMonth = 6; // 0-indexed (July)
+let selectedDate = null;
+const todayStr = '2026-07-09';
+
+// ============================================================
+// TAB SWITCHING
+// ============================================================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    document.getElementById('pane' + btn.dataset.tab.charAt(0).toUpperCase() + btn.dataset.tab.slice(1)).classList.add('active');
+  });
+});
+
+// ============================================================
+// SUBMIT HANDLER (Mock)
+// ============================================================
+function handleSubmit() {
+  const input = document.getElementById('logInput');
+  const text = input.value.trim();
+  if (!text) {
+    input.focus();
+    input.style.borderColor = 'var(--red)';
+    setTimeout(() => { input.style.borderColor = ''; }, 600);
+    return;
+  }
+
+  const btn = document.getElementById('btnSubmit');
+  const loading = document.getElementById('aiLoading');
+  const result = document.getElementById('resultCard');
+
+  btn.disabled = true;
+  btn.innerHTML = '⏳ 整理中…';
+  loading.classList.add('active');
+  result.classList.remove('active');
+
+  // Simulate AI processing delay
+  setTimeout(() => {
+    loading.classList.remove('active');
+    btn.disabled = false;
+    btn.innerHTML = '<span>✨</span> AI 整理';
+
+    // Generate mock result
+    const mockSummary = renderMockSummary(text);
+    document.getElementById('resultBody').innerHTML = mockSummary;
+    result.classList.add('active');
+
+    // Scroll to result
+    document.getElementById('tabContent').scrollTop = document.getElementById('tabContent').scrollHeight;
+
+  }, 1500 + Math.random() * 1000);
+}
+
+function renderMockSummary(rawText) {
+  const wordCount = rawText.length;
+  const taskCount = Math.max(1, Math.round(wordCount / 20));
+  const keywords = ['工作', '会议', '开发', 'AI', '产品'].sort(() => Math.random() - .5).slice(0, 3 + Math.floor(Math.random() * 2));
+
+  return `
+    <div class="section">
+      <div class="section-label">📝 摘要</div>
+      <div class="summary-text typing-cursor">
+        今天主要完成了多个任务项。${rawText.slice(0, 40)}…
+        整体节奏紧凑，核心产出集中在产品开发和项目推进上。
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label">🏷️ 关键词</div>
+      <div class="tag-list">
+        ${keywords.map(k => `<span class="tag">${k}</span>`).join('')}
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-label">📌 待办事项</div>
+      <ul class="action-list">
+        <li>确认今日交办事项的优先级</li>
+        <li>跟进未完成的 ${keywords[0]} 相关工作</li>
+        <li>整理明日计划</li>
+      </ul>
+    </div>
+    <div class="section">
+      <div class="section-label">📊 概览</div>
+      <div class="stat-row">
+        <div class="stat-item"><div class="num">${taskCount}</div><div class="lbl">任务数</div></div>
+        <div class="stat-item"><div class="num">${Math.max(1, Math.round(wordCount / 60))}</div><div class="lbl">关键词</div></div>
+        <div class="stat-item"><div class="num">${(Math.random() * 3 + 5).toFixed(1)}h</div><div class="lbl">估算工时</div></div>
+      </div>
+    </div>
+  `;
+}
+
+function copyResult() {
+  const text = document.querySelector('.summary-text')?.textContent || '';
+  navigator.clipboard?.writeText(text).then(() => {
+    // brief visual feedback
+    document.querySelector('.result-header .actions button:first-child').textContent = '✅';
+    setTimeout(() => { document.querySelector('.result-header .actions button:first-child').textContent = '📋'; }, 1500);
+  }).catch(() => {});
+}
+
+function editResult() {
+  // Show edit mode hint
+  alert('编辑功能将在正式版本中实现');
+}
+
+// ============================================================
+// CALENDAR
+// ============================================================
+function renderCalendar() {
+  const grid = document.getElementById('calendarGrid');
+  grid.innerHTML = '';
+
+  const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+  const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+  const daysInPrev = new Date(currentYear, currentMonth, 0).getDate();
+
+  document.getElementById('monthLabel').textContent = `${currentYear} 年 ${currentMonth + 1} 月`;
+
+  // Previous month trailing days
+  for (let i = firstDay - 1; i >= 0; i--) {
+    const day = daysInPrev - i;
+    const d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.textContent = day;
+    grid.appendChild(d);
+  }
+
+  // Current month days
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const el = document.createElement('div');
+    el.className = 'cal-day';
+    if (dateStr === todayStr) el.classList.add('today');
+    if (mockCalendarDays.has(dateStr)) el.classList.add('has-entry');
+    if (dateStr === selectedDate) el.classList.add('selected');
+    el.textContent = d;
+    el.dataset.date = dateStr;
+    el.addEventListener('click', () => onDayClick(dateStr, el));
+    grid.appendChild(el);
+  }
+
+  // Fill remaining cells
+  const totalCells = firstDay + daysInMonth;
+  const remaining = (7 - (totalCells % 7)) % 7;
+  for (let i = 1; i <= remaining; i++) {
+    const d = document.createElement('div');
+    d.className = 'cal-day other-month';
+    d.textContent = i;
+    grid.appendChild(d);
+  }
+
+  // Update history detail for selected day
+  updateHistoryDetail();
+}
+
+function navigateMonth(delta) {
+  currentMonth += delta;
+  if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+  if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+  renderCalendar();
+}
+
+function onDayClick(dateStr, el) {
+  document.querySelectorAll('.cal-day.selected').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedDate = dateStr;
+  updateHistoryDetail();
+}
+
+function updateHistoryDetail() {
+  const container = document.getElementById('historyDetail');
+  const log = mockLogs[selectedDate];
+  if (!log) {
+    container.innerHTML = `
+      <div class="empty-state" style="padding:20px">
+        <div class="empty-icon">📭</div>
+        <div class="empty-title" style="font-size:14px">暂无记录</div>
+        <div class="empty-desc" style="font-size:12px">${selectedDate || '选择日期'} 还没有日志</div>
+      </div>
+    `;
+    return;
+  }
+  container.innerHTML = `
+    <div class="history-card" onclick="openModal('${selectedDate}')" style="margin-bottom:12px;">
+      <div class="h-date">${selectedDate} · 查看完整记录 →</div>
+      <div class="h-preview" style="-webkit-line-clamp:3;">${log.summary}</div>
+      <div class="h-tags">${log.keywords.map(k => `<span>${k}</span>`).join('')}</div>
+    </div>
+    <div class="stat-row" style="margin-bottom:12px">
+      <div class="stat-item"><div class="num">${log.stats.meetings}</div><div class="lbl">会议</div></div>
+      <div class="stat-item"><div class="num">${log.stats.tasks}</div><div class="lbl">任务</div></div>
+      <div class="stat-item"><div class="num">${log.stats.hours}h</div><div class="lbl">工时</div></div>
+    </div>
+  `;
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function openModal(dateStr) {
+  const log = mockLogs[dateStr];
+  if (!log) return;
+
+  document.getElementById('modalTitle').textContent = `${dateStr} · 完整日志`;
+  document.getElementById('modalLogText').textContent = log.raw;
+
+  document.getElementById('modalSummary').innerHTML = `
+    <div style="font-size:12px;font-weight:600;color:var(--text-3);margin-bottom:6px;">🤖 AI 摘要</div>
+    <div style="font-size:13px;line-height:1.7;color:var(--text-2);margin-bottom:12px;">${log.summary}</div>
+    <div style="font-size:12px;font-weight:600;color:var(--text-3);margin-bottom:6px;">📌 待办</div>
+    <ul class="action-list">${log.actions.map(a => `<li>${a}</li>`).join('')}</ul>
+  `;
+
+  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+}
+
+// Click overlay to close
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+// ============================================================
+// INIT
+// ============================================================
+renderCalendar();
+
+// Pre-fill the input area with sample text
+const logInput = document.getElementById('logInput');
+logInput.value = '上午开了产品评审会，讨论了数据面板的交互改版\n下午写了两个接口，调通了登录模块\n晚上改了三页简历投了一家 AI 公司';
+logInput.style.height = logInput.scrollHeight + 'px';
+
+// Auto-resize textarea
+logInput.addEventListener('input', function() {
+  this.style.height = 'auto';
+  this.style.height = Math.min(this.scrollHeight, 200) + 'px';
+});
+</script>
+</body>
+</html>

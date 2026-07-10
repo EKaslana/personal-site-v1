@@ -1,0 +1,42 @@
+<view class="screen stack">
+  <view class="hero-card stack">
+    <view class="section-title">把喜欢的小红书人像，变成你自己的拍照模板库。</view>
+    <view class="section-subtitle">先存图、再整理风格、拍照前直接调出最适合你的参考。</view>
+    <button class="primary-button" bindtap="goRecommend">开始拍前推荐</button>
+  </view>
+
+  <view class="metric-row">
+    <view class="metric-card">
+      <view class="metric-label">我的模板</view>
+      <view class="metric-value">{{templateCount}}</view>
+    </view>
+    <view class="metric-card">
+      <view class="metric-label">待确认导入</view>
+      <view class="metric-value">{{draftCount}}</view>
+    </view>
+  </view>
+
+  <view class="panel stack">
+    <view class="between">
+      <view>
+        <view class="section-title">快速开始</view>
+        <view class="section-subtitle">当前常用风格：{{favoriteStyle}}</view>
+      </view>
+      <button wx:if="{{!profileReady}}" class="secondary-button" bindtap="goOnboarding">去建档</button>
+    </view>
+    <button class="primary-button" bindtap="chooseFromAlbum">从相册导入截图</button>
+    <button class="secondary-button" bindtap="goImport">查看待处理导入</button>
+  </view>
+
+  <view class="panel stack">
+    <view class="section-title">最近模板</view>
+    <view wx:if="{{recentTemplates.length === 0}}" class="empty-state">
+      <view class="empty-title">还没有模板</view>
+      <view class="empty-copy">先保存一张你喜欢的人像参考图吧。</view>
+    </view>
+    <view wx:for="{{recentTemplates}}" wx:key="id" class="template-card" style="padding:24rpx;">
+      <view class="section-title" style="font-size:30rpx;">{{item.title}}</view>
+      <view class="section-subtitle">{{item.styleText}} · {{item.sceneText}}</view>
+    </view>
+  </view>
+</view>

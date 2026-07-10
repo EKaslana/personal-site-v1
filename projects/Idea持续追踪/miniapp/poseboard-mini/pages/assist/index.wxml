@@ -1,0 +1,41 @@
+<view wx:if="{{template}}" class="screen stack">
+  <view class="hero-card stack">
+    <view class="between">
+      <view>
+        <view class="section-title">{{template.title}}</view>
+        <view class="section-subtitle">{{template.styleText}} · {{template.sceneText}}</view>
+      </view>
+      <view class="metric-card" style="width:160rpx;">
+        <view class="metric-label">引导分</view>
+        <view class="metric-value" style="font-size:34rpx;">{{guidanceScore}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel stack">
+    <view class="field-label">拍摄辅助</view>
+    <view style="position:relative;height:760rpx;border-radius:28rpx;overflow:hidden;background:#201813;">
+      <camera style="width:100%;height:100%;" device-position="back" flash="off"></camera>
+      <cover-view style="position:absolute;left:24rpx;top:24rpx;right:24rpx;background:rgba(255,248,240,0.86);padding:18rpx 20rpx;border-radius:22rpx;">
+        <cover-view style="font-size:24rpx;color:#4b3728;">当前先做轻量引导：参考图 + 文字提示。实时姿势识别可后续再接。</cover-view>
+      </cover-view>
+      <cover-image wx:if="{{template.imagePath}}" src="{{template.imagePath}}" style="position:absolute;left:36rpx;right:36rpx;top:130rpx;height:420rpx;opacity:{{overlayOpacity / 100}};"></cover-image>
+      <cover-view style="position:absolute;left:24rpx;right:24rpx;bottom:24rpx;background:rgba(34,25,18,0.72);padding:20rpx;border-radius:24rpx;">
+        <cover-view style="font-size:24rpx;color:#fff7ef;margin-bottom:12rpx;">拖动滑杆调透明度，再按提示自己对齐动作。</cover-view>
+        <cover-view style="font-size:22rpx;color:#f6d8c1;">如果要看大图，请点下面的“查看参考图”。</cover-view>
+      </cover-view>
+    </view>
+    <slider min="15" max="90" show-value value="{{overlayOpacity}}" bindchange="onOpacityChange" activeColor="#c64f30" block-color="#c64f30"></slider>
+    <view class="metric-row">
+      <button class="secondary-button" bindtap="previewImage">查看参考图</button>
+      <button class="primary-button" bindtap="randomizeScore">重新评估对齐感</button>
+    </view>
+  </view>
+
+  <view class="panel stack">
+    <view class="field-label">拍摄提示</view>
+    <view wx:for="{{hints}}" wx:key="*this" class="soft-card">
+      <view class="muted" style="font-size:26rpx;color:#5a4736;">{{item}}</view>
+    </view>
+  </view>
+</view>

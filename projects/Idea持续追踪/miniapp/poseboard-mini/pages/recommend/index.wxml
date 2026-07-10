@@ -1,0 +1,42 @@
+<view class="screen stack">
+  <view class="hero-card stack">
+    <view class="section-title">拍前推荐</view>
+    <view class="section-subtitle">先召回你的已存模板，再补充适合当前穿搭的精选灵感。</view>
+  </view>
+
+  <view class="panel stack">
+    <view>
+      <view class="field-label">今天的拍摄场景</view>
+      <picker mode="selector" range="{{sceneOptions}}" value="{{selectedSceneIndex}}" bindchange="onSceneChange">
+        <view class="picker-field">{{sceneOptions[selectedSceneIndex]}}</view>
+      </picker>
+    </view>
+
+    <view>
+      <view class="field-label">想要的风格</view>
+      <picker mode="selector" range="{{styleOptions}}" value="{{selectedStyleIndex}}" bindchange="onStyleChange">
+        <view class="picker-field">{{styleOptions[selectedStyleIndex]}}</view>
+      </picker>
+    </view>
+
+    <view>
+      <view class="field-label">穿搭描述</view>
+      <textarea class="textarea" value="{{outfitText}}" bindinput="onOutfitInput"></textarea>
+    </view>
+
+    <button class="primary-button" bindtap="buildRecommendations">生成推荐结果</button>
+  </view>
+
+  <view class="panel stack">
+    <view class="section-title">推荐结果</view>
+    <view wx:if="{{results.length === 0}}" class="empty-state">
+      <view class="empty-title">还没有生成推荐</view>
+      <view class="empty-copy">先选择风格、场景和穿搭，再让系统帮你找模板。</view>
+    </view>
+    <view wx:for="{{results}}" wx:key="resultId" class="result-card" style="padding:24rpx;" data-id="{{item.template.id}}" bindtap="openAssist">
+      <view class="section-title" style="font-size:30rpx;">{{item.template.title}}</view>
+      <view class="section-subtitle">{{item.reason}}</view>
+      <view class="muted" style="margin-top:10rpx;">匹配分：{{item.score}}</view>
+    </view>
+  </view>
+</view>

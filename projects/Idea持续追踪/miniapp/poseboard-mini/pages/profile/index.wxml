@@ -1,0 +1,44 @@
+<view class="screen stack">
+  <view class="hero-card stack">
+    <view class="section-title">你的拍照画像</view>
+    <view class="section-subtitle">这里记录推荐系统会优先参考的长期偏好。</view>
+  </view>
+
+  <view class="metric-row">
+    <view class="metric-card">
+      <view class="metric-label">模板数量</view>
+      <view class="metric-value">{{templateCount}}</view>
+    </view>
+    <view class="metric-card">
+      <view class="metric-label">待处理导入</view>
+      <view class="metric-value">{{draftCount}}</view>
+    </view>
+  </view>
+
+  <view class="panel stack" wx:if="{{profile}}">
+    <view>
+      <view class="field-label">偏好风格</view>
+      <view class="muted">{{profile.styleText}}</view>
+    </view>
+    <view>
+      <view class="field-label">常拍场景</view>
+      <view class="muted">{{profile.sceneText}}</view>
+    </view>
+    <view>
+      <view class="field-label">常穿搭关键词</view>
+      <view class="muted">{{profile.outfitText}}</view>
+    </view>
+    <view>
+      <view class="field-label">常用姿势</view>
+      <view class="muted">{{profile.poseText}}</view>
+    </view>
+  </view>
+
+  <view wx:else class="empty-state hero-card">
+    <view class="empty-title">你还没建立画像</view>
+    <view class="empty-copy">先去选风格和场景，后面的模板推荐会更贴你。</view>
+  </view>
+
+  <button class="primary-button" bindtap="editProfile">编辑画像</button>
+  <button class="secondary-button" bindtap="goImport">继续导入灵感</button>
+</view>

@@ -1,0 +1,48 @@
+<view wx:if="{{draft}}" class="screen stack">
+  <view class="hero-card stack">
+    <view class="section-title">确认模板标签</view>
+    <view class="section-subtitle">自动标签只是起点，保存前再按你的理解补一遍。</view>
+  </view>
+
+  <view class="panel stack">
+    <view class="field-label">模板标题</view>
+    <input class="input" value="{{draft.title}}" bindinput="onTitleInput" />
+  </view>
+
+  <view class="panel stack">
+    <view class="field-label">风格</view>
+    <view class="chip-grid">
+      <view wx:for="{{styleOptions}}" wx:key="label" class="chip {{item.active ? 'active' : ''}}" data-field="styleTags" data-value="{{item.label}}" bindtap="toggleField">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="panel stack">
+    <view class="field-label">场景</view>
+    <view class="chip-grid">
+      <view wx:for="{{sceneOptions}}" wx:key="label" class="chip {{item.active ? 'active' : ''}}" data-field="sceneTags" data-value="{{item.label}}" bindtap="toggleField">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="panel stack">
+    <view class="field-label">穿搭</view>
+    <view class="chip-grid">
+      <view wx:for="{{outfitOptions}}" wx:key="label" class="chip {{item.active ? 'active' : ''}}" data-field="outfitTags" data-value="{{item.label}}" bindtap="toggleField">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="panel stack">
+    <view class="field-label">姿势</view>
+    <view class="chip-grid">
+      <view wx:for="{{poseOptions}}" wx:key="label" class="chip {{item.active ? 'active' : ''}}" data-field="poseTags" data-value="{{item.label}}" bindtap="toggleField">{{item.label}}</view>
+    </view>
+  </view>
+
+  <view class="panel stack">
+    <view class="field-label">喜欢原因</view>
+    <view class="chip-grid">
+      <view wx:for="{{reasonOptions}}" wx:key="label" class="chip {{item.active ? 'active' : ''}}" data-field="favoriteReasonTags" data-value="{{item.label}}" bindtap="toggleField">{{item.label}}</view>
+    </view>
+  </view>
+
+  <button class="primary-button" bindtap="saveTemplate">保存进模板库</button>
+</view>

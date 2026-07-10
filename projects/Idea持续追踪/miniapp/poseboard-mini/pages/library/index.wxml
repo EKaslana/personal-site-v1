@@ -1,0 +1,25 @@
+<view class="screen stack">
+  <view class="panel stack">
+    <view class="section-title">按风格筛选</view>
+    <view class="chip-grid">
+      <view wx:for="{{styleOptions}}" wx:key="*this" class="chip {{activeStyle === item ? 'active' : ''}}" data-value="{{item}}" bindtap="switchStyle">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="panel stack">
+    <view class="section-title">我的模板</view>
+    <view wx:if="{{templates.length === 0}}" class="empty-state">
+      <view class="empty-title">还没有符合条件的模板</view>
+      <view class="empty-copy">先去导入一张喜欢的人像图，再回来筛选。</view>
+    </view>
+    <view wx:for="{{templates}}" wx:key="id" class="template-card" style="padding:24rpx;">
+      <view class="between">
+        <view bindtap="openAssist" data-id="{{item.id}}">
+          <view class="section-title" style="font-size:30rpx;">{{item.title}}</view>
+          <view class="section-subtitle">{{item.styleText}} · {{item.sceneText}}</view>
+        </view>
+        <button class="secondary-button" size="mini" data-id="{{item.id}}" bindtap="toggleFavorite">{{item.isFavorite ? '已收藏' : '收藏'}}</button>
+      </view>
+    </view>
+  </view>
+</view>

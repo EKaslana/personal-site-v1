@@ -1,0 +1,161 @@
+page {
+  background: #f5efe6;
+  color: #2d241c;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+.screen {
+  min-height: 100vh;
+  padding: 28rpx;
+  box-sizing: border-box;
+}
+
+.hero-card,
+.panel,
+.template-card,
+.result-card,
+.soft-card {
+  background: linear-gradient(180deg, #fffaf4 0%, #fdf5ea 100%);
+  border: 1rpx solid rgba(110, 89, 66, 0.12);
+  border-radius: 28rpx;
+  box-shadow: 0 12rpx 40rpx rgba(87, 62, 37, 0.06);
+}
+
+.hero-card,
+.panel,
+.soft-card {
+  padding: 28rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2b2017;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  color: #8a7a67;
+  margin-top: 10rpx;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #d45e3e 0%, #b4462d 100%);
+  color: #fff;
+  border: none;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.secondary-button {
+  background: #f2e7d8;
+  color: #7b543a;
+  border: none;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+}
+
+.chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18rpx;
+}
+
+.chip {
+  padding: 18rpx 24rpx;
+  border-radius: 999rpx;
+  background: #efe4d4;
+  color: #674f3a;
+  font-size: 24rpx;
+  line-height: 1;
+}
+
+.chip.active {
+  background: #d75b38;
+  color: #fff8f2;
+}
+
+.metric-row {
+  display: flex;
+  gap: 18rpx;
+}
+
+.metric-card {
+  flex: 1;
+  padding: 24rpx;
+  border-radius: 24rpx;
+  background: rgba(247, 239, 230, 0.95);
+  border: 1rpx solid rgba(110, 89, 66, 0.08);
+}
+
+.metric-label {
+  font-size: 22rpx;
+  color: #8f7d6c;
+}
+
+.metric-value {
+  margin-top: 8rpx;
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #2d241c;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80rpx 32rpx;
+  color: #907f6d;
+}
+
+.empty-title {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #5b4a39;
+}
+
+.empty-copy {
+  margin-top: 12rpx;
+  font-size: 24rpx;
+}
+
+.field-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #433226;
+  margin-bottom: 16rpx;
+}
+
+.textarea,
+.input,
+.picker-field {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 24rpx;
+  background: #fffaf4;
+  border: 1rpx solid rgba(98, 78, 58, 0.16);
+  padding: 22rpx 24rpx;
+  font-size: 28rpx;
+  color: #2f241a;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.muted {
+  color: #8f7c69;
+  font-size: 24rpx;
+}

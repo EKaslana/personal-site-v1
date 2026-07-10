@@ -1,0 +1,23 @@
+{
+  "description": "PoseBoard Mini",
+  "packOptions": {
+    "ignore": []
+  },
+  "setting": {
+    "bundle": false,
+    "userConfirmedBundleSwitch": false,
+    "urlCheck": false,
+    "minified": true,
+    "coverView": true,
+    "postcss": true,
+    "es6": true,
+    "enhance": true,
+    "compileHotReLoad": true,
+    "showShadowRootInWxmlPanel": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "3.6.4",
+  "appid": "touristappid",
+  "projectname": "poseboard-mini",
+  "condition": {}
+}

@@ -1,0 +1,63 @@
+name: PoseBoard
+options:
+  bundleIdPrefix: com.poseboard
+  deploymentTarget:
+    iOS: 16.0
+packages:
+  PoseBoardShared:
+    path: ./PoseBoardShared
+targets:
+  PoseBoardApp:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/Sources
+    dependencies:
+      - package: PoseBoardShared
+        product: PoseBoardCore
+      - package: PoseBoardShared
+        product: PoseBoardEngine
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.poseboard.app
+        PRODUCT_NAME: PoseBoard
+        SWIFT_VERSION: 5.9
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_ENTITLEMENTS: App/PoseBoard.entitlements
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: PoseBoard
+        NSPhotoLibraryUsageDescription: Import screenshots and references into your template library.
+        NSPhotoLibraryAddUsageDescription: Save captured photos into your library later.
+        NSCameraUsageDescription: Overlay saved portrait templates and score live poses while you shoot.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.poseboard.app
+            CFBundleURLSchemes:
+              - poseboard
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+  PoseBoardShareExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShareExtension/Sources
+    dependencies:
+      - package: PoseBoardShared
+        product: PoseBoardCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.poseboard.shareextension
+        PRODUCT_NAME: PoseBoard Share Extension
+        SWIFT_VERSION: 5.9
+        DEVELOPMENT_TEAM: ""
+        CODE_SIGN_ENTITLEMENTS: ShareExtension/PoseBoardShareExtension.entitlements
+    info:
+      path: ShareExtension/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsImageWithMaxCount: 1
