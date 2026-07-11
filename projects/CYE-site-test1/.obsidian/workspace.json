@@ -1,0 +1,290 @@
+{
+  "main": {
+    "id": "42568e9dea5e5081",
+    "type": "split",
+    "children": [
+      {
+        "id": "fe0d08d3ce79fe3f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d318909b2c5b19a4",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "背景Pixel Blast-代码- JavaScripts｜CSS.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "背景Pixel Blast-代码- JavaScripts｜CSS"
+            }
+          },
+          {
+            "id": "2d18e5319bc633f9",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "背景Pixel Blast-代码- JavaScripts｜CSS.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "背景Pixel Blast-代码- JavaScripts｜CSS"
+            }
+          },
+          {
+            "id": "191e7e6877d15650",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "成分Circular Gallery-用法.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "成分Circular Gallery-用法"
+            }
+          },
+          {
+            "id": "1d2d2f726edb1540",
+            "type": "leaf",
+            "state": {
+              "type": "image",
+              "state": {
+                "file": "Hogwarts Express Traveling Through Snowy Hills.jpeg"
+              },
+              "icon": "lucide-image",
+              "title": "Hogwarts Express Traveling Through Snowy Hills"
+            }
+          },
+          {
+            "id": "e843ac6539aa6a14",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "文字True Focus-用法.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "文字True Focus-用法"
+            }
+          }
+        ],
+        "currentTab": 4
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "cf53f0694a9082bd",
+    "type": "split",
+    "children": [
+      {
+        "id": "1215b8a84d9347e6",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "b50f8271d4d5ff90",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "文件列表"
+            }
+          },
+          {
+            "id": "e851aa90aa9860da",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "搜索"
+            }
+          },
+          {
+            "id": "ca8652ca3717373b",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "书签"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "0866c042b7eb39bf",
+    "type": "split",
+    "children": [
+      {
+        "id": "9f46e4c724de0b50",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "0679610aaebf3901",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "文字True Focus-用法.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "文字True Focus-用法 的反向链接列表"
+            }
+          },
+          {
+            "id": "9d6098a87123a73a",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "文字True Focus-用法.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "文字True Focus-用法 的出链列表"
+            }
+          },
+          {
+            "id": "8cc81dbd71ae4605",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "标签"
+            }
+          },
+          {
+            "id": "968c8fd5b92e1cb0",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "添加笔记属性"
+            }
+          },
+          {
+            "id": "43dc8af40ec3b105",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "文字True Focus-用法.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "文字True Focus-用法 的大纲"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:打开快速切换": false,
+      "graph:查看关系图谱": false,
+      "canvas:新建白板": false,
+      "daily-notes:打开/创建今天的日记": false,
+      "templates:插入模板": false,
+      "command-palette:打开命令面板": false,
+      "bases:新建数据库": false
+    }
+  },
+  "active": "e843ac6539aa6a14",
+  "lastOpenFiles": [
+    "personal-homepage/dist/assets/index-DSgmNzXd.css",
+    "personal-homepage/dist/assets/index-Qxt0CGfA.js",
+    "personal-homepage/dist/assets/travel/mafengwo-homepage.jpg",
+    "personal-homepage/public/assets/travel/mafengwo-homepage.jpg",
+    "其他环境素材- CYE/马蜂窝1.jpg",
+    "其他环境素材- CYE/6a15f94451058660d28ba38a0cf00eb1.jpg",
+    "personal-homepage/dist/index.html",
+    "personal-homepage/dist/assets/index-Cvorg0zw.css",
+    "personal-homepage/dist/assets/index-D4AC9hCr.js",
+    "personal-homepage/dist/assets/index-D8WRR9Me.js",
+    "personal-homepage/dist/assets/index-cMPPm3YD.css",
+    "personal-homepage/dist/assets/index-Bm3FAbyA.js",
+    "personal-homepage/dist/assets/travel/xianghu-lotus.jpg",
+    "personal-homepage/dist/assets/travel/jingxian-roadtrip.jpg",
+    "personal-homepage/dist/assets/travel/jingdezhen-museum.jpg",
+    "personal-homepage/dist/assets/travel/furano-farm.jpg",
+    "personal-homepage/dist/assets/travel",
+    "personal-homepage/public/assets/travel/xianghu-lotus.jpg",
+    "personal-homepage/public/assets/travel/jingxian-roadtrip.jpg",
+    "personal-homepage/public/assets/travel",
+    "personal-homepage/dist/assets/index-dYutk1dG.css",
+    "personal-homepage/node_modules/@tweenjs/tween.js/README.md",
+    "personal-homepage/node_modules/@dimforge/rapier3d-compat/README.md",
+    "personal-homepage/node_modules/@types/stats.js/README.md",
+    "personal-homepage/node_modules/fflate/README.md",
+    "personal-homepage/node_modules/fflate/CHANGELOG.md",
+    "personal-homepage/node_modules/meshoptimizer/README.md",
+    "personal-homepage/node_modules/meshoptimizer/LICENSE.md",
+    "personal-homepage/node_modules/@types/three/README.md",
+    "personal-homepage/node_modules/@types/webxr/README.md",
+    "personal-homepage/node_modules/fsevents/README.md",
+    "personal-homepage/node_modules/three/README.md",
+    "personal-homepage/node_modules/three/examples/jsm/libs/draco/README.md",
+    "personal-homepage/node_modules/three/examples/jsm/libs/basis/README.md",
+    "personal-homepage/node_modules/three/src/nodes/materialx/DISCLAIMER.md",
+    "personal-homepage/node_modules/framer-motion/README.md",
+    "personal-homepage/node_modules/framer-motion/dom/README.md",
+    "personal-homepage/node_modules/framer-motion/client/README.md",
+    "personal-homepage/node_modules/framer-motion/LICENSE.md",
+    "personal-homepage/node_modules/motion-dom/LICENSE.md",
+    "personal-homepage/node_modules/postprocessing/README.md",
+    "personal-homepage/node_modules/postprocessing/LICENSE.md",
+    "personal-homepage/node_modules/vite/README.md",
+    "personal-homepage/node_modules/vite/LICENSE.md",
+    "personal-homepage/node_modules/motion/README.md",
+    "personal-homepage/node_modules/motion/LICENSE.md"
+  ]
+}

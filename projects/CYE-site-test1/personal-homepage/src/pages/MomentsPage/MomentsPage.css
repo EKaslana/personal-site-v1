@@ -1,0 +1,82 @@
+.moments-page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.moments-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.moments-hero__copy,
+.moments-video,
+.moment-card {
+  border: 1px solid rgba(173, 153, 220, 0.22);
+  border-radius: 2rem;
+  background: rgba(255, 250, 246, 0.84);
+  box-shadow: 0 20px 48px rgba(105, 83, 52, 0.08);
+}
+
+.moments-hero__copy {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1.5rem;
+}
+
+.moments-video {
+  overflow: hidden;
+}
+
+.moments-video video {
+  display: block;
+  width: 100%;
+  background: #0f0c0b;
+}
+
+.moments-video__meta {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1rem 1.2rem;
+}
+
+.moments-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.moment-card {
+  overflow: hidden;
+}
+
+.moment-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.1;
+  object-fit: cover;
+}
+
+.moment-card__body {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1rem 1.2rem;
+}
+
+.moment-card__body h2 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+
+.moment-card__body p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+@media (max-width: 900px) {
+  .moments-hero,
+  .moments-grid {
+    grid-template-columns: 1fr;
+  }
+}
