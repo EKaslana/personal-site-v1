@@ -7,26 +7,26 @@ import './HomePage.css'
 export function HomePage() {
   return (
     <div className="page-stack">
-      <section className="hero-panel">
-        <PixelBlast
-          color="#b596e6"
-          pixelSize={5}
-          patternScale={2.35}
-          patternDensity={1.04}
-          pixelSizeJitter={0.5}
-          liquid
-          liquidStrength={0.18}
-          liquidRadius={1.5}
-          liquidWobbleSpeed={5.8}
-          enableRipples
-          rippleSpeed={0.56}
-          rippleThickness={0.18}
-          rippleIntensityScale={2.5}
-          edgeFade={0.12}
-          noiseAmount={0.05}
-          speed={0.78}
-        />
+      <PixelBlast
+        color="#d8c1ff"
+        pixelSize={4.5}
+        patternScale={2.28}
+        patternDensity={1.08}
+        pixelSizeJitter={0.54}
+        liquid
+        liquidStrength={0.26}
+        liquidRadius={1.7}
+        liquidWobbleSpeed={6.2}
+        enableRipples
+        rippleSpeed={0.62}
+        rippleThickness={0.2}
+        rippleIntensityScale={3.15}
+        edgeFade={0.08}
+        noiseAmount={0.07}
+        speed={0.84}
+      />
 
+      <section className="hero-panel">
         <div className="hero-panel__content">
           <div className="hero-panel__copy">
             <p className="eyebrow">{heroContent.eyebrow}</p>
