@@ -17,19 +17,19 @@ export interface LiquidEtherStudioSettings {
 }
 
 export const inkBackgroundLiquidSettings: LiquidEtherStudioSettings = {
-  mouseForce: 5.8,
-  cursorSize: 108,
+  mouseForce: 6.2,
+  cursorSize: 86,
   isViscous: true,
-  viscous: 8,
-  trailStrength: 0.35,
-  trailLength: 0.75,
-  ringIntensity: 0.08,
-  inkDarkness: 1.18,
+  viscous: 6,
+  trailStrength: 1.15,
+  trailLength: 0.5,
+  ringIntensity: 0.09,
+  inkDarkness: 1.05,
   inkOpacity: 0.72,
   colors: ["#dbe2df", "#213744", "#718995"],
   autoDemo: false,
   autoSpeed: 2,
-  autoIntensity: 0.9,
+  autoIntensity: 1.55,
   isBounce: false,
   resolution: 1,
 };

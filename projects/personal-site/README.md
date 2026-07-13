@@ -39,6 +39,7 @@ The scripts use `--webpack` because the local macOS native SWC package currently
 - Exposed explicit `trailStrength`, `trailLength`, `inkDarkness`, and `inkOpacity` controls so the studio can tune drag persistence and ink density instead of treating them as fixed shader behavior.
 - Exposed `ringIntensity` in the background studio so the cursor halo can be tuned visually instead of hard-coded in the shader.
 - Updated the shared homepage/background-studio default profile to a lighter, tighter ink response with `mouseForce 5.8`, `cursorSize 108`, `viscous 8`, shorter trailing, and full `resolution 1`.
+- Updated the shared default profile again to a tighter cursor footprint with higher `trailStrength 1.15`, shorter `trailLength 0.5`, slightly restored `ringIntensity 0.09`, and stronger `autoIntensity 1.55`.
 - Verified with `npm run lint` and `npm run build`.
 
 ## Content
