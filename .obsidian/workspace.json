@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "projects/AIPM/notes/2026-07-07-秋招投递入口一键直达.md",
+                "file": "projects/personal-site/前端技术词速查手册.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-07-07-秋招投递入口一键直达"
+              "title": "前端技术词速查手册"
             }
           }
         ]
@@ -185,11 +185,16 @@
   },
   "active": "5616d22f56385373",
   "lastOpenFiles": [
+    "ovodb/ovodb.sqlite-shm",
+    "ovodb/ovodb.sqlite-wal",
+    "projects/personal-site/src/components/cat-paw-click-field.tsx",
+    "projects/personal-site/public/site-assets/cat-paw-print.png",
+    "projects/personal-site/src/components/cat-paw-clicks.tsx",
+    "projects/AIPM/notes/2026-07-07-秋招投递入口一键直达.md",
     "projects/AIPM/AIPM清单-100加公司.csv",
     "projects/AIPM/notes/2026-07-07-秋招投递入口表.xlsx",
     "projects/AIPM/notes/build-excel.mjs",
     "projects/AIPM/notes/2026-07-07-AIPM-投递总表-100plus.md",
-    "projects/AIPM/notes/2026-07-07-秋招投递入口一键直达.md",
     "projects/AIPM/notes/2026-07-06-ai-pm-jobs-100plus.md",
     "projects/AIPM/notes/2026-07-07-AIPM-投递入口速查表.md",
     "projects/国能科技/AI宣传_会议主持.md",
