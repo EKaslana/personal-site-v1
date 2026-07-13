@@ -27,6 +27,15 @@ npm run build
 
 The scripts use `--webpack` because the local macOS native SWC package currently reports a code-signature issue. Next falls back to WASM successfully with webpack.
 
+## Recent Version Notes
+
+### 2026-07-13
+
+- Refined the Works section background so the global ink-wash page background shows through instead of a hard dark rectangular stage.
+- Kept the circular gallery interaction unchanged while replacing the solid stage fill with a transparent shell plus very light local mist layers.
+- Softened the top and bottom dividers around the gallery from `line-strong` to `line` so the section still closes visually without drawing attention first.
+- Verified with `npm run lint` and `npm run build`.
+
 ## Content
 
 - Edit section labels, about cards, works, and the WeChat handle in `src/lib/site-data.ts`.
