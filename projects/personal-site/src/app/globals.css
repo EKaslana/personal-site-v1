@@ -176,10 +176,30 @@ button {
 }
 
 .circular-gallery {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   overflow: hidden;
   cursor: grab;
+}
+
+.works-gallery-shell {
+  isolation: isolate;
+}
+
+.works-gallery-shell::before {
+  content: "";
+  position: absolute;
+  inset: 12% 10% 18%;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(28, 43, 54, 0.12), transparent 52%),
+    radial-gradient(circle at 50% 100%, rgba(247, 248, 244, 0.56), transparent 54%);
+  filter: blur(22px);
+  opacity: 0.88;
 }
 
 .circular-gallery:active {

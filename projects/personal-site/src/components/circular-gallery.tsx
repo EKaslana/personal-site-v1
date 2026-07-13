@@ -640,7 +640,7 @@ export function CircularGallery({ items, onSelect }: CircularGalleryProps) {
 
   return (
     <div className="relative">
-      <div className="mb-8 flex flex-col gap-5 border-t border-[color:var(--line-strong)] pt-7 md:flex-row md:items-end md:justify-between">
+      <div className="mb-8 flex flex-col gap-5 border-t border-[color:var(--line)] pt-7 md:flex-row md:items-end md:justify-between">
         <div className="space-y-3">
           <p className="text-xs tracking-[0.36em] text-[color:var(--ink-700)] uppercase">
           Circular Gallery / 01—04
@@ -654,7 +654,11 @@ export function CircularGallery({ items, onSelect }: CircularGalleryProps) {
         </p>
       </div>
 
-      <div className="relative -mx-6 h-[440px] overflow-hidden border-y border-[color:var(--line-strong)] bg-[linear-gradient(180deg,rgba(20,34,43,0.94),rgba(44,63,73,0.82)_62%,rgba(224,229,226,0.38))] sm:mx-0 md:h-[600px]">
+      <div className="works-gallery-shell relative -mx-6 h-[440px] overflow-hidden border-y border-[color:var(--line)] sm:mx-0 md:h-[600px]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(circle_at_50%_48%,rgba(20,34,43,0.16),transparent_34%),radial-gradient(circle_at_50%_88%,rgba(244,246,242,0.48),transparent_46%)]"
+        />
         <ReactBitsCircularGallery
           items={galleryItems}
           bend={3}
