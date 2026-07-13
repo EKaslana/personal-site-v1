@@ -9,6 +9,7 @@ interface LiquidEtherProps {
   viscous?: number;
   trailStrength?: number;
   trailLength?: number;
+  ringIntensity?: number;
   inkDarkness?: number;
   inkOpacity?: number;
   colors?: string[];
@@ -78,6 +79,7 @@ export function LiquidEther({
   viscous = 20,
   trailStrength = 0.55,
   trailLength = 1,
+  ringIntensity = 0.18,
   inkDarkness = 1,
   inkOpacity = 0.58,
   colors = ["#000000", "#000000", "#66967d"],
@@ -130,6 +132,7 @@ export function LiquidEther({
       uniform float uViscous;
       uniform float uIsViscous;
       uniform float uTrailStrength;
+      uniform float uRingIntensity;
       uniform float uInkDarkness;
       uniform float uInkOpacity;
       uniform float uAutoIntensity;
@@ -203,7 +206,7 @@ export function LiquidEther({
         float ink = fbm((p + warp * 0.22 + ripple * 0.018) * 3.8);
         ink += mouseInk * 0.12;
         ink += trailInk * 0.32;
-        ink += ring * 0.08 * uPointerActive;
+        ink += ring * uRingIntensity * uPointerActive;
         ink += ripple * 0.19;
         ink += viscousTrail * 0.2;
         ink += autoFlow * 0.22;
@@ -241,6 +244,7 @@ export function LiquidEther({
       viscous: gl.getUniformLocation(program, "uViscous"),
       isViscous: gl.getUniformLocation(program, "uIsViscous"),
       trailStrength: gl.getUniformLocation(program, "uTrailStrength"),
+      ringIntensity: gl.getUniformLocation(program, "uRingIntensity"),
       inkDarkness: gl.getUniformLocation(program, "uInkDarkness"),
       inkOpacity: gl.getUniformLocation(program, "uInkOpacity"),
       autoIntensity: gl.getUniformLocation(program, "uAutoIntensity"),
@@ -297,6 +301,7 @@ export function LiquidEther({
       gl.uniform1f(uniforms.viscous, viscous);
       gl.uniform1f(uniforms.isViscous, isViscous ? 1 : 0);
       gl.uniform1f(uniforms.trailStrength, trailStrength);
+      gl.uniform1f(uniforms.ringIntensity, ringIntensity);
       gl.uniform1f(uniforms.inkDarkness, inkDarkness);
       gl.uniform1f(uniforms.inkOpacity, inkOpacity);
       gl.uniform1f(uniforms.autoIntensity, autoIntensity);
@@ -346,6 +351,7 @@ export function LiquidEther({
     isViscous,
     mouseForce,
     resolution,
+    ringIntensity,
     trailLength,
     trailStrength,
     viscous,

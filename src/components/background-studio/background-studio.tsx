@@ -21,6 +21,7 @@ type NumericKey =
   | "viscous"
   | "trailStrength"
   | "trailLength"
+  | "ringIntensity"
   | "inkDarkness"
   | "inkOpacity"
   | "autoSpeed"
@@ -39,6 +40,7 @@ const numberControls: Array<{
   { key: "viscous", label: "Viscous（黏滞程度）", min: 1, max: 30, step: 1 },
   { key: "trailStrength", label: "Trail strength（拖尾强度）", min: 0, max: 1.8, step: 0.05 },
   { key: "trailLength", label: "Trail length（拖尾长度）", min: 0.2, max: 2.2, step: 0.05 },
+  { key: "ringIntensity", label: "Ring intensity（外圈强度）", min: 0, max: 0.3, step: 0.01 },
   { key: "inkDarkness", label: "Ink darkness（墨色深度）", min: 0.7, max: 1.8, step: 0.05 },
   { key: "inkOpacity", label: "Ink opacity（墨渍浓度）", min: 0.2, max: 1, step: 0.05 },
   { key: "autoSpeed", label: "Auto speed（自动速度）", min: 0.1, max: 2, step: 0.05 },
@@ -118,6 +120,12 @@ function parseSettings(searchParams: URLSearchParams | ReadonlyURLSearchParams) 
       0.2,
       2.2,
     ),
+    ringIntensity: parseNumber(
+      searchParams.get("ringIntensity"),
+      defaults.ringIntensity,
+      0,
+      0.3,
+    ),
     inkDarkness: parseNumber(
       searchParams.get("inkDarkness"),
       defaults.inkDarkness,
@@ -148,6 +156,7 @@ function buildQuery(settings: LiquidEtherStudioSettings) {
   params.set("viscous", formatNumber(settings.viscous));
   params.set("trailStrength", formatNumber(settings.trailStrength));
   params.set("trailLength", formatNumber(settings.trailLength));
+  params.set("ringIntensity", formatNumber(settings.ringIntensity));
   params.set("inkDarkness", formatNumber(settings.inkDarkness));
   params.set("inkOpacity", formatNumber(settings.inkOpacity));
   params.set("colors", settings.colors.map((color) => color.replace("#", "")).join(","));
@@ -167,6 +176,7 @@ function createSnippet(settings: LiquidEtherStudioSettings) {
   viscous={${formatNumber(settings.viscous)}}
   trailStrength={${formatNumber(settings.trailStrength)}}
   trailLength={${formatNumber(settings.trailLength)}}
+  ringIntensity={${formatNumber(settings.ringIntensity)}}
   inkDarkness={${formatNumber(settings.inkDarkness)}}
   inkOpacity={${formatNumber(settings.inkOpacity)}}
   colors={[\"${settings.colors[0]}\", \"${settings.colors[1]}\", \"${settings.colors[2]}\" ]}
@@ -444,7 +454,8 @@ export function BackgroundStudio() {
                 </p>
                 <p className="text-xs leading-6 text-[color:var(--ink-700)]">
                   `Trail strength` 决定拖尾显不明显，`Trail length` 决定尾巴跟当前光标拉开的距离；
-                  `Ink darkness` 提高墨色深度，`Ink opacity` 提高整体显色和覆盖感。
+                  `Ring intensity` 控制鼠标外围那圈浅色边缘；`Ink darkness` 和 `Ink opacity`
+                  则分别控制墨色深度与整体显色。
                 </p>
               </div>
             </div>

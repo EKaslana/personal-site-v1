@@ -5,6 +5,7 @@ export interface LiquidEtherStudioSettings {
   viscous: number;
   trailStrength: number;
   trailLength: number;
+  ringIntensity: number;
   inkDarkness: number;
   inkOpacity: number;
   colors: [string, string, string];
@@ -22,6 +23,7 @@ export const inkBackgroundLiquidSettings: LiquidEtherStudioSettings = {
   viscous: 8,
   trailStrength: 0.35,
   trailLength: 0.75,
+  ringIntensity: 0.08,
   inkDarkness: 1.18,
   inkOpacity: 0.72,
   colors: ["#dbe2df", "#213744", "#718995"],
