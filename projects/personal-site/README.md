@@ -34,6 +34,7 @@ The scripts use `--webpack` because the local macOS native SWC package currently
 - Refined the Works section background so the global ink-wash page background shows through instead of a hard dark rectangular stage.
 - Kept the circular gallery interaction unchanged while replacing the solid stage fill with a transparent shell plus very light local mist layers.
 - Softened the top and bottom dividers around the gallery from `line-strong` to `line` so the section still closes visually without drawing attention first.
+- Reduced the base background mist density so the ink landscape reads more clearly through the lowest visual layer.
 - Verified with `npm run lint` and `npm run build`.
 
 ## Content

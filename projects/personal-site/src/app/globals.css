@@ -39,8 +39,8 @@ body {
   color: var(--foreground);
   font-family: var(--font-body), sans-serif;
   background-image:
-    radial-gradient(circle at 52% 4%, rgba(255, 255, 255, 0.64), transparent 34%),
-    linear-gradient(180deg, rgba(229, 235, 232, 0.86), rgba(237, 240, 237, 0.96));
+    radial-gradient(circle at 52% 4%, rgba(255, 255, 255, 0.42), transparent 32%),
+    linear-gradient(180deg, rgba(229, 235, 232, 0.78), rgba(237, 240, 237, 0.88));
 }
 
 body::before {
@@ -48,7 +48,7 @@ body::before {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.055;
+  opacity: 0.036;
   background-image: linear-gradient(115deg, rgba(255, 255, 255, 0.72), transparent 42%);
 }
 
