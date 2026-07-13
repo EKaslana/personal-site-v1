@@ -203,7 +203,7 @@ export function LiquidEther({
         float ink = fbm((p + warp * 0.22 + ripple * 0.018) * 3.8);
         ink += mouseInk * 0.12;
         ink += trailInk * 0.32;
-        ink += ring * 0.18 * uPointerActive;
+        ink += ring * 0.08 * uPointerActive;
         ink += ripple * 0.19;
         ink += viscousTrail * 0.2;
         ink += autoFlow * 0.22;
