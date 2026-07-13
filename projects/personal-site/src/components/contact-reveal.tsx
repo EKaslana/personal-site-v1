@@ -1,12 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { wechatHandle } from "@/lib/site-data";
 
 export function ContactReveal() {
-  const [revealed, setRevealed] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [bursting, setBursting] = useState(false);
   const [copied, setCopied] = useState(false);
+  const burstTimeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (burstTimeoutRef.current) {
+        window.clearTimeout(burstTimeoutRef.current);
+      }
+    };
+  }, []);
+
+  const revealed = hovered || bursting;
 
   const copyHandle = async () => {
     try {
@@ -16,6 +28,17 @@ export function ContactReveal() {
     } catch {
       setCopied(false);
     }
+  };
+
+  const triggerBurst = () => {
+    setBursting(true);
+    if (burstTimeoutRef.current) {
+      window.clearTimeout(burstTimeoutRef.current);
+    }
+    burstTimeoutRef.current = window.setTimeout(() => {
+      setBursting(false);
+      burstTimeoutRef.current = null;
+    }, 920);
   };
 
   return (
@@ -28,17 +51,18 @@ export function ContactReveal() {
             type="button"
             aria-label={revealed ? `微信号 ${wechatHandle}` : "显示微信号"}
             aria-expanded={revealed}
-            onMouseEnter={() => setRevealed(true)}
-            onMouseLeave={() => setRevealed(false)}
-            onFocus={() => setRevealed(true)}
-            onBlur={() => setRevealed(false)}
-            onClick={() => setRevealed(true)}
-            className={`ink-blot group relative min-h-28 min-w-0 flex-1 overflow-visible px-8 ${revealed ? "is-revealed" : ""}`}
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+            onFocus={() => setHovered(true)}
+            onBlur={() => setHovered(false)}
+            onClick={triggerBurst}
+            className={`wechat-cloud group relative flex min-h-[8.8rem] min-w-0 flex-1 items-center justify-center overflow-visible px-5 py-4 sm:px-7 ${revealed ? "is-revealed" : ""} ${bursting ? "is-bursting" : ""}`}
           >
-            <span aria-hidden="true" className="ink-blot__body" />
-            <span aria-hidden="true" className="ink-blot__wash ink-blot__wash--one" />
-            <span aria-hidden="true" className="ink-blot__wash ink-blot__wash--two" />
-            <span className="ink-blot__text font-heading text-[clamp(1.35rem,3vw,2.25rem)] tracking-[0.12em] text-[color:var(--ink-950)]">
+            <span aria-hidden="true" className="wechat-cloud__mist wechat-cloud__mist--back" />
+            <span aria-hidden="true" className="wechat-cloud__body" />
+            <span aria-hidden="true" className="wechat-cloud__core" />
+            <span aria-hidden="true" className="wechat-cloud__mist wechat-cloud__mist--front" />
+            <span className="wechat-cloud__text font-heading text-[clamp(1.35rem,3vw,2.25rem)] tracking-[0.16em] text-[rgba(246,245,240,0.96)]">
               {wechatHandle}
             </span>
           </button>
@@ -54,7 +78,7 @@ export function ContactReveal() {
           复制微信号
         </button>
         <span aria-live="polite" className="text-xs leading-6 text-[color:var(--ink-700)]/78">
-          {copied ? "已复制到剪贴板。" : "将鼠标放在墨渍上，或用键盘聚焦。"}
+          {copied ? "已复制到剪贴板。" : "将鼠标放在墨云上，点击可让墨云扩散开。"}
         </span>
       </div>
     </div>
