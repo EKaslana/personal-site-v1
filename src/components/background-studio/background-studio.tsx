@@ -34,16 +34,16 @@ const numberControls: Array<{
   max: number;
   step: number;
 }> = [
-  { key: "mouseForce", label: "Mouse force", min: 0, max: 12, step: 0.1 },
-  { key: "cursorSize", label: "Cursor size", min: 20, max: 180, step: 1 },
-  { key: "viscous", label: "Viscous", min: 1, max: 30, step: 1 },
-  { key: "trailStrength", label: "Trail strength", min: 0, max: 1.8, step: 0.05 },
-  { key: "trailLength", label: "Trail length", min: 0.2, max: 2.2, step: 0.05 },
-  { key: "inkDarkness", label: "Ink darkness", min: 0.7, max: 1.8, step: 0.05 },
-  { key: "inkOpacity", label: "Ink opacity", min: 0.2, max: 1, step: 0.05 },
-  { key: "autoSpeed", label: "Auto speed", min: 0.1, max: 2, step: 0.05 },
-  { key: "autoIntensity", label: "Auto intensity", min: 0, max: 3, step: 0.05 },
-  { key: "resolution", label: "Resolution", min: 0.25, max: 1, step: 0.05 },
+  { key: "mouseForce", label: "Mouse force（鼠标力度）", min: 0, max: 12, step: 0.1 },
+  { key: "cursorSize", label: "Cursor size（光标范围）", min: 20, max: 180, step: 1 },
+  { key: "viscous", label: "Viscous（黏滞程度）", min: 1, max: 30, step: 1 },
+  { key: "trailStrength", label: "Trail strength（拖尾强度）", min: 0, max: 1.8, step: 0.05 },
+  { key: "trailLength", label: "Trail length（拖尾长度）", min: 0.2, max: 2.2, step: 0.05 },
+  { key: "inkDarkness", label: "Ink darkness（墨色深度）", min: 0.7, max: 1.8, step: 0.05 },
+  { key: "inkOpacity", label: "Ink opacity（墨渍浓度）", min: 0.2, max: 1, step: 0.05 },
+  { key: "autoSpeed", label: "Auto speed（自动速度）", min: 0.1, max: 2, step: 0.05 },
+  { key: "autoIntensity", label: "Auto intensity（自动强度）", min: 0, max: 3, step: 0.05 },
+  { key: "resolution", label: "Resolution（渲染精度）", min: 0.25, max: 1, step: 0.05 },
 ];
 
 const toggleControls: Array<{
@@ -51,9 +51,9 @@ const toggleControls: Array<{
   label: string;
   description: string;
 }> = [
-  { key: "isViscous", label: "Viscous drag", description: "让墨渍跟手更黏、更有拖拽感。" },
-  { key: "autoDemo", label: "Auto demo", description: "无人操作时自动移动，方便观察全局流动。" },
-  { key: "isBounce", label: "Bounce pulse", description: "增加轻微周期波动，测试更活跃的动势。" },
+  { key: "isViscous", label: "Viscous drag（黏滞拖拽）", description: "让墨渍跟手更黏、更有拖拽感。" },
+  { key: "autoDemo", label: "Auto demo（自动演示）", description: "无人操作时自动移动，方便观察全局流动。" },
+  { key: "isBounce", label: "Bounce pulse（脉冲波动）", description: "增加轻微周期波动，测试更活跃的动势。" },
 ];
 
 function clamp(value: number, min: number, max: number) {
