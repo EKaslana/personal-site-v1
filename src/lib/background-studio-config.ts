@@ -18,13 +18,13 @@ export interface LiquidEtherStudioSettings {
 
 export const inkBackgroundLiquidSettings: LiquidEtherStudioSettings = {
   mouseForce: 6.2,
-  cursorSize: 86,
+  cursorSize: 102,
   isViscous: true,
   viscous: 6,
   trailStrength: 1.15,
   trailLength: 0.5,
-  ringIntensity: 0.09,
-  inkDarkness: 1.05,
+  ringIntensity: 0.12,
+  inkDarkness: 0.95,
   inkOpacity: 0.72,
   colors: ["#dbe2df", "#213744", "#718995"],
   autoDemo: false,
