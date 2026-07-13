@@ -217,8 +217,9 @@ export function LiquidEther({
         color = mix(color, uColorB, smoothstep(0.58, 1.3, ink + mouseInk * 0.08));
         color = mix(color, uColorB, clamp(trailInk * 0.24, 0.0, 0.22));
 
-        float alpha = smoothstep(0.24, 1.08, ink) * 0.42 + mouseInk * 0.025 + trailInk * 0.06;
-        alpha = clamp(alpha * uInkOpacity, 0.03, max(uInkOpacity, 0.08));
+        float edgePresence = smoothstep(0.34, 0.9, ink + mouseInk * 0.04 + trailInk * 0.3);
+        float alpha = smoothstep(0.3, 1.08, ink) * 0.42 + mouseInk * 0.02 + trailInk * 0.055;
+        alpha = clamp(alpha * uInkOpacity * edgePresence, 0.0, max(uInkOpacity, 0.08));
 
         gl_FragColor = vec4(color, alpha);
       }
