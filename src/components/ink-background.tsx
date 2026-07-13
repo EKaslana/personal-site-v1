@@ -5,21 +5,23 @@ import { LiquidEther } from "@/components/liquid-ether";
 export function InkBackground() {
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-      <div className="absolute inset-0 opacity-70 mix-blend-multiply">
+      <div className="absolute inset-0 bg-[url('/site-assets/ink-landscape.jpg')] bg-cover bg-center opacity-58" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(244,245,241,0.24),rgba(237,240,237,0.42))]" />
+      <div className="absolute inset-0 opacity-42 mix-blend-multiply">
         <LiquidEther
-          mouseForce={7}
-          cursorSize={80}
+          mouseForce={5.6}
+          cursorSize={118}
           isViscous
-          viscous={20}
-          colors={["#000000", "#000000", "#66967d"]}
+          viscous={17}
+          colors={["#dbe2df", "#213744", "#718995"]}
           autoDemo={false}
           autoSpeed={0.5}
-          autoIntensity={1.7}
+          autoIntensity={0.55}
           isBounce={false}
           resolution={0.75}
         />
       </div>
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.58),transparent_35%),linear-gradient(180deg,rgba(237,240,237,0.12),rgba(237,240,237,0.42))]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_52%_12%,rgba(255,255,255,0.42),transparent_34%)]" />
     </div>
   );
 }

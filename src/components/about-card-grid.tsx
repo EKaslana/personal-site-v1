@@ -4,7 +4,7 @@ import { type CSSProperties, useMemo, useState } from "react";
 
 import type { AboutCardItem } from "@/types/site";
 
-function AboutGlowCard({ card }: { card: AboutCardItem }) {
+function AboutGlowCard({ card, index }: { card: AboutCardItem; index: number }) {
   const [glowPoint, setGlowPoint] = useState({ x: 50, y: 50 });
 
   const style = useMemo(
@@ -18,7 +18,13 @@ function AboutGlowCard({ card }: { card: AboutCardItem }) {
 
   return (
     <article
-      className="group paper-panel relative overflow-hidden rounded-[2rem] p-8"
+      className={`group paper-panel relative min-h-[22rem] overflow-hidden rounded-[1.2rem] p-7 sm:p-9 ${
+        index === 0
+          ? "lg:col-span-5"
+          : index === 1
+            ? "lg:col-span-4 lg:translate-y-12"
+            : "lg:col-span-3 lg:translate-y-24"
+      }`}
       onPointerMove={(event) => {
         const rect = event.currentTarget.getBoundingClientRect();
         const x = ((event.clientX - rect.left) / rect.width) * 100;
@@ -36,7 +42,7 @@ function AboutGlowCard({ card }: { card: AboutCardItem }) {
           }}
         />
       </div>
-      <div className="absolute inset-0 rounded-[2rem] border border-white/30" />
+      <div className="absolute inset-0 rounded-[1.2rem] border border-white/30" />
       <div className="relative flex h-full flex-col justify-between gap-6">
         <div className="flex items-center gap-4">
           <span className="h-10 w-10 rounded-full border border-[var(--gold-soft)] bg-white/60 shadow-[0_10px_30px_rgba(180,154,99,0.14)]" />
@@ -60,9 +66,9 @@ function AboutGlowCard({ card }: { card: AboutCardItem }) {
 
 export function AboutCardGrid({ cards }: { cards: AboutCardItem[] }) {
   return (
-    <div className="grid grid-cols-3 gap-8">
-      {cards.map((card) => (
-        <AboutGlowCard key={card.title} card={card} />
+    <div className="grid gap-5 pb-0 lg:grid-cols-12 lg:gap-6 lg:pb-24">
+      {cards.map((card, index) => (
+        <AboutGlowCard key={card.title} card={card} index={index} />
       ))}
     </div>
   );

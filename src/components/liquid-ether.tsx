@@ -114,6 +114,7 @@ export function LiquidEther({
       uniform float uIsViscous;
       uniform float uAutoIntensity;
       uniform float uIsBounce;
+      uniform float uPointerActive;
       uniform vec3 uColorA;
       uniform vec3 uColorB;
       uniform vec3 uColorC;
@@ -152,8 +153,10 @@ export function LiquidEther({
         float d = distance(p, mouse);
 
         float size = max(uCursorSize / min(uResolution.x, uResolution.y), 0.015);
-        float mouseInk = exp(-d * d / (size * size)) * uMouseForce;
-        float ripple = sin((d * 32.0) - uTime * 4.0) * exp(-d * 6.0);
+        float core = exp(-d * d / (size * size));
+        float mouseInk = core * uMouseForce * uPointerActive;
+        float ring = exp(-pow((d - size * 1.45) / max(size * 0.48, 0.01), 2.0));
+        float ripple = sin((d * 42.0) - uTime * 3.2) * exp(-d * 7.5) * uPointerActive;
         float viscousTrail = uIsViscous * fbm(p * (uViscous * 0.12) - vec2(uTime * 0.08, uTime * 0.05));
         float autoFlow = fbm(p * 2.8 + vec2(uTime * 0.12, -uTime * 0.08)) * uAutoIntensity;
         float bounce = uIsBounce * sin((uv.x + uv.y + uTime * 0.4) * 9.0) * 0.05;
@@ -164,8 +167,9 @@ export function LiquidEther({
         ) - 0.5;
 
         float ink = fbm((p + warp * 0.22 + ripple * 0.018) * 3.8);
-        ink += mouseInk * 0.18;
-        ink += ripple * 0.34;
+        ink += mouseInk * 0.12;
+        ink += ring * 0.18 * uPointerActive;
+        ink += ripple * 0.19;
         ink += viscousTrail * 0.2;
         ink += autoFlow * 0.22;
         ink += bounce;
@@ -173,8 +177,8 @@ export function LiquidEther({
         vec3 color = mix(uColorA, uColorC, smoothstep(0.28, 1.15, ink));
         color = mix(color, uColorB, smoothstep(0.58, 1.3, ink + mouseInk * 0.08));
 
-        float alpha = smoothstep(0.1, 0.92, ink) * 0.52 + mouseInk * 0.04;
-        alpha = clamp(alpha, 0.08, 0.72);
+        float alpha = smoothstep(0.24, 1.08, ink) * 0.42 + mouseInk * 0.025;
+        alpha = clamp(alpha, 0.03, 0.58);
 
         gl_FragColor = vec4(color, alpha);
       }
@@ -200,6 +204,7 @@ export function LiquidEther({
       isViscous: gl.getUniformLocation(program, "uIsViscous"),
       autoIntensity: gl.getUniformLocation(program, "uAutoIntensity"),
       isBounce: gl.getUniformLocation(program, "uIsBounce"),
+      pointerActive: gl.getUniformLocation(program, "uPointerActive"),
       colorA: gl.getUniformLocation(program, "uColorA"),
       colorB: gl.getUniformLocation(program, "uColorB"),
       colorC: gl.getUniformLocation(program, "uColorC"),
@@ -248,6 +253,7 @@ export function LiquidEther({
       gl.uniform1f(uniforms.isViscous, isViscous ? 1 : 0);
       gl.uniform1f(uniforms.autoIntensity, autoIntensity);
       gl.uniform1f(uniforms.isBounce, isBounce ? 1 : 0);
+      gl.uniform1f(uniforms.pointerActive, pointer.active ? 1 : 0);
       gl.uniform3f(uniforms.colorA, colorA[0], colorA[1], colorA[2]);
       gl.uniform3f(uniforms.colorB, colorB[0], colorB[1], colorB[2]);
       gl.uniform3f(uniforms.colorC, colorC[0], colorC[1], colorC[2]);
