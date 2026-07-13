@@ -7,6 +7,10 @@ interface LiquidEtherProps {
   cursorSize?: number;
   isViscous?: boolean;
   viscous?: number;
+  trailStrength?: number;
+  trailLength?: number;
+  inkDarkness?: number;
+  inkOpacity?: number;
   colors?: string[];
   autoDemo?: boolean;
   autoSpeed?: number;
@@ -72,6 +76,10 @@ export function LiquidEther({
   cursorSize = 80,
   isViscous = true,
   viscous = 20,
+  trailStrength = 0.55,
+  trailLength = 1,
+  inkDarkness = 1,
+  inkOpacity = 0.58,
   colors = ["#000000", "#000000", "#66967d"],
   autoDemo = false,
   autoSpeed = 0.5,
@@ -80,7 +88,15 @@ export function LiquidEther({
   resolution = 0.75,
 }: LiquidEtherProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const pointerRef = useRef({ x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, active: false });
+  const pointerRef = useRef({
+    x: 0.5,
+    y: 0.5,
+    tx: 0.5,
+    ty: 0.5,
+    trailX: 0.5,
+    trailY: 0.5,
+    active: false,
+  });
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -107,17 +123,29 @@ export function LiquidEther({
       varying vec2 vUv;
       uniform vec2 uResolution;
       uniform vec2 uMouse;
+      uniform vec2 uTrailMouse;
       uniform float uTime;
       uniform float uMouseForce;
       uniform float uCursorSize;
       uniform float uViscous;
       uniform float uIsViscous;
+      uniform float uTrailStrength;
+      uniform float uInkDarkness;
+      uniform float uInkOpacity;
       uniform float uAutoIntensity;
       uniform float uIsBounce;
       uniform float uPointerActive;
       uniform vec3 uColorA;
       uniform vec3 uColorB;
       uniform vec3 uColorC;
+
+      float segmentDistance(vec2 p, vec2 a, vec2 b) {
+        vec2 pa = p - a;
+        vec2 ba = b - a;
+        float denom = max(dot(ba, ba), 0.0001);
+        float h = clamp(dot(pa, ba) / denom, 0.0, 1.0);
+        return length(pa - ba * h);
+      }
 
       float hash(vec2 p) {
         return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
@@ -150,11 +178,17 @@ export function LiquidEther({
         vec2 aspect = vec2(uResolution.x / uResolution.y, 1.0);
         vec2 p = (uv - 0.5) * aspect;
         vec2 mouse = (uMouse - 0.5) * aspect;
+        vec2 trailMouse = (uTrailMouse - 0.5) * aspect;
         float d = distance(p, mouse);
+        float trailDistance = segmentDistance(p, trailMouse, mouse);
 
         float size = max(uCursorSize / min(uResolution.x, uResolution.y), 0.015);
         float core = exp(-d * d / (size * size));
         float mouseInk = core * uMouseForce * uPointerActive;
+        float trailWidth = max(size * 0.72, 0.012);
+        float trailCore = exp(-pow(trailDistance / trailWidth, 2.0));
+        float trailMotion = clamp(distance(mouse, trailMouse) / max(size * 2.4, 0.001), 0.0, 1.0);
+        float trailInk = trailCore * trailMotion * uTrailStrength * uPointerActive;
         float ring = exp(-pow((d - size * 1.45) / max(size * 0.48, 0.01), 2.0));
         float ripple = sin((d * 42.0) - uTime * 3.2) * exp(-d * 7.5) * uPointerActive;
         float viscousTrail = uIsViscous * fbm(p * (uViscous * 0.12) - vec2(uTime * 0.08, uTime * 0.05));
@@ -168,17 +202,20 @@ export function LiquidEther({
 
         float ink = fbm((p + warp * 0.22 + ripple * 0.018) * 3.8);
         ink += mouseInk * 0.12;
+        ink += trailInk * 0.32;
         ink += ring * 0.18 * uPointerActive;
         ink += ripple * 0.19;
         ink += viscousTrail * 0.2;
         ink += autoFlow * 0.22;
         ink += bounce;
+        ink *= uInkDarkness;
 
         vec3 color = mix(uColorA, uColorC, smoothstep(0.28, 1.15, ink));
         color = mix(color, uColorB, smoothstep(0.58, 1.3, ink + mouseInk * 0.08));
+        color = mix(color, uColorB, clamp(trailInk * 0.24, 0.0, 0.22));
 
-        float alpha = smoothstep(0.24, 1.08, ink) * 0.42 + mouseInk * 0.025;
-        alpha = clamp(alpha, 0.03, 0.58);
+        float alpha = smoothstep(0.24, 1.08, ink) * 0.42 + mouseInk * 0.025 + trailInk * 0.06;
+        alpha = clamp(alpha * uInkOpacity, 0.03, max(uInkOpacity, 0.08));
 
         gl_FragColor = vec4(color, alpha);
       }
@@ -197,11 +234,15 @@ export function LiquidEther({
     const uniforms = {
       resolution: gl.getUniformLocation(program, "uResolution"),
       mouse: gl.getUniformLocation(program, "uMouse"),
+      trailMouse: gl.getUniformLocation(program, "uTrailMouse"),
       time: gl.getUniformLocation(program, "uTime"),
       mouseForce: gl.getUniformLocation(program, "uMouseForce"),
       cursorSize: gl.getUniformLocation(program, "uCursorSize"),
       viscous: gl.getUniformLocation(program, "uViscous"),
       isViscous: gl.getUniformLocation(program, "uIsViscous"),
+      trailStrength: gl.getUniformLocation(program, "uTrailStrength"),
+      inkDarkness: gl.getUniformLocation(program, "uInkDarkness"),
+      inkOpacity: gl.getUniformLocation(program, "uInkOpacity"),
       autoIntensity: gl.getUniformLocation(program, "uAutoIntensity"),
       isBounce: gl.getUniformLocation(program, "uIsBounce"),
       pointerActive: gl.getUniformLocation(program, "uPointerActive"),
@@ -235,8 +276,11 @@ export function LiquidEther({
       }
 
       const ease = isViscous ? 1 / Math.max(viscous, 1) : 0.18;
+      const trailEase = Math.min(0.18, Math.max(0.018, ease / Math.max(trailLength * 2.8, 0.4)));
       pointer.x += (pointer.tx - pointer.x) * ease;
       pointer.y += (pointer.ty - pointer.y) * ease;
+      pointer.trailX += (pointer.x - pointer.trailX) * trailEase;
+      pointer.trailY += (pointer.y - pointer.trailY) * trailEase;
 
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
@@ -246,11 +290,15 @@ export function LiquidEther({
       gl.vertexAttribPointer(aPosition, 2, gl.FLOAT, false, 0, 0);
       gl.uniform2f(uniforms.resolution, canvas.width, canvas.height);
       gl.uniform2f(uniforms.mouse, pointer.x, 1 - pointer.y);
+      gl.uniform2f(uniforms.trailMouse, pointer.trailX, 1 - pointer.trailY);
       gl.uniform1f(uniforms.time, time * 0.001);
       gl.uniform1f(uniforms.mouseForce, mouseForce);
       gl.uniform1f(uniforms.cursorSize, cursorSize);
       gl.uniform1f(uniforms.viscous, viscous);
       gl.uniform1f(uniforms.isViscous, isViscous ? 1 : 0);
+      gl.uniform1f(uniforms.trailStrength, trailStrength);
+      gl.uniform1f(uniforms.inkDarkness, inkDarkness);
+      gl.uniform1f(uniforms.inkOpacity, inkOpacity);
       gl.uniform1f(uniforms.autoIntensity, autoIntensity);
       gl.uniform1f(uniforms.isBounce, isBounce ? 1 : 0);
       gl.uniform1f(uniforms.pointerActive, pointer.active ? 1 : 0);
@@ -292,10 +340,14 @@ export function LiquidEther({
     autoSpeed,
     colors,
     cursorSize,
+    inkDarkness,
+    inkOpacity,
     isBounce,
     isViscous,
     mouseForce,
     resolution,
+    trailLength,
+    trailStrength,
     viscous,
   ]);
 

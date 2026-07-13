@@ -19,6 +19,10 @@ type NumericKey =
   | "mouseForce"
   | "cursorSize"
   | "viscous"
+  | "trailStrength"
+  | "trailLength"
+  | "inkDarkness"
+  | "inkOpacity"
   | "autoSpeed"
   | "autoIntensity"
   | "resolution";
@@ -33,6 +37,10 @@ const numberControls: Array<{
   { key: "mouseForce", label: "Mouse force", min: 0, max: 12, step: 0.1 },
   { key: "cursorSize", label: "Cursor size", min: 20, max: 180, step: 1 },
   { key: "viscous", label: "Viscous", min: 1, max: 30, step: 1 },
+  { key: "trailStrength", label: "Trail strength", min: 0, max: 1.8, step: 0.05 },
+  { key: "trailLength", label: "Trail length", min: 0.2, max: 2.2, step: 0.05 },
+  { key: "inkDarkness", label: "Ink darkness", min: 0.7, max: 1.8, step: 0.05 },
+  { key: "inkOpacity", label: "Ink opacity", min: 0.2, max: 1, step: 0.05 },
   { key: "autoSpeed", label: "Auto speed", min: 0.1, max: 2, step: 0.05 },
   { key: "autoIntensity", label: "Auto intensity", min: 0, max: 3, step: 0.05 },
   { key: "resolution", label: "Resolution", min: 0.25, max: 1, step: 0.05 },
@@ -98,6 +106,25 @@ function parseSettings(searchParams: URLSearchParams | ReadonlyURLSearchParams) 
     cursorSize: parseNumber(searchParams.get("cursorSize"), defaults.cursorSize, 20, 180),
     isViscous: parseBoolean(searchParams.get("isViscous"), defaults.isViscous),
     viscous: parseNumber(searchParams.get("viscous"), defaults.viscous, 1, 30),
+    trailStrength: parseNumber(
+      searchParams.get("trailStrength"),
+      defaults.trailStrength,
+      0,
+      1.8,
+    ),
+    trailLength: parseNumber(
+      searchParams.get("trailLength"),
+      defaults.trailLength,
+      0.2,
+      2.2,
+    ),
+    inkDarkness: parseNumber(
+      searchParams.get("inkDarkness"),
+      defaults.inkDarkness,
+      0.7,
+      1.8,
+    ),
+    inkOpacity: parseNumber(searchParams.get("inkOpacity"), defaults.inkOpacity, 0.2, 1),
     colors: colorTuple,
     autoDemo: parseBoolean(searchParams.get("autoDemo"), defaults.autoDemo),
     autoSpeed: parseNumber(searchParams.get("autoSpeed"), defaults.autoSpeed, 0.1, 2),
@@ -119,6 +146,10 @@ function buildQuery(settings: LiquidEtherStudioSettings) {
   params.set("cursorSize", formatNumber(settings.cursorSize));
   params.set("isViscous", String(settings.isViscous));
   params.set("viscous", formatNumber(settings.viscous));
+  params.set("trailStrength", formatNumber(settings.trailStrength));
+  params.set("trailLength", formatNumber(settings.trailLength));
+  params.set("inkDarkness", formatNumber(settings.inkDarkness));
+  params.set("inkOpacity", formatNumber(settings.inkOpacity));
   params.set("colors", settings.colors.map((color) => color.replace("#", "")).join(","));
   params.set("autoDemo", String(settings.autoDemo));
   params.set("autoSpeed", formatNumber(settings.autoSpeed));
@@ -134,6 +165,10 @@ function createSnippet(settings: LiquidEtherStudioSettings) {
   cursorSize={${formatNumber(settings.cursorSize)}}
   isViscous={${settings.isViscous}}
   viscous={${formatNumber(settings.viscous)}}
+  trailStrength={${formatNumber(settings.trailStrength)}}
+  trailLength={${formatNumber(settings.trailLength)}}
+  inkDarkness={${formatNumber(settings.inkDarkness)}}
+  inkOpacity={${formatNumber(settings.inkOpacity)}}
   colors={[\"${settings.colors[0]}\", \"${settings.colors[1]}\", \"${settings.colors[2]}\" ]}
   autoDemo={${settings.autoDemo}}
   autoSpeed={${formatNumber(settings.autoSpeed)}}
@@ -401,6 +436,16 @@ export function BackgroundStudio() {
                     />
                   </div>
                 ))}
+              </div>
+
+              <div className="space-y-3 rounded-2xl border border-[color:var(--line)] bg-[rgba(255,255,255,0.56)] px-4 py-4">
+                <p className="text-sm tracking-[0.16em] text-[color:var(--ink-900)] uppercase">
+                  新增可调项
+                </p>
+                <p className="text-xs leading-6 text-[color:var(--ink-700)]">
+                  `Trail strength` 决定拖尾显不明显，`Trail length` 决定尾巴跟当前光标拉开的距离；
+                  `Ink darkness` 提高墨色深度，`Ink opacity` 提高整体显色和覆盖感。
+                </p>
               </div>
             </div>
           </aside>
