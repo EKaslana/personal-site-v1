@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import { AboutCardGrid } from "@/components/about-card-grid";
+import { CatPawClickField } from "@/components/cat-paw-click-field";
 import { CircularGallery } from "@/components/circular-gallery";
 import { ContactReveal } from "@/components/contact-reveal";
 import { InkBackground } from "@/components/ink-background";
@@ -51,7 +52,7 @@ export function SiteExperience() {
   };
 
   return (
-    <main className="relative min-h-screen overflow-x-hidden text-[color:var(--ink-900)]">
+    <CatPawClickField className="relative min-h-screen overflow-x-hidden text-[color:var(--ink-900)]">
       <InkBackground />
       <InkSidebar activeSection={activeSection} items={siteSections} onSelect={scrollToSection} />
 
@@ -100,6 +101,6 @@ export function SiteExperience() {
           </SectionShell>
         </div>
       </div>
-    </main>
+    </CatPawClickField>
   );
 }
