@@ -1,111 +1,34 @@
-# Personal Site — 个人品牌站
+# Personal Site
 
-> 修仙风风格的个人主页/作品集网站。项目状态：🟡 Paused（等待秋招前整理）
+Desktop-first personal portfolio site with an ink-wash visual system.
 
----
+## Stack
 
-## 📋 项目概览
+- Next.js App Router
+- TypeScript
+- Tailwind CSS v4
+- OGL for the React Bits style circular gallery
+- Local static assets in `public/site-assets/`
 
-一款修仙风（xianxia/cultivation）个人品牌站，含：
-- 首页 / 关于我 / 作品集 / 视频实验室 / 可视化后台
-- AI 视频生成实验（接入智谱 CogVideoX-3）
-- 可视化编辑后台（localStorage 持久化）
-
----
-
-## 📁 文件清单
-
-### 🎨 页面
-
-| 文件 | 用途 | 状态 |
-|------|------|------|
-| `index.html` | 首页 — 修仙风开场 + 首屏承接 | ✅ 已完成 |
-| `about.html` | 关于我 — 个人背景/时间轴/技能 | ✅ 已完成 |
-| `works.html` | 作品集 — 项目卡片展示 | ✅ 已完成 |
-| `admin.html` | 可视化编辑后台 — 编辑/导入/导出数据 | ✅ 已完成 |
-| `video-lab.html` | 视频实验室 — 文生视频演示（智谱 API） | ✅ 已完成 |
-| `portfolio.html` | 旧版作品集（早期遗存，未用） | 🔴 遗留 |
-
-### ⚙️ 核心逻辑
-
-| 文件 | 用途 |
-|------|------|
-| `site.js` | 前台页面渲染与交互 |
-| `site-data.js` | 默认数据、localStorage、JSON 导入导出 |
-| `site.css` | 站点视觉系统与全部页面样式 |
-| `intro.js` | 开场特效逻辑 |
-| `intro.css` | 开场特效样式 |
-| `video-lab.js` | 视频实验页交互逻辑 |
-| `admin.js` | 后台编辑逻辑 |
-| `admin.css` | 后台布局与表单样式 |
-| `script.js` | 旧版逻辑（部分合并至 site.js，有冗余） |
-| `styles.css` | 旧版样式（部分合并至 site.css，有冗余） |
-
-### 🖼 静态资源
-
-| 路径 | 说明 |
-|------|------|
-| `assets/` | 项目运行资源（头像、项目截图、背景图等） |
-| `assets/AI生成_个人主页UI/` | AI 生成的 UI 设计稿（修仙风/水墨风等） |
-| `assets/AI生成_个人主页开场特效/` | 开场动画分镜原型与素材 |
-| `.env.example` | 环境变量模板（智谱 API key） |
-
-### 🔧 配置
-
-| 文件 | 说明 |
-|------|------|
-| `package.json` | 依赖：GSAP 3.15.0 + Three.js 0.184.0 |
-| `server.mjs` | 本地静态服务 + 视频 API 代理（智谱 CogVideoX-3） |
-| `.codex-check-file-index.png` | 旧 Codex 检查索引截图（可清理） |
-
----
-
-## 🏗 当前状态
-
-### ✅ 已完成的模块
-
-| 模块 | 说明 |
-|------|------|
-| **首页** | 修仙风首屏 + 开场视频承接层（已接入 2026-06-14 新背景） |
-| **关于我** | 个人背景、时间轴、技能展示 |
-| **作品集** | 项目卡片式展示 |
-| **后台** | 可视化编辑、内容持久化（localStorage）、JSON 导入导出 |
-| **视频实验室** | 智谱 CogVideoX-3 文生视频演示（需本地服务启动） |
-| **开场特效** | 宗门开门动画分镜原型（3 幕） |
-
-### 🔴 已知问题 / 遗留
-
-- `script.js` / `styles.css` — 旧版文件，部分逻辑已迁移但未被清理
-- `portfolio.html` — 旧版作品集页，不再使用
-- `.codex-check-file-index.png` — Codex 环境截图，可删除
-- `intro.js` / `intro.css` — 开场特效逻辑，是否已完全合并到 site.js 需确认
-- 项目当前为 **Paused** 状态，等待秋招前整理
-
-### 🚀 启动方式
+## Run
 
 ```bash
-# 方式 1: 直接双击 .html 文件（不包含视频生成）
-open index.html
-
-# 方式 2: 本地服务（含视频 API 代理）
 npm run dev
-# 访问 http://localhost:4173/index.html
-
-# 如需视频生成，配置环境变量
-cp .env.example .env
-# 填入 ZAI_API_KEY
 ```
 
----
+Open [http://localhost:3000](http://localhost:3000).
 
-## 🔗 相关对话
+## Verify
 
-- 设计理念：2026-06-08 起多次设计迭代（修仙风、开场特效、UI 设计稿）
-- 后台功能：2026-06-10 前后开发
-- 视频实验室：2026-06-24 前后接入
+```bash
+npm run lint
+npm run build
+```
 
-> ⚠️ 2026-07-04 决定：当前手写方案搁置，尝试迁移至 **Framer** 重建。现有素材可复用。
+The scripts use `--webpack` because the local macOS native SWC package currently reports a code-signature issue. Next falls back to WASM successfully with webpack.
 
----
+## Content
 
-_由 OVO 🦉 整理 · 2026-07-04_
+- Edit section labels, about cards, works, and the WeChat handle in `src/lib/site-data.ts`.
+- Replace the Hero video at `public/site-assets/hero-ink.mp4`.
+- Replace project covers in `public/site-assets/`.

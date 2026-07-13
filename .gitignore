@@ -7,3 +7,8 @@ openclaw-workspace-state.json
 *.log
 node_modules/
 tmp/
+
+# OVO Database (binary, not tracked)
+ovodb/ovodb.sqlite
+ovodb/ovodb.sqlite-wal
+ovodb/ovodb.sqlite-shm

@@ -1,10 +1,30 @@
 import { NavLink, Outlet } from 'react-router-dom'
+import { PixelBlast } from '../PixelBlast/PixelBlast'
 import { navItems } from '../../content/siteContent'
 import './Layout.css'
 
 export function Layout() {
   return (
     <div className="site-shell">
+      <PixelBlast
+        color="#d8c1ff"
+        pixelSize={4.5}
+        patternScale={2.28}
+        patternDensity={1.08}
+        pixelSizeJitter={0.54}
+        liquid
+        liquidStrength={0.26}
+        liquidRadius={1.7}
+        liquidWobbleSpeed={6.2}
+        enableRipples
+        rippleSpeed={0.62}
+        rippleThickness={0.2}
+        rippleIntensityScale={3.15}
+        edgeFade={0.08}
+        noiseAmount={0.07}
+        speed={0.84}
+      />
+
       <header className="site-header">
         <NavLink className="site-brand" to="/">
           CYE 花园主页

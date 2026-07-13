@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { PixelBlast } from '../../components/PixelBlast/PixelBlast'
 import { TrueFocus } from '../../components/TrueFocus/TrueFocus'
 import { galleryItems, heroContent, highlights } from '../../content/siteContent'
 import './HomePage.css'
@@ -7,25 +6,6 @@ import './HomePage.css'
 export function HomePage() {
   return (
     <div className="page-stack">
-      <PixelBlast
-        color="#d8c1ff"
-        pixelSize={4.5}
-        patternScale={2.28}
-        patternDensity={1.08}
-        pixelSizeJitter={0.54}
-        liquid
-        liquidStrength={0.26}
-        liquidRadius={1.7}
-        liquidWobbleSpeed={6.2}
-        enableRipples
-        rippleSpeed={0.62}
-        rippleThickness={0.2}
-        rippleIntensityScale={3.15}
-        edgeFade={0.08}
-        noiseAmount={0.07}
-        speed={0.84}
-      />
-
       <section className="hero-panel">
         <div className="hero-panel__content">
           <div className="hero-panel__copy">

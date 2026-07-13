@@ -1,183 +1,79 @@
 ---
-name: "daily-summary"
-description: "每日结束时的系统化总结流程：更新日志、工作概要、整理笔记、提取想法、git备份"
+name: daily-summary
+description: 每日结束时的系统化总结流程：更新日志、工作概要、整理笔记、提取想法、git备份
+version: 2.0.0
+platforms: [macos]
 ---
 
-# daily-summary — 每日会话结束总结
+# Daily Summary
 
-## 触发条件
+每日结束时执行。分两阶段：处理 OVO 日志 → 同步 Codex → 更新 Obsidian + git。
 
-当 EK 说「总结今日」或「今日总结」时执行。
+## 阶段一：当日日志处理
 
-**⚠️ 再次调用：** 如果同一日已执行过总结，EK 再次说「今日总结」/「总结今日」——说明当日有新增内容需要补充更新。
-OVO 应在已有文件基础上追加/更新（不是从头新建），然后重新执行 Step 7 git 备份。
-
-## 执行权限总览
-
-| 步 | 内容 | 权限 |
-|----|------|------|
-| 1 | memory/ 日志汇总 | ✅ AI 直接执行 |
-| 2 | Obsidian 工作概要 | ✅ AI 直接执行 |
-| 3 | 整理 EK 随笔 | ✅ AI 直接执行 |
-| 4 | 提取想法到 Idea/ | ❓ AI 出计划 → EK 确认 |
-| 5a | 汇总线程到工作概要 | ✅ AI 直接执行 |
-| 5b | 提取专项内容到专项库 | ❓ AI 出计划 → EK 确认 |
-| 6 | 更新双链 | ❓ AI 出计划 → EK 确认 |
-| 7 | git 备份 | ✅ AI 直接执行 |
-
----
-
-## 执行流程
-
-### 第一阶段：AI 直接执行（无等待）
-
-按顺序执行以下步骤，不需等待 EK 确认。
-
-#### 步骤 1 — 汇总 memory/ 日志
-
-**文件：** `workspace/memory/YYYY-MM-DD.md`
-
-**操作：** 整理当日所有临时记录，合并为完整日志。
-**再次调用时：** 在原文件基础上追加/更新新增内容。
-
-**格式参考 `rules/内部日志规范.md`：**
-
-```yaml
----
-created: YYYY-MM-DD
-tags: [daily, ...]
----
-
-# YYYY-MM-DD
-
-## ✅ 完成
-- [x] 事项
-
-## ⚙️ 变更
-- changed/added: 路径 — 说明
-
-## 📎 待办
-- [ ] 未完成事项
-
-## 会话记录
-### 主-项目-动作
-- 结论/待定项
+### Step 1: 打开今日 OVO 日志
+```bash
+# 确认 memory/YYYY-MM-DD.md 存在并更新标题
+# 格式：memory/templates/daily.md
 ```
 
-#### 步骤 2 — 更新 Obsidian 工作概要
+### Step 2: 路径名称自查
+- `7月/` ✅（正确）
+- `07月/` ❌（避免前导零）
 
-**文件：** `~/Desktop/work-obsidian/daily/OVO工作概要/YYYY/M月/DD-今日工作概要.md`
+### Step 3: 填写「✅ 完成」
+- 从会话中提取所有完成项，逐条列出
+- 格式：`- [ ] 未完成 / - [x] 已完成`
 
-**⚠️ 路径自查（必须执行，不可跳过）：**
-1. 月份格式必须是 `M月`（无前导零），如 `7月/`、`11月/`
-2. 文件名格式必须是 `DD-今日工作概要.md`（日期两位数），如 `07-今日工作概要.md`
-3. 写文件前，先 `ls` 确认目标目录是否已存在，不要新建同义目录
-4. 再次调用时：读取已有文件，在完成事项下补充新增内容
+### Step 4: 填写「⚙️ 变更」
+- 列出今日所有文件变更（added / modified / deleted / removed）
+- 每行用 `- added/modified/deleted:` 开头
 
-**要求：**
-- 区分专项，后续专项库只写双链+简要概述
-- 包含今日目标、完成事项（分模块）、线程/任务汇总、明日待办
+### Step 5: 整理笔记 — Obsidian Bridge
+- 读取 `~/Desktop/work-obsidian/daily/EK随笔/YYYY-MM-DD.md`
+- 将独立、未落地的想法用 `templates/idea.md` → `Idea/` 对应目录
 
-#### 步骤 3 — 整理 EK 随笔（按需）
+### Step 5b: 提取专项内容
+- 若发现可归入 `special-topics/` 的内容，提取并归入对应专项库
 
-**条件：** `daily/EK随笔/YYYY/M月/YYYY-MM-DD.md` 有实质新内容。
+### Step 6: 更新 ovodb 日常日志
+```bash
+python3 scripts/ovodb.py daily update $(date +%Y-%m-%d) \
+  --summary "今日概要" \
+  --completed <N> \
+  --todo <N> \
+  --tags "tag1,tag2"
+```
 
-**输出：** `daily/EK随笔/YYYY/M月-随笔/YYYY-MM-DD.md`
+## 阶段二：Codex 同步 + 外部整合
 
-**无内容则跳过。**
+### Step 7: 同步当日 Codex 会话
+```bash
+python3 scripts/sync-codex.py --days 1
+```
+将当日 Codex CLI 会话导入 ovodb，提取关键知识和项目上下文。
 
-#### 步骤 7 — git 备份
+### Step 8: 查今日 Codex 摘要（可选）
+```bash
+python3 scripts/sync-codex.py --today
+```
+确认已同步的 Codex 会话清单，如有需要补充到今日日志。
 
+### Step 9: 工作区 git 提交
 ```bash
 cd ~/.openclaw/workspace
 git add -A
-git commit -m "YYYY-MM-DD 工作总结"
+git status
+# 确认后：
+git commit -m "YYYY-MM-DD 每日更新"
 git push
 ```
 
-**注意事项：** 先 `git status` 检查变更范围，如有预期外变动先告知 EK。
+### Step 10: 检查待办
+- 更新 `## 📎 待办` 区块
+- 标记已完成的待办
+- 检查 HEARTBEAT.md 中的未完成任务
 
 ---
 
-### 第二阶段：AI 出计划，等待 EK 确认
-
-第一阶段执行完毕后，进入判断阶段。
-
-#### 步骤 4 — 提取想法到 Idea/（按需）
-
-**AI 判断并出计划：**
-- 扫描当日内容，判断是否有独立概念/想法
-- 如有 → 建议写入哪个分类、用什么标题
-
-**输出示例：**
-```
-💡 想法提取建议：
-今日内容中发现以下独立概念：
-1. 「XX」→ 建议写入 Idea/产品项目/XX.md
-是否执行？
-```
-
-**EK 确认后执行。**
-
-#### 步骤 5b — 提取专项内容到专项库（按需）
-
-**AI 判断并出计划：**
-- 判断今日内容是否匹配已有专项
-- 判断是否可形成新专项
-
-**输出示例：**
-```
-📂 专项库建议：
-1. 「线程规范」内容已完成 → 建议追加到 系统框架搭建/线程管理规范.md
-2. 「XX」可形成新专项 → 建议名称为 XX
-是否执行？
-```
-
-**EK 确认后执行。**
-
-#### 步骤 6 — 更新双链（按需）
-
-**AI 判断并出计划：**
-- 判断今日内容与新/旧专项、Idea、projects 的关系
-- 建议具体要添加的双链
-
-**EK 确认后执行。**
-
----
-
-## 完成后告知
-
-全部执行完毕后，输出摘要：
-
-```
-### 今日总结完成 ✅
-
-已自动执行：
-1. ✅ memory/ 日志 — 已汇总
-2. ✅ Obsidian 工作概要 — 已更新
-3. ⏭️ EK 随笔 — 无新内容，跳过
-5a. ✅ 线程汇总 — 已写入工作概要
-7.  ✅ git push — 提交完成
-
-待确认（计划已出，等你回复）：
-4. 💡 想法提取 — 建议 X 项
-5b. 📂 专项库 — 建议 X 项
-6. 🔗 双链 — 建议 X 项
-```
-
----
-
-## 参考规则
-
-- `rules/内部日志规范.md` — OVO 内部日志规范
-- `rules/Obsidian同步规范.md` — Obsidian 桥接细则
-- `rules/会话线程规范.md` — 会话记录格式
-- `rules/项目生命周期规范.md` — 专项迁移流程
-- `templates/daily.md` — daily 模板
-- `templates/idea.md` — Idea 模板
-- `skills/README.md` — 技能归属判断
-- `rules/文件命名规范.md` — 文件命名规则
-
----
-
-_Updated: 2026-07-12 | 新增：再次调用「今日总结」时在原有文件基础上补充更新，而非新建_
+_Updated: 2026-07-13 | + Codex 同步步骤 (Step 7-8)_

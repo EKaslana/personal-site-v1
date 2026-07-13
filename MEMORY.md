@@ -43,6 +43,19 @@
 4. 每日记录，定期提炼
 5. Obsidian 联动，统一知识管理
 
+## 🗄️ 结构化知识库
+
+> `ovodb/ovodb.sqlite` — 零依赖 SQLite 持久化层
+
+| 能力 | 实现 |
+|------|------|
+| FTS5 全文搜索 | `python3 scripts/ovodb.py memory search "query"` |
+| Embedding 语义搜索 | `python3 scripts/ovodb.py memory semsearch "query"`（SiliconFlow） |
+| 关系图谱 | `ovodb.py link query <type> <id>` |
+| 双层记忆 | 热层 MEMORY.md (~4K chars) + 冷层 ovodb.sqlite |
+
+📊 **当前**(2026-07-13): 3 条目 · 1 会话 · 1 项目 · 140 KB
+
 ## 🔧 配置要点
 - Gateway 本地模式，端口 18789
 - 模型：DeepSeek V4 Flash（带 reasoning）
@@ -55,9 +68,10 @@
 | 项目 | 状态 | 说明 |
 |------|------|------|
 | workspace-init | 🟢 Active | 工作区搭建 |
+| ovodb | 🟢 Active | 结构化知识库搭建 |
 | 国能科技 | 🟢 Active | 国能科技项目 |
 | 湖州银行 | 🟢 Active | 湖州银行相关项目（含湖银E贷） |
 
 ---
 
-_首次建立: 2026-07-02_
+_Updated: 2026-07-13 | + ovodb 数据层_

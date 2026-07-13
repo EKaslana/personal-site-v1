@@ -1,5 +1,12 @@
 .site-shell {
+  position: relative;
   min-height: 100vh;
+  isolation: isolate;
+}
+
+.site-shell > :not(.pixel-blast-container) {
+  position: relative;
+  z-index: 1;
 }
 
 .site-header {

@@ -29,6 +29,8 @@ type PixelBlastProps = {
   transparent?: boolean
   edgeFade?: number
   noiseAmount?: number
+  hoverRevealRadius?: number
+  hoverRevealSoftness?: number
 }
 
 type TouchPoint = {
@@ -68,6 +70,10 @@ type RuntimeState = {
     uRippleThickness: { value: number }
     uRippleIntensity: { value: number }
     uEdgeFade: { value: number }
+    uPointerPos: { value: THREE.Vector2 }
+    uPointerActive: { value: number }
+    uPointerRadius: { value: number }
+    uPointerSoftness: { value: number }
   }
   composer?: EffectComposer
   touch?: TouchTexture
@@ -108,6 +114,10 @@ uniform float uRippleSpeed;
 uniform float uRippleThickness;
 uniform float uRippleIntensity;
 uniform float uEdgeFade;
+uniform vec2  uPointerPos;
+uniform float uPointerActive;
+uniform float uPointerRadius;
+uniform float uPointerSoftness;
 
 uniform int   uShapeType;
 const int SHAPE_SQUARE   = 0;
@@ -206,6 +216,17 @@ void main(){
   float base = fbm2(uv, uTime * 0.05);
   base = base * 0.5 - 0.65;
   float feed = base + (uDensity - 0.5) * 0.3;
+  float reveal = 0.0;
+
+  if (uPointerActive > 0.0 && uPointerPos.x >= 0.0) {
+    vec2 pointerUv = (((uPointerPos - uResolution * .5 - cellPixelSize * .5) / uResolution)) * vec2(aspectRatio, 1.0);
+    float pointerDistance = distance(uv, pointerUv);
+    float innerRadius = max(uPointerRadius - uPointerSoftness, 0.0);
+    reveal = 1.0 - smoothstep(innerRadius, uPointerRadius, pointerDistance);
+    reveal *= uPointerActive;
+  }
+
+  feed *= reveal;
 
   float speed     = uRippleSpeed;
   float thickness = uRippleThickness;
@@ -405,6 +426,8 @@ export function PixelBlast({
   transparent = true,
   edgeFade = 0.18,
   noiseAmount = 0.045,
+  hoverRevealRadius = 0.28,
+  hoverRevealSoftness = 0.2,
 }: PixelBlastProps) {
   const containerRef = useRef<HTMLDivElement | null>(null)
   const threeRef = useRef<RuntimeState | null>(null)
@@ -475,6 +498,10 @@ export function PixelBlast({
         uRippleThickness: { value: rippleThickness },
         uRippleIntensity: { value: rippleIntensityScale },
         uEdgeFade: { value: edgeFade },
+        uPointerPos: { value: new THREE.Vector2(-1, -1) },
+        uPointerActive: { value: 0 },
+        uPointerRadius: { value: hoverRevealRadius },
+        uPointerSoftness: { value: hoverRevealSoftness },
       }
 
       const scene = new THREE.Scene()
@@ -576,14 +603,27 @@ export function PixelBlast({
       }
 
       const handleWindowPointerMove = (event: PointerEvent | MouseEvent) => {
-        if (!touch) return
         const mapped = mapEventToPixels(event)
-        if (!mapped) return
-        touch.addTouch({ x: mapped.fx / mapped.w, y: mapped.fy / mapped.h })
+        const runtime = threeRef.current
+        if (!runtime) return
+
+        if (!mapped) {
+          runtime.uniforms.uPointerActive.value = 0
+          runtime.uniforms.uPointerPos.value.set(-1, -1)
+          return
+        }
+
+        runtime.uniforms.uPointerActive.value = 1
+        runtime.uniforms.uPointerPos.value.set(mapped.fx, mapped.fy)
+        touch?.addTouch({ x: mapped.fx / mapped.w, y: mapped.fy / mapped.h })
       }
 
       const handleWindowLeave = () => {
+        const runtime = threeRef.current
         visibilityRef.current.visible = true
+        if (!runtime) return
+        runtime.uniforms.uPointerActive.value = 0
+        runtime.uniforms.uPointerPos.value.set(-1, -1)
       }
 
       window.addEventListener('pointerdown', handleWindowPointerDown, { passive: true })
@@ -663,6 +703,8 @@ export function PixelBlast({
       runtime.uniforms.uRippleThickness.value = rippleThickness
       runtime.uniforms.uRippleIntensity.value = rippleIntensityScale
       runtime.uniforms.uEdgeFade.value = edgeFade
+      runtime.uniforms.uPointerRadius.value = hoverRevealRadius
+      runtime.uniforms.uPointerSoftness.value = hoverRevealSoftness
       if (transparent) runtime.renderer.setClearAlpha(0)
       else runtime.renderer.setClearColor(0x000000, 1)
 
@@ -694,6 +736,8 @@ export function PixelBlast({
     liquidStrength,
     liquidWobbleSpeed,
     noiseAmount,
+    hoverRevealRadius,
+    hoverRevealSoftness,
     patternDensity,
     patternScale,
     pixelSize,

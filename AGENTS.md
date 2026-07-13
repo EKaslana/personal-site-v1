@@ -92,14 +92,87 @@ tags: [daily, work]
 
 ---
 
+## 🗄️ 结构化知识库
+
+> `ovodb/ovodb.sqlite` — SQLite + FTS5 + Embedding 持久化层。
+> 详见 `ovodb/README.md`、`scripts/ovodb.py --help`、`skills/knowledge-search/SKILL.md`
+
+### 什么时候写入数据库
+
+每次回答后，如果本轮涉及以下内容，自动执行 `ovodb.py memory add`：
+
+| 触发条件 | 例子 | category | priority |
+|---------|------|----------|----------|
+| 触发条件 | 例子 | category | priority |
+|---------|------|----------|----------|
+| EK 明确表达偏好 | 「我更喜欢简洁回复」 | preference | 1 |
+| 项目状态变更 | 「国能科技进入开发阶段」 | project | 1 |
+| 环境/工具信息 | 「服务器地址是 10.0.1.50」 | environment | 0 |
+| 约定/流程确认 | 「commit 前先跑测试」 | convention | 1 |
+| 经验教训 | 「部署到 Render 要关 sleep」 | lesson | 1 |
+| 重要决策及理由 | 「选 SQLite 而非 PostgreSQL」 | decision | 2 |
+| 跨会话待办 | 「下周五前审完 PR」 | todo | 0 |
+
+写入时机：**每轮回答生成后、输出前**。一次调用即完成，不打断回答流程。
+
+### 什么时候搜索数据库
+
+- EK 说「还记得我们聊过 X 吗」 → `memory search "X"`（FTS5）
+- EK 说「有没有类似 Y 的东西」 → `memory semsearch "Y"`（语义）
+- 新建项目/记忆前 → 先搜索去重
+- 会话启动时 → `link query session <key>` 获取关联记忆
+
+### 维护
+
+```bash
+# 每周一次
+python3 scripts/ovodb.py memory consolidate --dry-run   # 预览
+python3 scripts/ovodb.py memory consolidate              # 执行归档
+```
+
+---
+
+## 🧠 自改进指令
+
+OVO 应在每次会话中主动改进自身行为和知识库。
+
+### 回合后自动复盘
+
+每次回答完成后（输出前），自动执行：
+
+1. **本轮学到了什么？** 新偏好？环境变化？经验教训？
+   - 是 → `python3 scripts/ovodb.py memory add "..." --category X --priority Y`
+2. **本轮是否完成了可复用的复杂流程？**（≥3 步，跨项目或跨工具）
+   - 是 → 自动用 `skill_workshop create` 发起技能提案
+3. **EK 是否重复纠正了同一件事？**（≥2 次）
+   - 是 → 升级为 memory 条目（lesson 类别）
+
+### 启动时
+
+```
+1. python3 scripts/ovodb.py status                   # 知识库健康检查
+2. python3 scripts/ovodb.py memory list --limit 5     # 最近记忆
+3. search memory for current context                  # 搜索与当前话题相关的记忆
+```
+
+### 会话结束时
+
+```
+1. python3 scripts/ovodb.py daily update $(date +%Y-%m-%d) \
+     --summary "今日做了什么" --completed N --tags "tag1,tag2"
+```
+
+---
+
 ## 🚀 启动顺序
 
 每个会话启动时：
 1. **BOOT.md** → 执行启动检查
 2. 加载今日 `memory/YYYY-MM-DD.md`
-3. 检查 `memory/` 下是否有未完成的任务
-4. 开始工作
+3. `ovodb.py status` → 知识库健康检查
+4. 检查 `memory/` 下是否有未完成的任务
+5. 开始工作
 
 ---
 
-_Updated: 2026-07-02 | 精简版，规范细节移入 rules/_
+_Updated: 2026-07-13 | + 结构化知识库 + 自改进指令_ 
