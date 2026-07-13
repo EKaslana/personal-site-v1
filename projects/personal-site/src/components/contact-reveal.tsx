@@ -19,50 +19,42 @@ export function ContactReveal() {
   };
 
   return (
-    <div className="flex min-h-[18rem] flex-col justify-between rounded-[2rem] border border-[color:var(--line)] bg-white/40 p-8">
-      <div className="space-y-4">
-        <p className="text-xs tracking-[0.36em] text-[color:var(--ink-700)] uppercase">
-          WeChat Handle
-        </p>
-        <div className="flex items-center gap-6">
-          <span className="font-heading text-[2.6rem] text-[color:var(--ink-900)]">微信号</span>
+    <div className="flex min-h-[19rem] flex-col justify-between gap-10">
+      <div>
+        <p className="text-[0.65rem] tracking-[0.36em] text-[color:var(--gold-deep)] uppercase">WeChat Handle</p>
+        <div className="mt-7 flex flex-col gap-5 sm:flex-row sm:items-center">
+          <span className="font-heading text-[clamp(2rem,4vw,3.8rem)] text-[color:var(--ink-950)]">微信号</span>
           <button
             type="button"
+            aria-label={revealed ? `微信号 ${wechatHandle}` : "显示微信号"}
+            aria-expanded={revealed}
             onMouseEnter={() => setRevealed(true)}
+            onMouseLeave={() => setRevealed(false)}
             onFocus={() => setRevealed(true)}
-            onClick={() => setRevealed((value) => !value)}
-            className="relative flex h-20 min-w-[18rem] items-center justify-center overflow-hidden rounded-full border border-[color:var(--line)] bg-[linear-gradient(180deg,rgba(37,56,69,0.94),rgba(24,37,46,0.96))] px-8 text-left"
+            onBlur={() => setRevealed(false)}
+            onClick={() => setRevealed(true)}
+            className={`ink-blot group relative min-h-28 min-w-0 flex-1 overflow-visible px-8 ${revealed ? "is-revealed" : ""}`}
           >
-            <span
-              className={`absolute inset-0 bg-[radial-gradient(circle_at_30%_40%,rgba(104,129,146,0.88),transparent_34%),radial-gradient(circle_at_60%_55%,rgba(64,85,99,0.96),transparent_42%),radial-gradient(circle_at_76%_42%,rgba(180,154,99,0.28),transparent_24%)] transition-all duration-700 ${
-                revealed ? "scale-[1.5] opacity-0 blur-2xl" : "scale-100 opacity-100 blur-md"
-              }`}
-            />
-            <span
-              className={`relative font-heading text-[1.7rem] tracking-[0.14em] text-[color:var(--mist-strong)] transition-all duration-700 ${
-                revealed ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-              }`}
-            >
+            <span aria-hidden="true" className="ink-blot__body" />
+            <span aria-hidden="true" className="ink-blot__wash ink-blot__wash--one" />
+            <span aria-hidden="true" className="ink-blot__wash ink-blot__wash--two" />
+            <span className="ink-blot__text font-heading text-[clamp(1.35rem,3vw,2.25rem)] tracking-[0.12em] text-[color:var(--ink-950)]">
               {wechatHandle}
             </span>
           </button>
         </div>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-[color:var(--line)] pt-5">
         <button
           type="button"
           onClick={copyHandle}
-          className="rounded-full border border-[color:var(--gold-soft)] bg-white/70 px-6 py-3 text-sm tracking-[0.22em] text-[color:var(--ink-900)] uppercase hover:border-[color:var(--gold)] hover:bg-white"
+          className="border-b border-[color:var(--ink-800)] pb-1 text-xs tracking-[0.24em] text-[color:var(--ink-900)] uppercase hover:border-[color:var(--gold)] hover:text-[color:var(--gold-deep)]"
         >
           复制微信号
         </button>
-        <span className="text-sm leading-7 text-[color:var(--ink-700)]/78">
-          {copied
-            ? "已复制到剪贴板。"
-            : revealed
-              ? "墨渍已散开，可以直接复制。"
-              : "悬停或点击墨渍，可先显出微信号。"}
+        <span aria-live="polite" className="text-xs leading-6 text-[color:var(--ink-700)]/78">
+          {copied ? "已复制到剪贴板。" : "将鼠标放在墨渍上，或用键盘聚焦。"}
         </span>
       </div>
     </div>

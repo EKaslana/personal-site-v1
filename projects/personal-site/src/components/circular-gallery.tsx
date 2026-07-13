@@ -639,22 +639,22 @@ export function CircularGallery({ items, onSelect }: CircularGalleryProps) {
   );
 
   return (
-    <div className="paper-panel relative overflow-hidden rounded-[2.4rem] px-12 pt-12 pb-14">
-      <div className="mb-8 flex items-end justify-between">
+    <div className="relative">
+      <div className="mb-8 flex flex-col gap-5 border-t border-[color:var(--line-strong)] pt-7 md:flex-row md:items-end md:justify-between">
         <div className="space-y-3">
           <p className="text-xs tracking-[0.36em] text-[color:var(--ink-700)] uppercase">
-            React Bits Circular Gallery
+          Circular Gallery / 01—04
           </p>
           <h3 className="font-heading text-[2.2rem] text-[color:var(--ink-900)]">
             以弧形轨道展开的作品卷册
           </h3>
         </div>
         <p className="max-w-md text-right text-sm leading-7 text-[color:var(--ink-800)]/78">
-          滚轮或左右拖拽切换作品，点击当前作品会从右侧展开卷轴式详情。
+          滚轮、左右拖拽或方向键切换作品；按 Enter 或点击当前画面进入独立详情页。
         </p>
       </div>
 
-      <div className="relative h-[600px] overflow-hidden rounded-[2rem] border border-[color:var(--line)] bg-[linear-gradient(180deg,rgba(28,42,52,0.88),rgba(236,239,236,0.28))]">
+      <div className="relative -mx-6 h-[440px] overflow-hidden border-y border-[color:var(--line-strong)] bg-[linear-gradient(180deg,rgba(20,34,43,0.94),rgba(44,63,73,0.82)_62%,rgba(224,229,226,0.38))] sm:mx-0 md:h-[600px]">
         <ReactBitsCircularGallery
           items={galleryItems}
           bend={3}

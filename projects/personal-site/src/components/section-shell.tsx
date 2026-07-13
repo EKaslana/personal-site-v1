@@ -21,20 +21,21 @@ export function SectionShell({
     <section
       id={id}
       data-section-id={id}
-      className="relative overflow-hidden rounded-[2.8rem] px-8 py-8"
+      className="relative scroll-mt-20 border-b border-[color:var(--line)] py-24 lg:py-32"
     >
-      <div className="pointer-events-none absolute inset-0 rounded-[2.8rem] border border-white/30 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),transparent)]" />
-      <div className="relative flex items-end justify-between px-4 pb-6">
-        <div className="space-y-3">
-          <p className="text-xs tracking-[0.42em] text-[color:var(--ink-700)] uppercase">
-            {eyebrow}
-          </p>
-          <h2 className="font-heading text-[3.2rem] text-[color:var(--ink-900)]">
-            {title}
-          </h2>
-          <p className="max-w-[42rem] text-[1.02rem] leading-8 text-[color:var(--ink-800)]/78">
-            {subtitle}
-          </p>
+      <div className="relative mb-14 grid gap-7 lg:grid-cols-[9rem_minmax(0,1fr)_auto] lg:items-end">
+        <p className="self-start text-xs tracking-[0.42em] text-[color:var(--gold-deep)] uppercase lg:pt-3">
+          {eyebrow}
+        </p>
+        <div className="border-l border-[color:var(--line-strong)] pl-6 lg:pl-10">
+          <div className="space-y-4">
+            <h2 className="font-heading text-[clamp(2.8rem,5vw,5.4rem)] leading-none tracking-[-0.04em] text-[color:var(--ink-950)]">
+              {title}
+            </h2>
+            <p className="max-w-[42rem] text-[1rem] leading-8 text-[color:var(--ink-800)]/78">
+              {subtitle}
+            </p>
+          </div>
         </div>
         {actions ? <div>{actions}</div> : null}
       </div>

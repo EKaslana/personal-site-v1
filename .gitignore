@@ -12,3 +12,6 @@ tmp/
 ovodb/ovodb.sqlite
 ovodb/ovodb.sqlite-wal
 ovodb/ovodb.sqlite-shm
+
+# Idea/ → Obsidian symlink (not tracked in git)
+Idea/
