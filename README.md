@@ -35,6 +35,7 @@ The scripts use `--webpack` because the local macOS native SWC package currently
 - Kept the circular gallery interaction unchanged while replacing the solid stage fill with a transparent shell plus very light local mist layers.
 - Softened the top and bottom dividers around the gallery from `line-strong` to `line` so the section still closes visually without drawing attention first.
 - Reduced the base background mist density so the ink landscape reads more clearly through the lowest visual layer.
+- Added an internal `/studio/background` workspace for tuning `LiquidEther` against the actual personal-site background stack, with live controls and shareable URL params.
 - Verified with `npm run lint` and `npm run build`.
 
 ## Content
