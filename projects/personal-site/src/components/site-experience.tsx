@@ -56,7 +56,7 @@ export function SiteExperience() {
       <InkBackground />
       <InkSidebar activeSection={activeSection} items={siteSections} onSelect={scrollToSection} />
 
-      <div className="relative z-10 lg:pl-[15rem]">
+      <div className="relative z-10 xl:pl-[15rem] 2xl:pl-[18rem]">
         <InkHero onNavigate={scrollToSection} />
         <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-16">
           <SectionShell

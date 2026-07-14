@@ -83,6 +83,113 @@ button {
   font-family: var(--font-display), var(--font-brand), serif;
 }
 
+.ink-floating-sidebar {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ink-floating-sidebar__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--item-gap);
+}
+
+.ink-floating-sidebar__item {
+  --effect: 0;
+  position: relative;
+}
+
+.ink-floating-sidebar__item::before {
+  content: "";
+  position: absolute;
+  inset: -10px -16px -10px -108px;
+}
+
+.ink-floating-sidebar__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(100% + var(--item-gap) / 2);
+  left: calc(-1 * var(--marker-length) - var(--marker-gap));
+  height: 1px;
+  width: calc(var(--marker-length) * 0.46);
+  background: rgba(67, 96, 116, 0.22);
+  opacity: calc(0.35 + var(--effect) * 0.28);
+  transform-origin: left center;
+  transform: translateY(-50%) scaleX(calc(0.7 + var(--effect) * 0.55));
+}
+
+.ink-floating-sidebar__button {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  width: max-content;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  text-align: right;
+}
+
+.ink-floating-sidebar__marker {
+  position: absolute;
+  top: 50%;
+  left: calc(-1 * var(--marker-length) - var(--marker-gap));
+  height: 1px;
+  width: var(--marker-length);
+  background: color-mix(
+    in srgb,
+    var(--accent-color) calc(var(--effect) * 100%),
+    var(--marker-color)
+  );
+  transform-origin: left center;
+  transform: translateY(-50%) scaleX(calc(0.7 + var(--effect) * 0.5));
+}
+
+.ink-floating-sidebar__label {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.12rem;
+  color: color-mix(
+    in srgb,
+    var(--accent-color) calc(var(--effect) * 100%),
+    var(--text-color)
+  );
+  transform: translateX(calc(var(--effect) * var(--max-shift) * -1));
+}
+
+.ink-floating-sidebar__eyebrow {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.72rem;
+}
+
+.ink-floating-sidebar__index {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.24em;
+  opacity: calc(0.46 + var(--effect) * 0.54);
+}
+
+.ink-floating-sidebar__text {
+  font-family: var(--font-heading), serif;
+  font-size: calc(var(--font-size) * 1.18);
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 18px rgba(248, 247, 240, 0.18);
+}
+
+.ink-floating-sidebar__subtitle {
+  font-size: var(--subtitle-size);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  opacity: calc(0.28 + var(--effect) * 0.52);
+}
+
 .paper-panel {
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.76), rgba(247, 245, 240, 0.66)),
