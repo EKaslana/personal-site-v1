@@ -148,26 +148,17 @@ export function InkSidebar({ activeSection, items, onSelect, visibilityProgress 
     [],
   );
 
-  const sidebarTop = 18 + visibilityProgress * 32;
-  const sidebarOffsetX = (1 - visibilityProgress) * -18;
-  const sidebarBlur = (1 - visibilityProgress) * 6;
-  const isInteractive = visibilityProgress > 0.96;
+  const isVisible = visibilityProgress >= 1;
+
+  if (!isVisible) {
+    return null;
+  }
 
   return (
     <aside
-      className="pointer-events-none fixed left-8 z-40 hidden xl:block 2xl:left-12"
-      style={{
-        top: `${sidebarTop}vh`,
-        opacity: visibilityProgress,
-        filter: `blur(${sidebarBlur}px)`,
-        transform: `translate3d(${sidebarOffsetX}px, -50%, 0)`,
-      }}
+      className="pointer-events-none fixed top-[50vh] left-8 z-40 hidden -translate-y-1/2 xl:block 2xl:left-12"
     >
-      <nav
-        aria-label="页面章节"
-        className={`ink-floating-sidebar ${isInteractive ? "pointer-events-auto" : "pointer-events-none"}`}
-        style={sidebarStyle}
-      >
+      <nav aria-label="页面章节" className="ink-floating-sidebar pointer-events-auto" style={sidebarStyle}>
         <ol
           ref={listRef}
           className="ink-floating-sidebar__list"
