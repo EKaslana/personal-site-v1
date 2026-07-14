@@ -81,7 +81,7 @@ export function SiteExperience() {
             id="contact"
             eyebrow="Contact"
             title="联系入口"
-            subtitle="把鼠标放上墨渍，微信号会从墨色里浮出来，也可以直接复制。"
+            subtitle="将鼠标放在墨云上，点击可让墨云扩散开，并且复制微信号。"
           >
             <div className="grid gap-14 border-y border-[color:var(--line-strong)] py-12 lg:grid-cols-[0.9fr_1.1fr] lg:py-16">
               <div className="space-y-6">
