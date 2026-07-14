@@ -1,7 +1,5 @@
 "use client";
 
-import Image from "next/image";
-
 interface InkHeroProps {
   onNavigate: (id: "about" | "works") => void;
 }
@@ -72,16 +70,7 @@ export function InkHero({ onNavigate }: InkHeroProps) {
           </aside>
         </div>
 
-        <div className="flex items-end justify-between border-t border-white/35 pt-5 text-white">
-          <div className="flex items-center gap-4">
-            <div className="relative h-12 w-12 overflow-hidden rounded-full border border-white/50">
-              <Image src="/site-assets/profile-photo.jpeg" alt="许怡然头像" fill sizes="48px" className="object-cover" />
-            </div>
-            <div>
-              <p className="font-heading text-lg">许怡然</p>
-              <p className="text-[0.64rem] tracking-[0.28em] text-white/72 uppercase">Based in Hangzhou</p>
-            </div>
-          </div>
+        <div className="flex items-end justify-end border-t border-white/35 pt-5 text-white">
           <p className="hidden max-w-[20rem] text-right text-xs leading-6 text-white/72 md:block">
             向下滚动，让山水退为留白，内容沿一条长卷自然显现。
           </p>
