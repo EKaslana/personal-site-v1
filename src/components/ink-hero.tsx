@@ -37,7 +37,7 @@ export function InkHero({ onNavigate }: InkHeroProps) {
               <span className="h-px w-12 bg-[color:var(--gold)]" />
               序章 · Ink in motion
             </p>
-            <h1 className="font-heading text-[clamp(3.5rem,8.2vw,8rem)] leading-[0.98] tracking-[-0.045em] text-[color:var(--ink-950)]">
+            <h1 className="font-display text-[clamp(3.5rem,8.2vw,8rem)] leading-[0.98] tracking-[0.02em] text-[color:var(--ink-950)]">
               水墨铺陈其境，
               <br />
               <span className="ml-[0.5em] text-[color:var(--ink-700)]">作品自此展开。</span>
