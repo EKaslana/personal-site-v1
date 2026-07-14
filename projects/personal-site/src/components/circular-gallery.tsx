@@ -39,6 +39,18 @@ function autoBind(instance: any) {
 }
 
 const DEFAULT_FONT = "bold 30px Noto Serif SC";
+const DEFAULT_TITLE_COLOR = "#2d4254";
+
+function getBrandCanvasFont() {
+  if (typeof window === "undefined") {
+    return "700 30px serif";
+  }
+
+  const brandFamily = getComputedStyle(document.documentElement).getPropertyValue("--font-brand").trim();
+  const resolvedFamily = brandFamily ? `${brandFamily}, serif` : "serif";
+
+  return `700 30px ${resolvedFamily}`;
+}
 
 function getFontSize(font: string) {
   const match = font.match(/(\d+)px/);
@@ -637,6 +649,7 @@ export function CircularGallery({ items, onSelect }: CircularGalleryProps) {
       })),
     [items],
   );
+  const galleryTitleFont = useMemo(() => getBrandCanvasFont(), []);
 
   return (
     <div className="relative">
@@ -662,11 +675,11 @@ export function CircularGallery({ items, onSelect }: CircularGalleryProps) {
         <ReactBitsCircularGallery
           items={galleryItems}
           bend={3}
-          textColor="#f6f0e6"
+          textColor={DEFAULT_TITLE_COLOR}
           borderRadius={0.05}
           scrollEase={0.02}
           scrollSpeed={2}
-          font="bold 30px Noto Serif SC"
+          font={galleryTitleFont}
           onSelect={onSelect}
         />
       </div>
