@@ -56,8 +56,7 @@ export function SiteExperience() {
 
       const heroHeight = hero.offsetHeight;
       const start = heroHeight * 0.5;
-      const end = heroHeight * 0.82;
-      const nextProgress = Math.min(1, Math.max(0, (window.scrollY - start) / (end - start)));
+      const nextProgress = window.scrollY >= start ? 1 : 0;
 
       setSidebarProgress(nextProgress);
     };

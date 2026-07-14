@@ -1,64 +1,90 @@
 "use client";
 
-import { type CSSProperties, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import Image from "next/image";
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 
 import type { AboutCardItem } from "@/types/site";
 
-function AboutGlowCard({ card, index }: { card: AboutCardItem; index: number }) {
-  const [glowPoint, setGlowPoint] = useState({ x: 50, y: 50 });
+const FRAME_VARIANTS = [
+  {
+    shell: "lg:-translate-y-3",
+    frame: "-rotate-[7deg] scale-[1.04]",
+  },
+  {
+    shell: "lg:translate-y-10",
+    frame: "rotate-[5deg] scale-[1.02]",
+  },
+  {
+    shell: "md:col-span-2 lg:col-span-1 lg:translate-y-[4.5rem]",
+    frame: "-rotate-[4deg] scale-[1.05]",
+  },
+] as const;
+
+function getFrameVariant(index: number) {
+  return FRAME_VARIANTS[index % FRAME_VARIANTS.length];
+}
+
+function InkFrameCard({ card, index }: { card: AboutCardItem; index: number }) {
+  const variant = getFrameVariant(index);
+  const [glowPoint, setGlowPoint] = useState({ x: 50, y: 18, active: 0 });
 
   const style = useMemo(
     () =>
       ({
         "--glow-x": `${glowPoint.x}%`,
         "--glow-y": `${glowPoint.y}%`,
+        "--glow-active": glowPoint.active,
       }) as CSSProperties,
     [glowPoint],
   );
 
+  const handlePointerMove = (event: ReactPointerEvent<HTMLElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - rect.left) / rect.width) * 100;
+    const y = ((event.clientY - rect.top) / rect.height) * 100;
+    setGlowPoint({ x, y, active: 1 });
+  };
+
   return (
     <article
-      className={`group paper-panel relative min-h-[22rem] overflow-hidden rounded-[1.2rem] p-7 sm:p-9 ${
-        index === 0
-          ? "lg:col-span-5"
-          : index === 1
-            ? "lg:col-span-4 lg:translate-y-12"
-            : "lg:col-span-3 lg:translate-y-24"
-      }`}
-      onPointerMove={(event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
-        const x = ((event.clientX - rect.left) / rect.width) * 100;
-        const y = ((event.clientY - rect.top) / rect.height) * 100;
-        setGlowPoint({ x, y });
-      }}
+      className={`ink-frame-card group relative mx-auto min-h-[26rem] w-full max-w-[29rem] ${variant.shell}`}
       style={style}
+      onPointerEnter={() => setGlowPoint((current) => ({ ...current, active: 1 }))}
+      onPointerMove={handlePointerMove}
+      onPointerLeave={() => setGlowPoint((current) => ({ ...current, active: 0 }))}
     >
-      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(circle at var(--glow-x) var(--glow-y), rgba(180,154,99,0.24), transparent 28%), radial-gradient(circle at var(--glow-x) var(--glow-y), rgba(66,96,117,0.18), transparent 52%)",
-          }}
+      <div className="ink-frame-card__wash" aria-hidden="true" />
+      <div className={`ink-frame-card__glow ${variant.frame}`} aria-hidden="true">
+        <Image
+          src="/site-assets/about-ink-frame-soft.png"
+          alt=""
+          fill
+          sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
+          className="object-contain"
         />
       </div>
-      <div className="absolute inset-0 rounded-[1.2rem] border border-white/30" />
-      <div className="relative flex h-full flex-col justify-between gap-6">
-        <div className="flex items-center gap-4">
-          <span className="h-10 w-10 rounded-full border border-[var(--gold-soft)] bg-white/60 shadow-[0_10px_30px_rgba(180,154,99,0.14)]" />
-          <span className="text-xs tracking-[0.36em] text-[color:var(--ink-700)] uppercase">
-            {card.accent}
-          </span>
-        </div>
-        <div className="space-y-4">
-          <h3 className="font-heading text-[1.7rem] text-[color:var(--ink-900)]">
+      <div className={`ink-frame-card__frame ${variant.frame}`} aria-hidden="true">
+        <Image
+          src="/site-assets/about-ink-frame-soft.png"
+          alt=""
+          fill
+          sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
+          className="object-contain"
+        />
+      </div>
+
+      <div className="ink-frame-card__content">
+        <div className="ink-frame-card__text max-w-[13.8rem] space-y-3 text-left sm:max-w-[14.6rem]">
+          <p className="ink-frame-card__accent">{card.accent}</p>
+          <div className="h-px w-[3.8rem] bg-[linear-gradient(90deg,rgba(180,154,99,0.44),rgba(180,154,99,0.08))]" />
+          <h3 className="text-balance font-heading text-[1.28rem] leading-[1.5] text-[color:var(--ink-950)] sm:text-[1.48rem]">
             {card.title}
           </h3>
-          <p className="max-w-[22rem] text-[0.98rem] leading-8 text-[color:var(--ink-800)]/82">
+          <p className="max-w-[13rem] text-[0.88rem] leading-7 text-[color:var(--ink-800)]/78 sm:max-w-[13.8rem]">
             {card.description}
           </p>
         </div>
-        <div className="mist-divider" />
       </div>
     </article>
   );
@@ -66,9 +92,9 @@ function AboutGlowCard({ card, index }: { card: AboutCardItem; index: number }) 
 
 export function AboutCardGrid({ cards }: { cards: AboutCardItem[] }) {
   return (
-    <div className="grid gap-5 pb-0 lg:grid-cols-12 lg:gap-6 lg:pb-24">
+    <div className="grid gap-6 pb-0 md:grid-cols-2 lg:grid-cols-3 lg:gap-7 lg:pb-24">
       {cards.map((card, index) => (
-        <AboutGlowCard key={card.title} card={card} index={index} />
+        <InkFrameCard key={card.title} card={card} index={index} />
       ))}
     </div>
   );
