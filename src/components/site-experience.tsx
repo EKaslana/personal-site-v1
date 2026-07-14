@@ -17,6 +17,7 @@ import type { SectionId } from "@/types/site";
 export function SiteExperience() {
   const router = useRouter();
   const [activeSection, setActiveSection] = useState<SectionId>("home");
+  const [sidebarProgress, setSidebarProgress] = useState(0);
 
   useEffect(() => {
     const sections = document.querySelectorAll<HTMLElement>("[data-section-id]");
@@ -44,6 +45,33 @@ export function SiteExperience() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const updateSidebarProgress = () => {
+      const hero = document.getElementById("home");
+
+      if (!hero) {
+        setSidebarProgress(0);
+        return;
+      }
+
+      const heroHeight = hero.offsetHeight;
+      const start = heroHeight * 0.74;
+      const end = heroHeight * 1.04;
+      const nextProgress = Math.min(1, Math.max(0, (window.scrollY - start) / (end - start)));
+
+      setSidebarProgress(nextProgress);
+    };
+
+    updateSidebarProgress();
+    window.addEventListener("scroll", updateSidebarProgress, { passive: true });
+    window.addEventListener("resize", updateSidebarProgress);
+
+    return () => {
+      window.removeEventListener("scroll", updateSidebarProgress);
+      window.removeEventListener("resize", updateSidebarProgress);
+    };
+  }, []);
+
   const scrollToSection = (id: SectionId) => {
     document.getElementById(id)?.scrollIntoView({
       behavior: "smooth",
@@ -54,11 +82,16 @@ export function SiteExperience() {
   return (
     <CatPawClickField className="relative min-h-screen overflow-x-hidden text-[color:var(--ink-900)]">
       <InkBackground />
-      <InkSidebar activeSection={activeSection} items={siteSections} onSelect={scrollToSection} />
+      <InkSidebar
+        activeSection={activeSection}
+        items={siteSections}
+        onSelect={scrollToSection}
+        visibilityProgress={sidebarProgress}
+      />
 
-      <div className="relative z-10 xl:pl-[15rem] 2xl:pl-[18rem]">
+      <div className="relative z-10">
         <InkHero onNavigate={scrollToSection} />
-        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-16">
+        <div className="mx-auto max-w-[1380px] px-6 sm:px-10 lg:px-16 xl:pl-[15rem] 2xl:pl-[18rem]">
           <SectionShell
             id="about"
             eyebrow="About"
