@@ -14,10 +14,12 @@ import { SectionShell } from "@/components/section-shell";
 import { siteSections, aboutCards, works } from "@/lib/site-data";
 import type { SectionId } from "@/types/site";
 
+const SIDEBAR_REVEAL_VIEWPORT_RATIO = 0.82;
+
 export function SiteExperience() {
   const router = useRouter();
   const [activeSection, setActiveSection] = useState<SectionId>("home");
-  const [sidebarProgress, setSidebarProgress] = useState(0);
+  const [isSidebarVisible, setIsSidebarVisible] = useState(false);
 
   useEffect(() => {
     const sections = document.querySelectorAll<HTMLElement>("[data-section-id]");
@@ -46,28 +48,28 @@ export function SiteExperience() {
   }, []);
 
   useEffect(() => {
-    const updateSidebarProgress = () => {
-      const hero = document.getElementById("home");
+    const updateSidebarVisibility = () => {
+      const aboutSection = document.getElementById("about");
 
-      if (!hero) {
-        setSidebarProgress(0);
+      if (!aboutSection) {
+        setIsSidebarVisible(false);
         return;
       }
 
-      const heroHeight = hero.offsetHeight;
-      const start = heroHeight * 0.5;
-      const nextProgress = window.scrollY >= start ? 1 : 0;
-
-      setSidebarProgress(nextProgress);
+      // Tie sidebar visibility to the first content section instead of hero height,
+      // so visual edits in the landing section do not accidentally suppress it.
+      const aboutTop = aboutSection.getBoundingClientRect().top;
+      const revealLine = window.innerHeight * SIDEBAR_REVEAL_VIEWPORT_RATIO;
+      setIsSidebarVisible(aboutTop <= revealLine);
     };
 
-    updateSidebarProgress();
-    window.addEventListener("scroll", updateSidebarProgress, { passive: true });
-    window.addEventListener("resize", updateSidebarProgress);
+    updateSidebarVisibility();
+    window.addEventListener("scroll", updateSidebarVisibility, { passive: true });
+    window.addEventListener("resize", updateSidebarVisibility);
 
     return () => {
-      window.removeEventListener("scroll", updateSidebarProgress);
-      window.removeEventListener("resize", updateSidebarProgress);
+      window.removeEventListener("scroll", updateSidebarVisibility);
+      window.removeEventListener("resize", updateSidebarVisibility);
     };
   }, []);
 
@@ -85,7 +87,7 @@ export function SiteExperience() {
         activeSection={activeSection}
         items={siteSections}
         onSelect={scrollToSection}
-        visibilityProgress={sidebarProgress}
+        isVisible={isSidebarVisible}
       />
 
       <div className="relative z-10">
