@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 
 import { InkBackground } from "@/components/ink-background";
+import { ReturnHomeButton } from "@/components/return-home-button";
 import { getWorkDetailBySlug, workDetails } from "@/lib/site-data";
 
 interface WorkDetailPageProps {
@@ -79,8 +79,7 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
           aria-label="作品详情导航"
           className="flex items-center justify-between border-b border-[color:var(--line)] pb-5 sm:pb-6"
         >
-          <Link
-            href="/#works"
+          <ReturnHomeButton
             className="group inline-flex min-h-11 items-center gap-3 text-sm tracking-[0.16em] text-[color:var(--ink-700)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--gold)] sm:tracking-[0.24em]"
           >
             <span
@@ -89,8 +88,8 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
             >
               ←
             </span>
-            返回作品集
-          </Link>
+            返回主页
+          </ReturnHomeButton>
           <p className="hidden text-[0.68rem] tracking-[0.4em] text-[color:var(--ink-500)] uppercase sm:block">
             Work / {work.year}
           </p>
@@ -165,7 +164,7 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
 
         <div className="py-12 sm:py-16 lg:py-20">
           <DetailSection index="01" title="项目简介">
-            <p className="max-w-[54rem] font-heading text-[clamp(1.38rem,2.6vw,2.2rem)] leading-[1.82] text-[color:var(--ink-800)]">
+            <p className="max-w-[54rem] font-heading text-[1rem] leading-8 text-[color:var(--ink-800)]/86">
               {work.overview}
             </p>
           </DetailSection>
@@ -242,12 +241,11 @@ export default async function WorkDetailPage({ params }: WorkDetailPageProps) {
 
         <footer className="flex items-center justify-between border-t border-[color:var(--line)] py-7 text-xs tracking-[0.26em] text-[color:var(--ink-500)] uppercase">
           <span>Xu Yiran</span>
-          <Link
-            href="/#works"
+          <ReturnHomeButton
             className="text-[color:var(--ink-700)] hover:text-[color:var(--gold)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[color:var(--gold)]"
           >
-            Back to Works
-          </Link>
+            Back Home
+          </ReturnHomeButton>
         </footer>
       </article>
     </main>
