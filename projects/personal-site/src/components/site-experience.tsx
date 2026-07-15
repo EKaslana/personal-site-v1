@@ -11,10 +11,12 @@ import { InkBackground } from "@/components/ink-background";
 import { InkHero } from "@/components/ink-hero";
 import { InkSidebar } from "@/components/ink-sidebar";
 import { SectionShell } from "@/components/section-shell";
+import { clearReturnState, readReturnState, saveReturnState } from "@/lib/return-state";
 import { siteSections, aboutCards, works } from "@/lib/site-data";
 import type { SectionId } from "@/types/site";
 
 const SIDEBAR_REVEAL_VIEWPORT_RATIO = 0.82;
+const ACTIVE_SECTION_VIEWPORT_RATIO = 0.35;
 
 export function SiteExperience() {
   const router = useRouter();
@@ -22,29 +24,80 @@ export function SiteExperience() {
   const [isSidebarVisible, setIsSidebarVisible] = useState(false);
 
   useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>("[data-section-id]");
+    const returnState = readReturnState();
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!returnState) {
+      return;
+    }
 
-        if (visible?.target) {
-          const id = visible.target.getAttribute("data-section-id") as SectionId | null;
-          if (id) {
-            setActiveSection(id);
-          }
-        }
-      },
-      {
-        rootMargin: "-20% 0px -36% 0px",
-        threshold: [0.25, 0.45, 0.7],
-      },
-    );
+    const currentPath = `${window.location.pathname}${window.location.search}${window.location.hash}`;
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    if (currentPath !== returnState.path) {
+      return;
+    }
+
+    let frameA = 0;
+    let frameB = 0;
+
+    frameA = window.requestAnimationFrame(() => {
+      frameB = window.requestAnimationFrame(() => {
+        window.scrollTo(0, returnState.scrollY);
+        clearReturnState();
+      });
+    });
+
+    return () => {
+      window.cancelAnimationFrame(frameA);
+      window.cancelAnimationFrame(frameB);
+    };
+  }, []);
+
+  useEffect(() => {
+    const updateActiveSection = () => {
+      const sections = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-section-id]"),
+      );
+
+      if (sections.length === 0) {
+        return;
+      }
+
+      const anchorY = window.innerHeight * ACTIVE_SECTION_VIEWPORT_RATIO;
+      const sectionAtAnchor = sections
+        .map((section) => ({
+          id: section.getAttribute("data-section-id") as SectionId | null,
+          top: section.getBoundingClientRect().top,
+        }))
+        .filter((section): section is { id: SectionId; top: number } => section.id !== null)
+        .filter((section) => section.top <= anchorY)
+        .at(-1);
+
+      if (sectionAtAnchor) {
+        setActiveSection(sectionAtAnchor.id);
+        return;
+      }
+
+      const nearestSection = sections
+        .map((section) => ({
+          id: section.getAttribute("data-section-id") as SectionId | null,
+          top: section.getBoundingClientRect().top,
+        }))
+        .filter((section): section is { id: SectionId; top: number } => section.id !== null)
+        .sort((a, b) => Math.abs(a.top - anchorY) - Math.abs(b.top - anchorY))[0];
+
+      if (nearestSection) {
+        setActiveSection(nearestSection.id);
+      }
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
   }, []);
 
   useEffect(() => {
@@ -108,7 +161,16 @@ export function SiteExperience() {
             title="作品集"
             subtitle="沿弧形轨道浏览作品，点击当前画面进入该作品的独立卷页。"
           >
-            <CircularGallery items={works} onSelect={(work) => router.push(`/works/${work.slug}`)} />
+            <CircularGallery
+              items={works}
+              onSelect={(work) => {
+                saveReturnState({
+                  path: `${window.location.pathname}${window.location.search}${window.location.hash}`,
+                  scrollY: window.scrollY,
+                });
+                router.push(`/works/${work.slug}`);
+              }}
+            />
           </SectionShell>
 
           <SectionShell

@@ -377,6 +377,7 @@ class GalleryApp {
   isDown = false;
   start = 0;
   moved = false;
+  pressPoint = { x: 0, y: 0 };
   onCheckDebounce: () => void;
   boundOnResize!: () => void;
   boundOnWheel!: (event: WheelEvent) => void;
@@ -465,25 +466,70 @@ class GalleryApp {
   }
 
   selectCurrent() {
-    if (!this.medias?.[0] || !this.items.length) return;
-    const width = this.medias[0].width;
-    const rawIndex = Math.round(Math.abs(this.scroll.target) / width);
-    const index = rawIndex % this.items.length;
+    if (!this.medias?.length || !this.items.length) return;
+
+    const currentMedia = this.medias.reduce((closest, media) => {
+      return Math.abs(media.plane.position.x) < Math.abs(closest.plane.position.x) ? media : closest;
+    }, this.medias[0]);
+
+    const index = currentMedia.index % this.items.length;
+    this.onSelect(this.items[index].work);
+  }
+
+  selectFromPoint(clientX: number, clientY: number) {
+    if (!this.medias?.length || !this.items.length) return;
+
+    const rect = this.container.getBoundingClientRect();
+    const localX = clientX - rect.left;
+    const localY = clientY - rect.top;
+
+    const hitMedia = this.medias
+      .map((media) => {
+        const screenX = ((media.plane.position.x + this.viewport.width / 2) / this.viewport.width) * this.screen.width;
+        const screenY =
+          ((this.viewport.height / 2 - media.plane.position.y) / this.viewport.height) * this.screen.height;
+        const screenWidth = (media.plane.scale.x / this.viewport.width) * this.screen.width;
+        const screenHeight = (media.plane.scale.y / this.viewport.height) * this.screen.height;
+        const titleAllowance = screenHeight * 0.22;
+
+        const left = screenX - screenWidth / 2;
+        const right = screenX + screenWidth / 2;
+        const top = screenY - screenHeight / 2;
+        const bottom = screenY + screenHeight / 2 + titleAllowance;
+        const isHit = localX >= left && localX <= right && localY >= top && localY <= bottom;
+
+        return {
+          media,
+          isHit,
+          distance: Math.hypot(localX - screenX, localY - screenY),
+        };
+      })
+      .filter((candidate) => candidate.isHit)
+      .sort((a, b) => a.distance - b.distance)[0];
+
+    if (!hitMedia) {
+      return;
+    }
+
+    const index = hitMedia.media.index % this.items.length;
     this.onSelect(this.items[index].work);
   }
 
   onTouchDown(event: MouseEvent | TouchEvent) {
+    const point = "touches" in event ? event.touches[0] : event;
     this.isDown = true;
     this.moved = false;
     this.scroll.position = this.scroll.current;
-    this.start = "touches" in event ? event.touches[0].clientX : event.clientX;
+    this.start = point.clientX;
+    this.pressPoint = { x: point.clientX, y: point.clientY };
   }
 
   onTouchMove(event: MouseEvent | TouchEvent) {
     if (!this.isDown) return;
-    const x = "touches" in event ? event.touches[0].clientX : event.clientX;
-    const delta = this.start - x;
+    const point = "touches" in event ? event.touches[0] : event;
+    const delta = this.start - point.clientX;
     if (Math.abs(delta) > 6) this.moved = true;
+    this.pressPoint = { x: point.clientX, y: point.clientY };
     this.scroll.target = this.scroll.position + delta * (this.scrollSpeed * 0.025);
   }
 
@@ -491,7 +537,7 @@ class GalleryApp {
     if (!this.isDown) return;
     this.isDown = false;
     if (!this.moved) {
-      this.selectCurrent();
+      this.selectFromPoint(this.pressPoint.x, this.pressPoint.y);
     }
     this.onCheck();
   }

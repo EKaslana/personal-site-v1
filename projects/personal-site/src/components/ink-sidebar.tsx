@@ -1,20 +1,25 @@
 "use client";
 
 import { useCallback, useEffect, useRef } from "react";
-import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
+import type { CSSProperties } from "react";
 
+import { getLatestPointer } from "@/components/pointer-memory";
 import type { SectionId, SectionItem } from "@/types/site";
 
 const FALLOFF_CURVES = {
-  linear: (progress: number) => progress,
   smooth: (progress: number) => progress * progress * (3 - 2 * progress),
-  sharp: (progress: number) => progress * progress * progress,
 } as const;
 
 const SIDEBAR_PROXIMITY_RADIUS = 132;
 const SIDEBAR_ACTIVE_EFFECT = 0.82;
 const SIDEBAR_SETTLE_EPSILON = 0.0015;
 const SIDEBAR_SMOOTHING_MS = 120;
+const SIDEBAR_BOUNDS_EXPANSION = {
+  top: 10,
+  right: 16,
+  bottom: 10,
+  left: 108,
+} as const;
 
 const sidebarStyle = {
   "--accent-color": "rgba(180, 154, 99, 0.96)",
@@ -36,73 +41,53 @@ interface InkSidebarProps {
   isVisible: boolean;
 }
 
+function isPointerInsideSidebarBounds(
+  pointer: { x: number; y: number } | null,
+  rect: DOMRect,
+) {
+  if (!pointer) {
+    return false;
+  }
+
+  return (
+    pointer.x >= rect.left - SIDEBAR_BOUNDS_EXPANSION.left &&
+    pointer.x <= rect.right + SIDEBAR_BOUNDS_EXPANSION.right &&
+    pointer.y >= rect.top - SIDEBAR_BOUNDS_EXPANSION.top &&
+    pointer.y <= rect.bottom + SIDEBAR_BOUNDS_EXPANSION.bottom
+  );
+}
+
 export function InkSidebar({ activeSection, items, onSelect, isVisible }: InkSidebarProps) {
   const listRef = useRef<HTMLOListElement | null>(null);
   const itemRefs = useRef<Array<HTMLLIElement | null>>([]);
-  const targetsRef = useRef<number[]>([]);
   const currentRef = useRef<number[]>([]);
   const rafRef = useRef<number | null>(null);
   const lastRef = useRef(0);
   const activeIndexRef = useRef(0);
+  const focusIndexRef = useRef<number | null>(null);
+  const isVisibleRef = useRef(isVisible);
+
   const activeIndex = Math.max(
     0,
     items.findIndex((item) => item.id === activeSection),
   );
 
-  const runFrame = useCallback(function step(now: number) {
-    const dt = Math.min((now - lastRef.current) / 1000, 0.05);
-    lastRef.current = now;
-    const tau = SIDEBAR_SMOOTHING_MS / 1000;
-    const easing = 1 - Math.exp(-dt / tau);
+  const computeTargets = useCallback(() => {
+    const itemCount = itemRefs.current.length;
+    const targets = Array.from({ length: itemCount }, () => 0);
+    const list = listRef.current;
 
-    let moving = false;
-
-    for (let index = 0; index < itemRefs.current.length; index += 1) {
-      const item = itemRefs.current[index];
-
-      if (!item) {
-        continue;
-      }
-
-      const activeEffect = activeIndexRef.current === index ? SIDEBAR_ACTIVE_EFFECT : 0;
-      const target = Math.max(targetsRef.current[index] ?? 0, activeEffect);
-      const current = currentRef.current[index] ?? 0;
-      const next = current + (target - current) * easing;
-      const settled = Math.abs(target - next) < SIDEBAR_SETTLE_EPSILON;
-      const value = settled ? target : next;
-
-      currentRef.current[index] = value;
-      item.style.setProperty("--effect", value.toFixed(4));
-
-      if (!settled) {
-        moving = true;
-      }
+    if (!list) {
+      return targets;
     }
 
-    rafRef.current = moving ? window.requestAnimationFrame(step) : null;
-  }, []);
+    const pointer = getLatestPointer();
+    const rect = list.getBoundingClientRect();
+    const hasPointerInfluence = isPointerInsideSidebarBounds(pointer, rect);
+    const ease = FALLOFF_CURVES.smooth;
 
-  const startLoop = useCallback(() => {
-    if (rafRef.current !== null) {
-      return;
-    }
-
-    lastRef.current = window.performance.now();
-    rafRef.current = window.requestAnimationFrame(runFrame);
-  }, [runFrame]);
-
-  const handlePointerMove = useCallback(
-    (event: ReactPointerEvent<HTMLOListElement>) => {
-      const list = listRef.current;
-
-      if (!list) {
-        return;
-      }
-
-      const rect = list.getBoundingClientRect();
-      const pointerY = event.clientY - rect.top;
-      // This radius controls how early neighboring items start to react.
-      const ease = FALLOFF_CURVES.smooth;
+    if (hasPointerInfluence && pointer) {
+      const pointerY = pointer.y - rect.top;
 
       itemRefs.current.forEach((item, index) => {
         if (!item) {
@@ -113,53 +98,121 @@ export function InkSidebar({ activeSection, items, onSelect, isVisible }: InkSid
         const distance = Math.abs(pointerY - center);
         const proximity = Math.max(0, 1 - distance / SIDEBAR_PROXIMITY_RADIUS);
 
-        targetsRef.current[index] = ease(proximity);
+        targets[index] = ease(proximity);
       });
+    }
 
-      startLoop();
+    if (focusIndexRef.current !== null) {
+      targets[focusIndexRef.current] = 1;
+    }
+
+    return targets;
+  }, []);
+
+  const runFrame = useCallback(
+    function step(now: number) {
+      const dt = Math.min((now - lastRef.current) / 1000, 0.05);
+      lastRef.current = now;
+      const tau = SIDEBAR_SMOOTHING_MS / 1000;
+      const easing = 1 - Math.exp(-dt / tau);
+      const targets = isVisibleRef.current ? computeTargets() : itemRefs.current.map(() => 0);
+
+      let moving = false;
+
+      for (let index = 0; index < itemRefs.current.length; index += 1) {
+        const item = itemRefs.current[index];
+
+        if (!item) {
+          continue;
+        }
+
+        const activeEffect = activeIndexRef.current === index ? SIDEBAR_ACTIVE_EFFECT : 0;
+        const target = Math.max(targets[index] ?? 0, activeEffect);
+        const current = currentRef.current[index] ?? 0;
+        const next = current + (target - current) * easing;
+        const settled = Math.abs(target - next) < SIDEBAR_SETTLE_EPSILON;
+        const value = settled ? target : next;
+
+        currentRef.current[index] = value;
+        item.style.setProperty("--effect", value.toFixed(4));
+
+        if (!settled) {
+          moving = true;
+        }
+      }
+
+      if (isVisibleRef.current || moving) {
+        rafRef.current = window.requestAnimationFrame(step);
+      } else {
+        rafRef.current = null;
+      }
     },
-    [startLoop],
+    [computeTargets],
   );
 
-  const handlePointerLeave = useCallback(() => {
-    targetsRef.current = itemRefs.current.map(() => 0);
-    startLoop();
-  }, [startLoop]);
+  const startLoop = useCallback(() => {
+    if (rafRef.current !== null) {
+      return;
+    }
 
-  const handleFocus = useCallback(
-    (index: number) => {
-      targetsRef.current = itemRefs.current.map((_, itemIndex) => (itemIndex === index ? 1 : 0));
-      startLoop();
-    },
-    [startLoop],
-  );
+    lastRef.current = window.performance.now();
+    rafRef.current = window.requestAnimationFrame(runFrame);
+  }, [runFrame]);
 
-  const handlePointerEnter = useCallback(
-    (index: number) => {
-      targetsRef.current = itemRefs.current.map((_, itemIndex) => (itemIndex === index ? 1 : 0));
-      startLoop();
-    },
-    [startLoop],
-  );
+  const stopLoop = useCallback(() => {
+    if (rafRef.current !== null) {
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  }, []);
+
+  const syncEffectsToDom = useCallback(() => {
+    itemRefs.current.forEach((item, index) => {
+      if (!item) {
+        return;
+      }
+
+      const activeEffect = activeIndexRef.current === index ? SIDEBAR_ACTIVE_EFFECT : 0;
+      const value = Math.max(currentRef.current[index] ?? 0, activeEffect);
+
+      currentRef.current[index] = value;
+      item.style.setProperty("--effect", value.toFixed(4));
+    });
+  }, []);
 
   useEffect(() => {
-    targetsRef.current = items.map((_, index) => targetsRef.current[index] ?? 0);
+    isVisibleRef.current = isVisible;
+
+    if (isVisible) {
+      startLoop();
+    } else {
+      focusIndexRef.current = null;
+      stopLoop();
+      syncEffectsToDom();
+    }
+  }, [isVisible, startLoop, stopLoop, syncEffectsToDom]);
+
+  useEffect(() => {
     currentRef.current = items.map((_, index) => currentRef.current[index] ?? 0);
-    startLoop();
-  }, [items, startLoop]);
+    syncEffectsToDom();
+    if (isVisibleRef.current) {
+      startLoop();
+    }
+  }, [items, startLoop, syncEffectsToDom]);
 
   useEffect(() => {
     activeIndexRef.current = activeIndex;
-    startLoop();
-  }, [activeIndex, startLoop]);
+    syncEffectsToDom();
+    if (isVisibleRef.current) {
+      startLoop();
+    }
+  }, [activeIndex, startLoop, syncEffectsToDom]);
 
   useEffect(
     () => () => {
-      if (rafRef.current !== null) {
-        window.cancelAnimationFrame(rafRef.current);
-      }
+      stopLoop();
     },
-    [],
+    [stopLoop],
   );
 
   return (
@@ -170,26 +223,37 @@ export function InkSidebar({ activeSection, items, onSelect, isVisible }: InkSid
       }`}
     >
       <nav aria-label="页面章节" className="ink-floating-sidebar pointer-events-auto" style={sidebarStyle}>
-        <ol
-          ref={listRef}
-          className="ink-floating-sidebar__list"
-          onPointerMove={handlePointerMove}
-          onPointerLeave={handlePointerLeave}
-        >
+        <ol ref={listRef} className="ink-floating-sidebar__list">
           {items.map((item, index) => (
             <li
               key={item.id}
               ref={(element) => {
                 itemRefs.current[index] = element;
+
+                if (element) {
+                  const activeEffect = activeIndexRef.current === index ? SIDEBAR_ACTIVE_EFFECT : 0;
+                  const value = Math.max(currentRef.current[index] ?? 0, activeEffect);
+                  element.style.setProperty("--effect", value.toFixed(4));
+                }
               }}
               className="ink-floating-sidebar__item"
             >
               <button
                 type="button"
                 onClick={() => onSelect(item.id)}
-                onPointerEnter={() => handlePointerEnter(index)}
-                onFocus={() => handleFocus(index)}
-                onBlur={handlePointerLeave}
+                onPointerEnter={() => {
+                  if (isVisibleRef.current) {
+                    startLoop();
+                  }
+                }}
+                onFocus={() => {
+                  focusIndexRef.current = index;
+                  startLoop();
+                }}
+                onBlur={() => {
+                  focusIndexRef.current = null;
+                  startLoop();
+                }}
                 aria-current={item.id === activeSection ? "location" : undefined}
                 className="ink-floating-sidebar__button"
               >

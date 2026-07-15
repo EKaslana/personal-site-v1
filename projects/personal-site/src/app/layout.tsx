@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Zhi_Mang_Xing } from "next/font/google";
+import { PointerMemory } from "@/components/pointer-memory";
 import "./globals.css";
 
 const brandFont = localFont({
@@ -30,7 +31,10 @@ export default function RootLayout({
       lang="zh-CN"
       className={`${brandFont.variable} ${displayFont.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <PointerMemory />
+        {children}
+      </body>
     </html>
   );
 }

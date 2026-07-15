@@ -63,10 +63,10 @@ export const works: WorkItem[] = [
   },
   {
     slug: "sudoku-miniapp",
-    title: "数独小游戏优化",
+    title: "数独小游戏",
     summary:
-      "针对微信小游戏场景做界面层级、交互反馈与规范对照，核心是把复杂操作压缩成更轻、更顺的体验。",
-    tags: ["小游戏", "UI 优化", "体验迭代"],
+      "一个覆盖 Web 与微信小程序双端、并带独立访问统计 API 的数独产品原型，用统一逻辑验证多端适配与轻量分析能力。",
+    tags: ["小游戏", "多端适配", "Node.js"],
     href: "https://github.com/",
     cover: "/site-assets/project-sudoku.png",
     year: "2026",
@@ -76,7 +76,7 @@ export const works: WorkItem[] = [
 export const workDetails: WorkDetailItem[] = [
   {
     slug: "finance-dashboard",
-    title: "金融数据决策看板",
+    title: "金融情报工作台",
     year: "2026",
     period: "2026-04 - 2026-05",
     role: "独立开发者",
@@ -104,7 +104,7 @@ export const workDetails: WorkDetailItem[] = [
   },
   {
     slug: "product-flow-agent",
-    title: "Product Flow Agent｜AI 产品流程生成工具",
+    title: "产品流程 Agent Demo",
     year: "2026",
     period: "2026-05 - 2026-06",
     role: "独立开发者",
@@ -155,7 +155,7 @@ export const workDetails: WorkDetailItem[] = [
   },
   {
     slug: "sudoku-miniapp",
-    title: "数独小游戏｜ToC 产品原型与验证闭环",
+    title: "数独小游戏",
     year: "2026",
     period: "2026-05 - 2026-06",
     role: "独立开发者",
