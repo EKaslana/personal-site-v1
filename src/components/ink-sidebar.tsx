@@ -156,7 +156,7 @@ export function InkSidebar({ activeSection, items, onSelect, visibilityProgress 
 
   return (
     <aside
-      className="pointer-events-none fixed top-[50vh] left-8 z-40 hidden -translate-y-1/2 xl:block 2xl:left-12"
+      className="pointer-events-auto fixed top-[50vh] left-8 z-40 hidden -translate-y-1/2 xl:block 2xl:left-12"
     >
       <nav aria-label="页面章节" className="ink-floating-sidebar pointer-events-auto" style={sidebarStyle}>
         <ol
