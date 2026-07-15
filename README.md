@@ -23,9 +23,26 @@ Open [http://localhost:3000](http://localhost:3000).
 ```bash
 npm run lint
 npm run build
+npm run preview
 ```
 
 The scripts use `--webpack` because the local macOS native SWC package currently reports a code-signature issue. Next falls back to WASM successfully with webpack.
+
+## Cloudflare Workers
+
+This project is configured for Cloudflare Workers using the official OpenNext adapter.
+
+```bash
+npm install
+npm run preview
+npm run deploy
+```
+
+- Worker name: `xyr-personal-site`
+- Worker config: `wrangler.jsonc`
+- OpenNext config: `open-next.config.ts`
+
+For Cloudflare Git builds, use the repository root as the project root when deploying the isolated deployment branch for this site.
 
 ## Recent Version Notes
 
