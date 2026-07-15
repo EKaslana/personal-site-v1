@@ -22,3 +22,23 @@ export interface WorkItem {
   cover: string;
   year: string;
 }
+
+export interface WorkLink {
+  label: string;
+  href: string;
+}
+
+export interface WorkDetailItem {
+  slug: string;
+  title: string;
+  year: string;
+  period: string;
+  role: string;
+  positioning: string;
+  overview: string;
+  tooling: string[];
+  highlights: string[];
+  deliverables: string[];
+  links: WorkLink[];
+  cover: string;
+}

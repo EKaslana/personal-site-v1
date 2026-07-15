@@ -11,6 +11,11 @@ const FALLOFF_CURVES = {
   sharp: (progress: number) => progress * progress * progress,
 } as const;
 
+const SIDEBAR_PROXIMITY_RADIUS = 132;
+const SIDEBAR_ACTIVE_EFFECT = 0.82;
+const SIDEBAR_SETTLE_EPSILON = 0.0015;
+const SIDEBAR_SMOOTHING_MS = 120;
+
 const sidebarStyle = {
   "--accent-color": "rgba(180, 154, 99, 0.96)",
   "--text-color": "rgba(45, 66, 84, 0.5)",
@@ -28,10 +33,10 @@ interface InkSidebarProps {
   activeSection: SectionId;
   items: SectionItem[];
   onSelect: (id: SectionId) => void;
-  visibilityProgress: number;
+  isVisible: boolean;
 }
 
-export function InkSidebar({ activeSection, items, onSelect, visibilityProgress }: InkSidebarProps) {
+export function InkSidebar({ activeSection, items, onSelect, isVisible }: InkSidebarProps) {
   const listRef = useRef<HTMLOListElement | null>(null);
   const itemRefs = useRef<Array<HTMLLIElement | null>>([]);
   const targetsRef = useRef<number[]>([]);
@@ -47,7 +52,7 @@ export function InkSidebar({ activeSection, items, onSelect, visibilityProgress 
   const runFrame = useCallback(function step(now: number) {
     const dt = Math.min((now - lastRef.current) / 1000, 0.05);
     lastRef.current = now;
-    const tau = 120 / 1000;
+    const tau = SIDEBAR_SMOOTHING_MS / 1000;
     const easing = 1 - Math.exp(-dt / tau);
 
     let moving = false;
@@ -59,11 +64,11 @@ export function InkSidebar({ activeSection, items, onSelect, visibilityProgress 
         continue;
       }
 
-      const activeEffect = activeIndexRef.current === index ? 0.82 : 0;
+      const activeEffect = activeIndexRef.current === index ? SIDEBAR_ACTIVE_EFFECT : 0;
       const target = Math.max(targetsRef.current[index] ?? 0, activeEffect);
       const current = currentRef.current[index] ?? 0;
       const next = current + (target - current) * easing;
-      const settled = Math.abs(target - next) < 0.0015;
+      const settled = Math.abs(target - next) < SIDEBAR_SETTLE_EPSILON;
       const value = settled ? target : next;
 
       currentRef.current[index] = value;
@@ -96,6 +101,7 @@ export function InkSidebar({ activeSection, items, onSelect, visibilityProgress 
 
       const rect = list.getBoundingClientRect();
       const pointerY = event.clientY - rect.top;
+      // This radius controls how early neighboring items start to react.
       const ease = FALLOFF_CURVES.smooth;
 
       itemRefs.current.forEach((item, index) => {
@@ -105,7 +111,7 @@ export function InkSidebar({ activeSection, items, onSelect, visibilityProgress 
 
         const center = item.offsetTop + item.offsetHeight / 2;
         const distance = Math.abs(pointerY - center);
-        const proximity = Math.max(0, 1 - distance / 132);
+        const proximity = Math.max(0, 1 - distance / SIDEBAR_PROXIMITY_RADIUS);
 
         targetsRef.current[index] = ease(proximity);
       });
@@ -121,6 +127,14 @@ export function InkSidebar({ activeSection, items, onSelect, visibilityProgress 
   }, [startLoop]);
 
   const handleFocus = useCallback(
+    (index: number) => {
+      targetsRef.current = itemRefs.current.map((_, itemIndex) => (itemIndex === index ? 1 : 0));
+      startLoop();
+    },
+    [startLoop],
+  );
+
+  const handlePointerEnter = useCallback(
     (index: number) => {
       targetsRef.current = itemRefs.current.map((_, itemIndex) => (itemIndex === index ? 1 : 0));
       startLoop();
@@ -148,15 +162,12 @@ export function InkSidebar({ activeSection, items, onSelect, visibilityProgress 
     [],
   );
 
-  const isVisible = visibilityProgress >= 1;
-
-  if (!isVisible) {
-    return null;
-  }
-
   return (
     <aside
-      className="pointer-events-auto fixed top-[50vh] left-8 z-40 hidden -translate-y-1/2 xl:block 2xl:left-12"
+      aria-hidden={!isVisible}
+      className={`fixed top-[50vh] left-8 z-40 hidden -translate-y-1/2 transition-opacity duration-200 lg:block 2xl:left-12 ${
+        isVisible ? "pointer-events-auto visible opacity-100" : "pointer-events-none invisible opacity-0"
+      }`}
     >
       <nav aria-label="页面章节" className="ink-floating-sidebar pointer-events-auto" style={sidebarStyle}>
         <ol
@@ -176,6 +187,7 @@ export function InkSidebar({ activeSection, items, onSelect, visibilityProgress 
               <button
                 type="button"
                 onClick={() => onSelect(item.id)}
+                onPointerEnter={() => handlePointerEnter(index)}
                 onFocus={() => handleFocus(index)}
                 onBlur={handlePointerLeave}
                 aria-current={item.id === activeSection ? "location" : undefined}
